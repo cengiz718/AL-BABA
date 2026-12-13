@@ -1,0 +1,209 @@
+package com.example.data
+
+import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+
+enum class AgeLevel(
+    val id: String,
+    val label: String,
+    val subtitle: String,
+    val emoji: String,
+    val levelTitle: String
+) {
+    AGE_3_4("3_4", "3-4 Yaş", "36-48 Ay", "🌱", "Keşif Seviyesi"),
+    AGE_4_5("4_5", "4-5 Yaş", "48-60 Ay", "🌿", "Gelişim Seviyesi"),
+    AGE_5_6("5_6", "5-6 Yaş", "60-72 Ay", "🌳", "İlkokula Hazırlık");
+
+    companion object {
+        fun fromId(id: String?): AgeLevel = entries.firstOrNull { it.id == id } ?: AGE_4_5
+    }
+}
+
+data class StickerItem(
+    val id: String,
+    val title: String,
+    val emoji: String,
+    val requiredStars: Int,
+    val accentHex: Long
+)
+
+data class PlayerProgress(
+    val stars: Int = 0,
+    val score: Int = 0,
+    val shapesCompleted: Int = 0,
+    val animalsFed: Int = 0,
+    val balloonsPopped: Int = 0,
+    val bonusCompleted: Int = 0,
+    val ageLevel: AgeLevel = AgeLevel.AGE_4_5,
+    val dailyLimitMinutes: Int = 30,
+    val soundEnabled: Boolean = true,
+    val voiceEnabled: Boolean = true,
+    val unlockedStickerIds: Set<String> = emptySet()
+)
+
+val AllStickers = listOf(
+    StickerItem("star_explorer", "Yıldız Kâşif", "⭐", 1, 0xFFFFB820),
+    StickerItem("superman_hero", "Süper Kahraman", "🦸‍♂️", 2, 0xFF3A9BFF),
+    StickerItem("happy_cube", "Renkli Küp", "🟥", 4, 0xFFFF595E),
+    StickerItem("wise_wolf", "Bilge Kurt", "🐺", 6, 0xFF6C757D),
+    StickerItem("cute_cat", "Neşeli Kedi", "🐱", 8, 0xFFFF8C42),
+    StickerItem("golden_balloon", "Balon Ustası", "🎈", 11, 0xFF3A9BFF),
+    StickerItem("honey_bear", "Ballı Ayıcık", "🐻", 14, 0xFF8E63F5),
+    StickerItem("rainbow_crown", "Gökkuşağı Tacı", "👑", 18, 0xFF14B8A6),
+    StickerItem("happy_bunny", "Zıpzıp Tavşan", "🐰", 22, 0xFFFF66A3),
+    StickerItem("super_genius", "Süper Dâhi", "🏆", 25, 0xFF42C767)
+)
+
+class ProgressStore(context: Context) {
+    private val prefs = context.getSharedPreferences("kucuk_kasif_progress", Context.MODE_PRIVATE)
+
+    private val _progress = MutableStateFlow(load())
+    val progress: StateFlow<PlayerProgress> = _progress.asStateFlow()
+
+    private fun load(): PlayerProgress {
+        val stars = prefs.getInt(KEY_STARS, 0)
+        return PlayerProgress(
+            stars = stars,
+            score = prefs.getInt(KEY_SCORE, 0),
+            shapesCompleted = prefs.getInt(KEY_SHAPES, 0),
+            animalsFed = prefs.getInt(KEY_ANIMALS, 0),
+            balloonsPopped = prefs.getInt(KEY_BALLOONS, 0),
+            bonusCompleted = prefs.getInt(KEY_BONUS, 0),
+            ageLevel = AgeLevel.fromId(prefs.getString(KEY_AGE_LEVEL, AgeLevel.AGE_4_5.id)),
+            dailyLimitMinutes = prefs.getInt(KEY_DAILY_LIMIT, 30),
+            soundEnabled = prefs.getBoolean(KEY_SOUND, true),
+            voiceEnabled = prefs.getBoolean(KEY_VOICE, true),
+            unlockedStickerIds = AllStickers.filter { stars >= it.requiredStars }.map { it.id }.toSet()
+        )
+    }
+
+    private fun save(p: PlayerProgress) {
+        prefs.edit()
+            .putInt(KEY_STARS, p.stars)
+            .putInt(KEY_SCORE, p.score)
+            .putInt(KEY_SHAPES, p.shapesCompleted)
+            .putInt(KEY_ANIMALS, p.animalsFed)
+            .putInt(KEY_BALLOONS, p.balloonsPopped)
+            .putInt(KEY_BONUS, p.bonusCompleted)
+            .putString(KEY_AGE_LEVEL, p.ageLevel.id)
+            .putInt(KEY_DAILY_LIMIT, p.dailyLimitMinutes)
+            .putBoolean(KEY_SOUND, p.soundEnabled)
+            .putBoolean(KEY_VOICE, p.voiceEnabled)
+            .apply()
+    }
+
+    fun recordShapeMatch(earnedPoints: Int = 10, earnedStars: Int = 1): StickerItem? {
+        return updateWithReward { current ->
+            current.copy(
+                stars = current.stars + earnedStars,
+                score = current.score + earnedPoints,
+                shapesCompleted = current.shapesCompleted + 1
+            )
+        }
+    }
+
+    fun recordAnimalFed(earnedPoints: Int = 15, earnedStars: Int = 1): StickerItem? {
+        return updateWithReward { current ->
+            current.copy(
+                stars = current.stars + earnedStars,
+                score = current.score + earnedPoints,
+                animalsFed = current.animalsFed + 1
+            )
+        }
+    }
+
+    fun recordBalloonRound(poppedCount: Int, earnedPoints: Int = 15, earnedStars: Int = 1): StickerItem? {
+        return updateWithReward { current ->
+            current.copy(
+                stars = current.stars + earnedStars,
+                score = current.score + earnedPoints,
+                balloonsPopped = current.balloonsPopped + poppedCount
+            )
+        }
+    }
+
+    fun recordBonusSuccess(earnedPoints: Int = 10, earnedStars: Int = 1): StickerItem? {
+        return updateWithReward { current ->
+            current.copy(
+                stars = current.stars + earnedStars,
+                score = current.score + earnedPoints,
+                bonusCompleted = current.bonusCompleted + 1
+            )
+        }
+    }
+
+    private fun updateWithReward(transform: (PlayerProgress) -> PlayerProgress): StickerItem? {
+        var newlyUnlocked: StickerItem? = null
+        _progress.update { current ->
+            val updatedBase = transform(current)
+            val newIds = AllStickers.filter { updatedBase.stars >= it.requiredStars }.map { it.id }.toSet()
+            val added = newIds - current.unlockedStickerIds
+            if (added.isNotEmpty()) {
+                newlyUnlocked = AllStickers.firstOrNull { it.id == added.first() }
+            }
+            val finalState = updatedBase.copy(unlockedStickerIds = newIds)
+            save(finalState)
+            finalState
+        }
+        return newlyUnlocked
+    }
+
+    fun setAgeLevel(level: AgeLevel) {
+        _progress.update { current ->
+            val updated = current.copy(ageLevel = level)
+            save(updated)
+            updated
+        }
+    }
+
+    fun setDailyLimit(minutes: Int) {
+        _progress.update { current ->
+            val updated = current.copy(dailyLimitMinutes = minutes)
+            save(updated)
+            updated
+        }
+    }
+
+    fun setSoundEnabled(enabled: Boolean) {
+        _progress.update { current ->
+            val updated = current.copy(soundEnabled = enabled)
+            save(updated)
+            updated
+        }
+    }
+
+    fun setVoiceEnabled(enabled: Boolean) {
+        _progress.update { current ->
+            val updated = current.copy(voiceEnabled = enabled)
+            save(updated)
+            updated
+        }
+    }
+
+    fun resetAll() {
+        val reset = PlayerProgress(
+            ageLevel = _progress.value.ageLevel,
+            dailyLimitMinutes = _progress.value.dailyLimitMinutes,
+            soundEnabled = _progress.value.soundEnabled,
+            voiceEnabled = _progress.value.voiceEnabled
+        )
+        _progress.value = reset
+        save(reset)
+    }
+
+    companion object {
+        private const val KEY_STARS = "stars"
+        private const val KEY_SCORE = "score"
+        private const val KEY_SHAPES = "shapes_completed"
+        private const val KEY_ANIMALS = "animals_fed"
+        private const val KEY_BALLOONS = "balloons_popped"
+        private const val KEY_BONUS = "bonus_completed"
+        private const val KEY_AGE_LEVEL = "age_level"
+        private const val KEY_DAILY_LIMIT = "daily_limit_minutes"
+        private const val KEY_SOUND = "sound_enabled"
+        private const val KEY_VOICE = "voice_enabled"
+    }
+}

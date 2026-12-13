@@ -1,0 +1,6 @@
+{
+  "name": "Ali Baba",
+  "description": "Yapımcı: Mehmet Cengiz Akdağ. 3-7 yaş okul öncesi çocuklar için Ali Baba 3D renk-şekil, Süperman ve Kurt, hayvanlar, sayı balonları eğitici mini oyunları.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

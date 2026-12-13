@@ -1,0 +1,466 @@
+package com.example
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Pets
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.example.audio.SoundManager
+import com.example.data.CurriculumTopic
+import com.example.data.ProgressStore
+import com.example.data.StickerItem
+import com.example.ui.components.ParentPanelDialog
+import com.example.ui.components.StickerUnlockPopup
+import com.example.ui.screens.AnimalsGameScreen
+import com.example.ui.screens.AppScreen
+import com.example.ui.screens.ColoringGameScreen
+import com.example.ui.screens.CurriculumScreen
+import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.LettersGameScreen
+import com.example.ui.screens.MathBasketGameScreen
+import com.example.ui.screens.MemoryGameScreen
+import com.example.ui.screens.MusicRhythmScreen
+import com.example.ui.screens.NumbersGameScreen
+import com.example.ui.screens.OddOneOutGameScreen
+import com.example.ui.screens.PatternGameScreen
+import com.example.ui.screens.SeasonsGameScreen
+import com.example.ui.screens.ShadowGameScreen
+import com.example.ui.screens.ShapesGameScreen
+import com.example.ui.screens.SpaceScienceGameScreen
+import com.example.ui.screens.StickersScreen
+import com.example.ui.screens.TopicActivityScreen
+import com.example.ui.theme.CoralPrimary
+import com.example.ui.theme.CreamBackground
+import com.example.ui.theme.InkPrimary
+import com.example.ui.theme.InkSecondary
+import com.example.ui.theme.MyApplicationTheme
+import com.example.ui.theme.SoftPeachContainer
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            MyApplicationTheme {
+                KucukKasifApp(context = this)
+            }
+        }
+    }
+}
+
+private data class BottomNavDest(
+    val screen: AppScreen,
+    val labelRes: Int,
+    val icon: ImageVector
+)
+
+@Composable
+private fun KucukKasifApp(context: ComponentActivity) {
+    val progressStore = remember { ProgressStore(context) }
+    val soundManager = remember { SoundManager(context) }
+    val progress by progressStore.progress.collectAsState()
+
+    LaunchedEffect(progress.soundEnabled, progress.voiceEnabled) {
+        soundManager.soundEnabled = progress.soundEnabled
+        soundManager.voiceEnabled = progress.voiceEnabled
+    }
+
+    DisposableEffect(Unit) {
+        onDispose { soundManager.release() }
+    }
+
+    var currentScreen by remember { mutableStateOf(AppScreen.HOME) }
+    var activeTopic by remember { mutableStateOf<CurriculumTopic?>(null) }
+    var newlyUnlockedSticker by remember { mutableStateOf<StickerItem?>(null) }
+    var showSettingsDialog by remember { mutableStateOf(false) }
+    var showResetConfirm by remember { mutableStateOf(false) }
+
+    val navItems = remember {
+        listOf(
+            BottomNavDest(AppScreen.HOME, R.string.nav_home, Icons.Rounded.Home),
+            BottomNavDest(AppScreen.CURRICULUM, R.string.nav_curriculum, Icons.Rounded.MenuBook),
+            BottomNavDest(AppScreen.SHAPES, R.string.nav_shapes, Icons.Rounded.Extension),
+            BottomNavDest(AppScreen.ANIMALS, R.string.nav_animals, Icons.Rounded.Pets),
+            BottomNavDest(AppScreen.STICKERS, R.string.nav_stickers, Icons.Rounded.AutoAwesome)
+        )
+    }
+
+    val showBottomBar = currentScreen == AppScreen.HOME ||
+        currentScreen == AppScreen.CURRICULUM ||
+        currentScreen == AppScreen.STICKERS
+
+    Scaffold(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(CreamBackground),
+        containerColor = CreamBackground,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        bottomBar = {
+            if (showBottomBar) {
+                NavigationBar(
+                    containerColor = Color.White,
+                    tonalElevation = 8.dp
+                ) {
+                    navItems.forEach { item ->
+                        val selected = currentScreen == item.screen
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = {
+                                soundManager.playTap()
+                                currentScreen = item.screen
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = item.icon,
+                                    contentDescription = stringResource(item.labelRes)
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = stringResource(item.labelRes),
+                                    style = MaterialTheme.typography.labelMedium
+                                )
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = CoralPrimary,
+                                selectedTextColor = CoralPrimary,
+                                indicatorColor = SoftPeachContainer,
+                                unselectedIconColor = InkSecondary,
+                                unselectedTextColor = InkSecondary
+                            )
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            when (currentScreen) {
+                AppScreen.HOME -> HomeScreen(
+                    progress = progress,
+                    onSelectAgeLevel = { level ->
+                        soundManager.playTap()
+                        progressStore.setAgeLevel(level)
+                        soundManager.speak("${level.label} ${level.levelTitle} seçildi!")
+                    },
+                    onOpenGame = { target ->
+                        soundManager.playTap()
+                        currentScreen = target
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onOpenSettings = {
+                        soundManager.playTap()
+                        showSettingsDialog = true
+                    }
+                )
+
+                AppScreen.CURRICULUM -> CurriculumScreen(
+                    progress = progress,
+                    onOpenTopic = { topic ->
+                        soundManager.playTap()
+                        activeTopic = topic
+                        currentScreen = AppScreen.TOPIC
+                    },
+                    onOpenMusic = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.MUSIC
+                    }
+                )
+
+                AppScreen.SHAPES -> ShapesGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onMatchSuccess = {
+                        val unlocked = progressStore.recordShapeMatch()
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.ANIMALS -> AnimalsGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onAnimalFed = {
+                        val unlocked = progressStore.recordAnimalFed()
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.NUMBERS -> NumbersGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onRoundComplete = { popped ->
+                        val unlocked = progressStore.recordBalloonRound(popped)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.COLORING -> ColoringGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onColoringComplete = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 15, earnedStars = 1)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.SHADOW -> ShadowGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onMatchSuccess = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.ODD_ONE_OUT -> OddOneOutGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onSuccess = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.LETTERS -> LettersGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onLetterMatched = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.MEMORY -> MemoryGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onWin = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 20, earnedStars = 2)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.PATTERN -> PatternGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onSuccess = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 15, earnedStars = 1)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.MUSIC -> MusicRhythmScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onPlayReward = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.CURRICULUM
+                    }
+                )
+
+                AppScreen.SEASONS -> SeasonsGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onSuccess = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 15, earnedStars = 1)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.MATH_BASKET -> MathBasketGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onRoundComplete = { count ->
+                        val unlocked = progressStore.recordBalloonRound(count)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.SPACE_SCIENCE -> SpaceScienceGameScreen(
+                    progress = progress,
+                    soundManager = soundManager,
+                    onExperimentComplete = {
+                        val unlocked = progressStore.recordBonusSuccess(earnedPoints = 15, earnedStars = 1)
+                        if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                    onBack = {
+                        soundManager.playTap()
+                        currentScreen = AppScreen.HOME
+                    }
+                )
+
+                AppScreen.TOPIC -> {
+                    val topic = activeTopic
+                    if (topic != null) {
+                        TopicActivityScreen(
+                            topic = topic,
+                            progress = progress,
+                            soundManager = soundManager,
+                            onQuestionSolved = {
+                                val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
+                                if (unlocked != null) newlyUnlockedSticker = unlocked
+                            },
+                            onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
+                            onBack = {
+                                soundManager.playTap()
+                                currentScreen = AppScreen.CURRICULUM
+                            }
+                        )
+                    } else {
+                        currentScreen = AppScreen.CURRICULUM
+                    }
+                }
+
+                AppScreen.STICKERS -> StickersScreen(progress = progress)
+            }
+
+            StickerUnlockPopup(
+                sticker = newlyUnlockedSticker,
+                onDismiss = { newlyUnlockedSticker = null }
+            )
+        }
+    }
+
+    if (showSettingsDialog) {
+        ParentPanelDialog(
+            progress = progress,
+            onSetDailyLimit = { progressStore.setDailyLimit(it) },
+            onSetSound = { progressStore.setSoundEnabled(it) },
+            onSetVoice = { progressStore.setVoiceEnabled(it) },
+            onResetProgress = {
+                showSettingsDialog = false
+                showResetConfirm = true
+            },
+            onDismiss = { showSettingsDialog = false }
+        )
+    }
+
+    if (showResetConfirm) {
+        AlertDialog(
+            onDismissRequest = { showResetConfirm = false },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = Color.White,
+            title = { Text(stringResource(R.string.settings_reset)) },
+            text = { Text(stringResource(R.string.settings_reset_confirm)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    progressStore.resetAll()
+                    showResetConfirm = false
+                }) {
+                    Text(stringResource(R.string.btn_yes), color = CoralPrimary)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showResetConfirm = false }) {
+                    Text(stringResource(R.string.btn_cancel))
+                }
+            }
+        )
+    }
+}

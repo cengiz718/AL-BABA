@@ -1,0 +1,305 @@
+package com.example.ui.screens
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.audio.SoundManager
+import com.example.data.PlayerProgress
+import com.example.ui.components.CelebrationConfettiOverlay
+import com.example.ui.components.GameTopBar
+import com.example.ui.components.TactileButton
+import com.example.ui.theme.CoralPrimary
+import com.example.ui.theme.InkPrimary
+import com.example.ui.theme.InkSecondary
+import com.example.ui.theme.MeadowGreen
+import com.example.ui.theme.SkyBlue
+import com.example.ui.theme.TealDark
+import com.example.ui.theme.TealSecondary
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+import kotlin.random.Random
+
+private data class LetterCard(
+    val letter: String,
+    val word: String,
+    val emoji: String,
+    val color: Color
+)
+
+private val TurkishLetters = listOf(
+    LetterCard("A", "Arı", "🐝", Color(0xFFFFB820)),
+    LetterCard("B", "Balık", "🐟", Color(0xFF3AA8FF)),
+    LetterCard("Ç", "Çiçek", "🌸", Color(0xFFFF66A3)),
+    LetterCard("D", "Dondurma", "🍦", Color(0xFFFF8C42)),
+    LetterCard("E", "Elma", "🍎", Color(0xFFFF595E)),
+    LetterCard("F", "Fil", "🐘", Color(0xFF8E63F5)),
+    LetterCard("G", "Güneş", "☀️", Color(0xFFFFC933)),
+    LetterCard("K", "Kedi", "🐱", Color(0xFFFFA94D)),
+    LetterCard("M", "Muz", "🍌", Color(0xFFFFD43B)),
+    LetterCard("Ö", "Ördek", "🦆", Color(0xFF42C767)),
+    LetterCard("P", "Panda", "🐼", Color(0xFF14B8A6)),
+    LetterCard("Ş", "Şemsiye", "☂️", Color(0xFF9B6DFF)),
+    LetterCard("T", "Tavşan", "🐰", Color(0xFFFF66A3)),
+    LetterCard("U", "Uçak", "✈️", Color(0xFF3AA8FF)),
+    LetterCard("Y", "Yıldız", "⭐", Color(0xFFFFB820)),
+    LetterCard("Z", "Zürafa", "🦒", Color(0xFFFF8C42))
+)
+
+@Composable
+fun LettersGameScreen(
+    progress: PlayerProgress,
+    soundManager: SoundManager,
+    onLetterMatched: () -> Unit,
+    onToggleSound: () -> Unit,
+    onBack: () -> Unit
+) {
+    BackHandler(onBack = onBack)
+    val haptics = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+
+    var targetIndex by remember { mutableIntStateOf(0) }
+    val target = TurkishLetters[targetIndex]
+
+    val choices = remember(targetIndex) {
+        val distractors = TurkishLetters.filter { it.letter != target.letter }
+            .shuffled(Random(System.nanoTime()))
+            .take(3)
+        (listOf(target) + distractors).shuffled(Random(System.nanoTime() + 9))
+    }
+
+    var solved by remember { mutableStateOf(false) }
+    var wrongLetter by remember { mutableStateOf<String?>(null) }
+    var confettiKey by remember { mutableIntStateOf(0) }
+    var confettiMessage by remember { mutableStateOf<String?>(null) }
+    val cardScale = remember { Animatable(1f) }
+    val shake = remember { Animatable(0f) }
+
+    fun speakPrompt() {
+        soundManager.speak("${target.letter} harfi! ${target.word}! ${target.letter} harfini bulabilir misin?")
+    }
+
+    LaunchedEffect(targetIndex) {
+        solved = false
+        wrongLetter = null
+        speakPrompt()
+    }
+
+    fun pick(card: LetterCard) {
+        if (solved) return
+        if (card.letter == target.letter) {
+            solved = true
+            wrongLetter = null
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            soundManager.playSuccessChime()
+            soundManager.speak("Harika! ${target.letter}, ${target.word}!")
+            confettiMessage = "${target.letter} - ${target.word}!"
+            confettiKey += 1
+            onLetterMatched()
+            scope.launch {
+                cardScale.animateTo(1.16f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+                cardScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+                delay(1300)
+                targetIndex = (targetIndex + 1) % TurkishLetters.size
+            }
+        } else {
+            wrongLetter = card.letter
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            soundManager.playGentleRetry()
+            soundManager.speak("Bu ${card.letter} harfi. ${target.letter} harfini bulalım!")
+            scope.launch {
+                listOf(-12f, 12f, -8f, 8f, 0f).forEach { shake.animateTo(it, tween(45)) }
+                delay(300)
+                wrongLetter = null
+            }
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(Color(0xFFE0FBF6), Color(0xFFFFF8EC))
+                )
+            )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            GameTopBar(
+                title = "Harfleri Öğren",
+                stars = progress.stars,
+                score = progress.score,
+                soundEnabled = progress.soundEnabled,
+                onBack = onBack,
+                onToggleSound = onToggleSound,
+                accentColor = TealSecondary
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Big showcase card with emoji & word
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 28.dp)
+                    .scale(cardScale.value)
+                    .clip(RoundedCornerShape(34.dp))
+                    .background(Color.White)
+                    .border(
+                        width = 4.dp,
+                        color = if (solved) MeadowGreen else target.color.copy(alpha = 0.55f),
+                        shape = RoundedCornerShape(34.dp)
+                    )
+                    .clickable { speakPrompt() }
+                    .padding(vertical = 22.dp, horizontal = 20.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        modifier = Modifier
+                            .size(104.dp)
+                            .clip(CircleShape)
+                            .background(target.color.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text = target.emoji, fontSize = 54.sp)
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = target.word,
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = InkPrimary
+                    )
+                    Text(
+                        text = "İlk harfi hangisi?",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = InkSecondary
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            TactileButton(
+                text = "Sesi Dinle",
+                onClick = { speakPrompt() },
+                color = TealSecondary,
+                shadowColor = TealDark,
+                testTag = "letter_listen_button",
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Rounded.VolumeUp,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            )
+
+            Spacer(modifier = Modifier.height(22.dp))
+
+            // 2x2 Big chunky 3D letter choices
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                choices.chunked(2).forEach { rowItems ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        rowItems.forEach { card ->
+                            val isWrong = wrongLetter == card.letter
+                            val isCorrect = solved && card.letter == target.letter
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
+                                    .height(110.dp)
+                                    .testTag("letter_option_${card.letter}")
+                                    .clip(RoundedCornerShape(28.dp))
+                                    .background(if (isCorrect) MeadowGreen else Color.White)
+                                    .border(
+                                        width = 3.5.dp,
+                                        color = when {
+                                            isCorrect -> MeadowGreen
+                                            isWrong -> CoralPrimary
+                                            else -> card.color.copy(alpha = 0.5f)
+                                        },
+                                        shape = RoundedCornerShape(28.dp)
+                                    )
+                                    .clickable(enabled = !solved) { pick(card) },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = card.letter,
+                                    style = MaterialTheme.typography.displayLarge.copy(
+                                        fontSize = 48.sp,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = if (isCorrect) Color.White else card.color,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        CelebrationConfettiOverlay(triggerKey = confettiKey, message = confettiMessage)
+    }
+}

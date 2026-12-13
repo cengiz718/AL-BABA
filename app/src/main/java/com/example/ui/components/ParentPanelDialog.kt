@@ -1,0 +1,233 @@
+package com.example.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.data.PlayerProgress
+import com.example.ui.theme.BerryPurple
+import com.example.ui.theme.CoralPrimary
+import com.example.ui.theme.InkPrimary
+import com.example.ui.theme.InkSecondary
+import com.example.ui.theme.MeadowGreen
+import com.example.ui.theme.SkyBlue
+import com.example.ui.theme.SunnyTertiary
+import com.example.ui.theme.TealSecondary
+import kotlin.random.Random
+
+@Composable
+fun ParentPanelDialog(
+    progress: PlayerProgress,
+    onSetDailyLimit: (Int) -> Unit,
+    onSetSound: (Boolean) -> Unit,
+    onSetVoice: (Boolean) -> Unit,
+    onResetProgress: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val a = remember { Random.nextInt(3, 8) }
+    val b = remember { Random.nextInt(2, 6) }
+    var answerInput by remember { mutableStateOf("") }
+    var unlocked by remember { mutableStateOf(false) }
+    var wrongGate by remember { mutableStateOf(false) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(30.dp),
+        containerColor = Color.White,
+        title = {
+            Text(
+                text = if (unlocked) "Ebeveyn Kontrol Paneli" else "Ebeveyn Doğrulaması",
+                style = MaterialTheme.typography.headlineMedium,
+                color = InkPrimary
+            )
+        },
+        text = {
+            if (!unlocked) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = "Devam etmek için soruyu çözün:",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = InkSecondary
+                    )
+                    Text(
+                        text = "$a + $b = ?",
+                        style = MaterialTheme.typography.displayLarge.copy(fontSize = 32.sp),
+                        color = CoralPrimary
+                    )
+                    OutlinedTextField(
+                        value = answerInput,
+                        onValueChange = {
+                            answerInput = it.filter { ch -> ch.isDigit() }
+                            wrongGate = false
+                        },
+                        singleLine = true,
+                        label = { Text("Cevap") },
+                        isError = wrongGate,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    if (wrongGate) {
+                        Text(
+                            text = "Lütfen tekrar deneyin.",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = CoralPrimary
+                        )
+                    }
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Screen Time Limit
+                    Text(
+                        text = "Günlük Ekran Süresi Limiti",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = InkPrimary
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        listOf(15, 30, 45).forEach { mins ->
+                            val selected = progress.dailyLimitMinutes == mins
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(if (selected) TealSecondary else Color(0xFFF3EFE8))
+                                    .border(
+                                        width = 1.5.dp,
+                                        color = if (selected) TealSecondary else Color.Transparent,
+                                        shape = RoundedCornerShape(14.dp)
+                                    )
+                                    .clickable { onSetDailyLimit(mins) }
+                                    .padding(vertical = 10.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "$mins dk",
+                                    style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
+                                    color = if (selected) Color.White else InkPrimary
+                                )
+                            }
+                        }
+                    }
+
+                    // Audio Toggles
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Oyun Sesleri", style = MaterialTheme.typography.bodyLarge, color = InkPrimary)
+                        Switch(checked = progress.soundEnabled, onCheckedChange = onSetSound)
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Sesli Anlatım (TTS)", style = MaterialTheme.typography.bodyLarge, color = InkPrimary)
+                        Switch(checked = progress.voiceEnabled, onCheckedChange = onSetVoice)
+                    }
+
+                    // Graphical Development Report
+                    Text(
+                        text = "Gelişim Raporu (${progress.ageLevel.label})",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = InkPrimary
+                    )
+                    ProgressBarRow("Bilişsel & Şekil", progress.shapesCompleted, 10, BerryPurple)
+                    ProgressBarRow("Hayvan & Doğa", progress.animalsFed, 10, MeadowGreen)
+                    ProgressBarRow("Matematik & Sayı", progress.balloonsPopped, 25, SkyBlue)
+                    ProgressBarRow("Dil, Sanat & Diğer", progress.bonusCompleted, 10, SunnyTertiary)
+
+                    Spacer(modifier = Modifier.height(2.dp))
+                    TextButton(onClick = onResetProgress) {
+                        Text("Tüm İlerlemeyi Sıfırla", color = CoralPrimary, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            if (!unlocked) {
+                TextButton(onClick = {
+                    if (answerInput.toIntOrNull() == a + b) {
+                        unlocked = true
+                    } else {
+                        wrongGate = true
+                    }
+                }) {
+                    Text("Giriş", style = MaterialTheme.typography.labelLarge, color = TealSecondary)
+                }
+            } else {
+                TextButton(onClick = onDismiss) {
+                    Text("Tamam", style = MaterialTheme.typography.labelLarge)
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Kapat")
+            }
+        }
+    )
+}
+
+@Composable
+private fun ProgressBarRow(
+    label: String,
+    value: Int,
+    goal: Int,
+    color: Color
+) {
+    val ratio = (value.toFloat() / goal.toFloat()).coerceIn(0f, 1f)
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(text = label, style = MaterialTheme.typography.labelMedium, color = InkSecondary)
+            Text(text = "$value / $goal", style = MaterialTheme.typography.labelMedium, color = InkPrimary)
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(10.dp)
+                .clip(RoundedCornerShape(50))
+                .background(Color(0xFFEEE8DE))
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(if (ratio == 0f) 0.04f else ratio)
+                    .height(10.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(color)
+            )
+        }
+    }
+}
