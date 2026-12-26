@@ -47,6 +47,9 @@
 - Ebeveyn panelinde çocuk profili değiştirme/oluşturma, günlük kullanım göstergesi ve raporlar bir araya getirildi.
 - Sorular ve cevap seçenekleri sesli okunabiliyor; harf kartları ve hayvan besleme seçenekleri için de ayrı sesli okuma kontrolleri eklendi.
 - Birincil oyun düğmelerinde Android TV/klavye için görünür odak durumu eklendi.
+- Sayı balonları, hafıza kartları, farklı olanı bul ve şekil eşleştirme oyunlarında seçenek/örüntü zorluğu yaş grubuna göre ayarlanır.
+- Hafıza kartları ve farklı olanı bul ızgaraları telefon/tablet/TV ekran genişliğine uyum sağlar.
+- Günlük kullanım sayacı uygulama ön plandayken 15 saniyelik aralıklarla birikir ve uygulama yeniden açıldığında gün değişimi kontrol edilir.
 - Kalan işler: tüm ekranlarda D-pad uçtan uca erişilebilirlik, içeriklerin tüm desteklenen dillere çevrilmesi, görsel kaynak/lisans denetimi, oyun bazlı raporların derinleştirilmesi ve performans testleri.
 - Bu aşamalar tamamlanınca tüm kod tek seferde gözden geçirilecek; ardından test, cihaz doğrulaması ve APK/AAB süreci başlatılacak.
 
