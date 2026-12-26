@@ -228,7 +228,29 @@ fun TopicActivityScreen(
                 }
             )
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(10.dp))
+
+            TactileButton(
+                text = "Tüm Seçenekleri Sırayla Dinle",
+                onClick = {
+                    question.options.forEachIndexed { index, option ->
+                        soundManager.speak(option.second, flush = index == 0)
+                    }
+                },
+                color = topic.accentColor,
+                shadowColor = topic.accentColor.copy(alpha = 0.55f),
+                testTag = "topic_listen_all_options_button",
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Rounded.VolumeUp,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Answer Choices Grid
             Column(
