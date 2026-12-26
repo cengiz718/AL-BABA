@@ -57,15 +57,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
-private val MemoryEmojis = listOf("🐱", "🐶", "🐰", "🍎", "⭐", "🎈", "🌸", "🚗")
+private val MemoryEmojis = listOf("🐱", "🐶", "🐰", "🍎", "⭐", "🎈", "🌸", "🚗", "🦋", "🍉", "🚀", "🐢")
 
 private data class MemoryCard(
     val uid: Int,
     val emoji: String
 )
 
-private fun buildDeck(): List<MemoryCard> {
-    val chosen = MemoryEmojis.shuffled(Random(System.nanoTime())).take(4)
+private fun buildDeck(pairCount: Int): List<MemoryCard> {
+    val chosen = MemoryEmojis.shuffled(Random(System.nanoTime())).take(pairCount.coerceIn(2, MemoryEmojis.size / 2))
     return (chosen + chosen)
         .shuffled(Random(System.nanoTime() + 17))
         .mapIndexed { idx, emoji -> MemoryCard(idx, emoji) }
@@ -83,7 +83,13 @@ fun MemoryGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var deck by remember { mutableStateOf(buildDeck()) }
+    val pairCount = when (progress.ageLevel) {
+        com.example.data.AgeLevel.AGE_3_4 -> 2
+        com.example.data.AgeLevel.AGE_5_6 -> 3
+        com.example.data.AgeLevel.AGE_7_8 -> 4
+        com.example.data.AgeLevel.AGE_9_10 -> 6
+    }
+    var deck by remember(progress.ageLevel) { mutableStateOf(buildDeck(pairCount)) }
     val flippedIndices = remember { mutableStateListOf<Int>() }
     val matchedIndices = remember { mutableStateListOf<Int>() }
     var busy by remember { mutableStateOf(false) }
@@ -91,7 +97,7 @@ fun MemoryGameScreen(
     var confettiMessage by remember { mutableStateOf<String?>(null) }
 
     fun resetGame() {
-        deck = buildDeck()
+        deck = buildDeck(pairCount)
         flippedIndices.clear()
         matchedIndices.clear()
         busy = false
@@ -180,7 +186,7 @@ fun MemoryGameScreen(
             Spacer(modifier = Modifier.height(22.dp))
 
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Adaptive(minSize = 110.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
