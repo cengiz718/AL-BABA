@@ -14,6 +14,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Her profilde yaş seviyesi, yıldız, puan, beceri geçmişi ve günlük sürenin ayrı tutulması
 - [ ] Uygulama yeniden açıldığında doğru profilin yüklenmesi
 - [ ] Günlük sürenin ön plan/arka plan ve gece yarısı geçişlerinde doğrulanması
+- [ ] Ebeveyn doğrulamasından sonra rapor paylaşımının Android paylaşım menüsünde çalışması ve kişisel veri kapsamının kontrolü
 - [ ] Çocuk verilerinin cihazda kalması; gereksiz izin/ağ bağımlılığı bulunmaması
 
 ## 3. Öğrenme ve ses
