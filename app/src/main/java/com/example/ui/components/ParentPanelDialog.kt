@@ -110,6 +110,29 @@ fun ParentPanelDialog(
                         style = MaterialTheme.typography.titleMedium,
                         color = InkPrimary
                     )
+                    Text(
+                        text = "Bugün kullanılan: ${progress.dailyUsedMinutes} / ${progress.dailyLimitMinutes} dakika",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = InkSecondary
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(9.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(Color(0xFFEFEAE2))
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(
+                                    (progress.dailyUsedMinutes.toFloat() /
+                                        progress.dailyLimitMinutes.coerceAtLeast(1)).coerceIn(0f, 1f)
+                                )
+                                .height(9.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(if (progress.dailyUsedMinutes >= progress.dailyLimitMinutes) CoralPrimary else TealSecondary)
+                        )
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
