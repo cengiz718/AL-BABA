@@ -77,6 +77,7 @@ import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.theme.SoftPeachContainer
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -117,6 +118,17 @@ private fun KucukKasifApp(context: ComponentActivity) {
     var newlyUnlockedSticker by remember { mutableStateOf<StickerItem?>(null) }
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showResetConfirm by remember { mutableStateOf(false) }
+    var showDailyLimitDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(currentScreen, progress.dailyUsedMinutes, progress.dailyLimitMinutes) {
+        if (currentScreen != AppScreen.HOME && progress.dailyUsedMinutes >= progress.dailyLimitMinutes) {
+            currentScreen = AppScreen.HOME
+            showDailyLimitDialog = true
+        } else if (currentScreen != AppScreen.HOME) {
+            delay(60_000L)
+            progressStore.recordUsageMinute()
+        }
+    }
 
     val navItems = remember {
         listOf(
@@ -443,6 +455,26 @@ private fun KucukKasifApp(context: ComponentActivity) {
                 showResetConfirm = true
             },
             onDismiss = { showSettingsDialog = false }
+        )
+    }
+
+    if (showDailyLimitDialog) {
+        AlertDialog(
+            onDismissRequest = { },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = Color.White,
+            title = { Text("Bugünkü keşif zamanı tamamlandı") },
+            text = {
+                Text("Bugün için belirlenen ${progress.dailyLimitMinutes} dakikalık öğrenme süresi doldu. Yeni süre belirlemek için ebeveyn kontrolünü açın.")
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDailyLimitDialog = false
+                    showSettingsDialog = true
+                }) {
+                    Text("Ebeveyn Ayarları", color = CoralPrimary)
+                }
+            }
         )
     }
 
