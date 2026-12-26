@@ -52,6 +52,7 @@ fun ParentPanelDialog(
     learningPlan: OfflineLearningPlan,
     childProfiles: List<ChildProfile>,
     selectedProfileId: String,
+    voiceAvailable: Boolean,
     onSelectProfile: (String) -> Unit,
     onCreateProfile: (String) -> Boolean,
     onSetDailyLimit: (Int) -> Unit,
@@ -251,6 +252,15 @@ fun ParentPanelDialog(
                         Text("Sesli Anlatım (TTS)", style = MaterialTheme.typography.bodyLarge, color = InkPrimary)
                         Switch(checked = progress.voiceEnabled, onCheckedChange = onSetVoice)
                     }
+                    Text(
+                        text = if (voiceAvailable) {
+                            "Türkçe sesli okuma hazır."
+                        } else {
+                            "Türkçe ses paketi bulunamadı veya hazırlanıyor. Cihazın metin okuma ayarlarından Türkçe ses paketini yükleyin."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (voiceAvailable) MeadowGreen else CoralPrimary
+                    )
 
                     // Graphical Development Report
                     Text(
