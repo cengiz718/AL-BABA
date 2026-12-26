@@ -37,7 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.foundation.focusable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -529,7 +528,6 @@ private fun FeaturedGameCard(
             .fillMaxWidth()
             .testTag(testTag)
             .onFocusChanged { focused = it.isFocused }
-            .focusable()
             .shadow(if (focused) 18.dp else 12.dp, RoundedCornerShape(28.dp))
             .clip(RoundedCornerShape(28.dp))
             .background(Brush.verticalGradient(listOf(Color.White, accentColor.copy(alpha = 0.07f))))
