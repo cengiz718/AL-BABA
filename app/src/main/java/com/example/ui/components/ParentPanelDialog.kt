@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.PlayerProgress
+import com.example.data.CurriculumTopics
 import com.example.data.OfflineLearningPlan
 import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralPrimary
@@ -170,8 +171,9 @@ fun ParentPanelDialog(
                     Text("Çevrimdışı öğrenme analizi", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
                     Text(learningPlan.parentSummary, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
                     learningPlan.insights.take(4).forEach { insight ->
+                        val skillTitle = CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
                         Text(
-                            text = "${insight.skillId}: %${insight.accuracyPercent} genel · %${insight.recentAccuracyPercent} son yanıtlar · ${insight.attempts} deneme",
+                            text = "$skillTitle: %${insight.accuracyPercent} genel · %${insight.recentAccuracyPercent} son yanıtlar · ${insight.attempts} deneme",
                             style = MaterialTheme.typography.bodySmall,
                             color = InkPrimary
                         )
