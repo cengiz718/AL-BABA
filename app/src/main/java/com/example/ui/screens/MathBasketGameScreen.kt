@@ -113,7 +113,7 @@ fun MathBasketGameScreen(
         List(targetCount + 3) { idx -> BasketItem(idx, fruitPair.first, fruitPair.second) }.shuffled(Random(System.nanoTime() + 3))
     }
 
-    val collectedIds = remember { mutableStateListOf<Int>() }
+    val collectedIds = remember(progress.ageLevel) { mutableStateListOf<Int>() }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
     val basketScale = remember { Animatable(1f) }
