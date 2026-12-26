@@ -30,11 +30,12 @@ object LearningReportFormatter {
             plan.insights.forEach { insight ->
                 val skillTitle = CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
                 appendLine("- $skillTitle: %${insight.accuracyPercent} genel başarı, %${insight.recentAccuracyPercent} son yanıt başarısı, ${insight.attempts} deneme.")
-                appendLine("  Gözlem güveni: %${insight.confidencePercent}; ortalama yanıt: ${insight.averageDurationSeconds} sn; önerilen zorluk: ${insight.suggestedDifficulty}/4.")
+                appendLine("  Veri miktarı göstergesi: %${insight.confidencePercent}; ortalama yanıt: ${insight.averageDurationSeconds} sn; önerilen zorluk: ${insight.suggestedDifficulty}/4.")
                 appendLine("  Öneri: ${insight.recommendation}")
             }
         }
         appendLine()
+        appendLine("Veri miktarı göstergesi, kayıt sayısına dayalı uygulama içi bir göstergedir; istatistiksel güven aralığı değildir.")
         appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinliklerindeki soru yanıtlarından hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
         appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
     }.trim()
