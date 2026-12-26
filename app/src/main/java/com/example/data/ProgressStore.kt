@@ -179,7 +179,7 @@ class ProgressStore(context: Context) {
             bonusCompleted = prefs.getInt(KEY_BONUS, 0),
             ageLevel = AgeLevel.fromId(prefs.getString(KEY_AGE_LEVEL, AgeLevel.AGE_5_6.id)),
             dailyLimitMinutes = prefs.getInt(KEY_DAILY_LIMIT, 30),
-            dailyUsedMinutes = readTodayUsageSeconds() / 60,
+            dailyUsedMinutes = DailyUsagePolicy.usedMinutes(readTodayUsageSeconds()),
             dailyUsedSeconds = readTodayUsageSeconds(),
             soundEnabled = prefs.getBoolean(KEY_SOUND, true),
             voiceEnabled = prefs.getBoolean(KEY_VOICE, true),
@@ -199,7 +199,7 @@ class ProgressStore(context: Context) {
     fun refreshDailyUsage() {
         val seconds = readTodayUsageSeconds()
         _progress.update {
-            it.copy(dailyUsedSeconds = seconds, dailyUsedMinutes = seconds / 60)
+            it.copy(dailyUsedSeconds = seconds, dailyUsedMinutes = DailyUsagePolicy.usedMinutes(seconds))
         }
     }
 
@@ -208,13 +208,13 @@ class ProgressStore(context: Context) {
         val current = if (prefs.getString(KEY_USAGE_DAY, null) == today) {
             prefs.getInt(KEY_USAGE_SECONDS, 0).coerceAtLeast(0)
         } else 0
-        val updated = current + seconds.coerceIn(1, 60)
+        val updated = DailyUsagePolicy.addSeconds(current, seconds)
         prefs.edit()
             .putString(KEY_USAGE_DAY, today)
             .putInt(KEY_USAGE_SECONDS, updated)
             .apply()
         _progress.update {
-            it.copy(dailyUsedSeconds = updated, dailyUsedMinutes = updated / 60)
+            it.copy(dailyUsedSeconds = updated, dailyUsedMinutes = DailyUsagePolicy.usedMinutes(updated))
         }
     }
 
