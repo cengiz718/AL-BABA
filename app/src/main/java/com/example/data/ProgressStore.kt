@@ -79,6 +79,15 @@ class ProgressStore(context: Context) {
     }
 
     private val _profiles = MutableStateFlow(loadProfiles())
+
+    init {
+        if (_profiles.value.none { it.id == activeProfileId }) {
+            activeProfileId = DEFAULT_PROFILE_ID
+            prefs = profilePreferences(DEFAULT_PROFILE_ID)
+            profileMeta.edit().putString(KEY_SELECTED_PROFILE, activeProfileId).apply()
+        }
+    }
+
     val profiles: StateFlow<List<ChildProfile>> = _profiles.asStateFlow()
     private val _selectedProfileId = MutableStateFlow(activeProfileId)
     val selectedProfileId: StateFlow<String> = _selectedProfileId.asStateFlow()
