@@ -63,6 +63,36 @@ class ProgressStore(context: Context) {
     private val _progress = MutableStateFlow(load())
     val progress: StateFlow<PlayerProgress> = _progress.asStateFlow()
 
+    private val _learningPlan = MutableStateFlow(OfflineLearningEngine.analyze(loadAttempts()))
+    val learningPlan: StateFlow<OfflineLearningPlan> = _learningPlan.asStateFlow()
+
+    private fun loadAttempts(): List<LearningAttempt> = prefs
+        .getStringSet(KEY_LEARNING_ATTEMPTS, emptySet())
+        .orEmpty()
+        .mapNotNull { encoded ->
+            val parts = encoded.split('|')
+            if (parts.size != 4) return@mapNotNull null
+            val duration = parts[2].toLongOrNull() ?: return@mapNotNull null
+            val timestamp = parts[3].toLongOrNull() ?: return@mapNotNull null
+            LearningAttempt(parts[0], parts[1] == "1", duration, timestamp)
+        }
+        .sortedBy { it.occurredAtEpochMs }
+
+    fun recordSkillAttempt(skillId: String, isCorrect: Boolean, durationMs: Long) {
+        if (skillId.isBlank()) return
+        val updated = (loadAttempts() + LearningAttempt(
+            skillId = skillId,
+            isCorrect = isCorrect,
+            durationMs = durationMs.coerceAtLeast(0),
+            occurredAtEpochMs = System.currentTimeMillis()
+        )).takeLast(MAX_STORED_ATTEMPTS)
+        prefs.edit().putStringSet(
+            KEY_LEARNING_ATTEMPTS,
+            updated.map { "${it.skillId}|${if (it.isCorrect) 1 else 0}|${it.durationMs}|${it.occurredAtEpochMs}" }.toSet()
+        ).apply()
+        _learningPlan.value = OfflineLearningEngine.analyze(updated)
+    }
+
     private fun load(): PlayerProgress {
         val stars = prefs.getInt(KEY_STARS, 0)
         return PlayerProgress(
@@ -205,5 +235,7 @@ class ProgressStore(context: Context) {
         private const val KEY_DAILY_LIMIT = "daily_limit_minutes"
         private const val KEY_SOUND = "sound_enabled"
         private const val KEY_VOICE = "voice_enabled"
+        private const val KEY_LEARNING_ATTEMPTS = "learning_attempts"
+        private const val MAX_STORED_ATTEMPTS = 500
     }
 }
