@@ -2,6 +2,7 @@
     <string name="app_name">Kaşifci</string>
     <string name="home_greeting">Kâşifio Keşif Dünyası</string>
     <string name="home_subtitle">Öğren • Keşfet • Geliş</string>
+    <string name="home_tagline">ÖĞREN • KEŞFET • GELİŞ</string>
     <string name="nav_home">Oyunlar</string>
     <string name="nav_curriculum">Müfredat</string>
     <string name="nav_shapes">Şekiller</string>
