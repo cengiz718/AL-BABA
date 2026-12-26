@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -284,15 +285,33 @@ fun LettersGameScreen(
                                     .clickable(enabled = !solved) { pick(card) },
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = card.letter,
-                                    style = MaterialTheme.typography.displayLarge.copy(
-                                        fontSize = 48.sp,
-                                        fontWeight = FontWeight.Bold
-                                    ),
-                                    color = if (isCorrect) Color.White else card.color,
-                                    textAlign = TextAlign.Center
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center
+                                ) {
+                                    Text(
+                                        text = card.letter,
+                                        style = MaterialTheme.typography.displayLarge.copy(
+                                            fontSize = 48.sp,
+                                            fontWeight = FontWeight.Bold
+                                        ),
+                                        color = if (isCorrect) Color.White else card.color,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    IconButton(
+                                        onClick = {
+                                            soundManager.speak("${card.letter}. ${card.word}")
+                                        },
+                                        modifier = Modifier.size(42.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.VolumeUp,
+                                            contentDescription = "${card.letter} harfini ve ${card.word} kelimesini sesli oku",
+                                            tint = if (isCorrect) Color.White else card.color,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
