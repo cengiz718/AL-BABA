@@ -14,11 +14,15 @@ enum class AgeLevel(
     val levelTitle: String
 ) {
     AGE_3_4("3_4", "3-4 Yaş", "36-48 Ay", "🌱", "Keşif Seviyesi"),
-    AGE_4_5("4_5", "4-5 Yaş", "48-60 Ay", "🌿", "Gelişim Seviyesi"),
-    AGE_5_6("5_6", "5-6 Yaş", "60-72 Ay", "🌳", "İlkokula Hazırlık");
+    AGE_5_6("5_6", "5-6 Yaş", "60-72 Ay", "🌳", "İlkokula Hazırlık"),
+    AGE_7_8("7_8", "7-8 Yaş", "84-96 Ay", "🚀", "Gelişim ve Keşif"),
+    AGE_9_10("9_10", "9-10 Yaş", "108-120 Ay", "🏆", "İleri Seviye");
 
     companion object {
-        fun fromId(id: String?): AgeLevel = entries.firstOrNull { it.id == id } ?: AGE_4_5
+        fun fromId(id: String?): AgeLevel = when (id) {
+            "4_5" -> AGE_5_6 // Migrate the previous profile selection.
+            else -> entries.firstOrNull { it.id == id } ?: AGE_5_6
+        }
     }
 }
 
@@ -37,7 +41,7 @@ data class PlayerProgress(
     val animalsFed: Int = 0,
     val balloonsPopped: Int = 0,
     val bonusCompleted: Int = 0,
-    val ageLevel: AgeLevel = AgeLevel.AGE_4_5,
+    val ageLevel: AgeLevel = AgeLevel.AGE_5_6,
     val dailyLimitMinutes: Int = 30,
     val soundEnabled: Boolean = true,
     val voiceEnabled: Boolean = true,
@@ -102,7 +106,7 @@ class ProgressStore(context: Context) {
             animalsFed = prefs.getInt(KEY_ANIMALS, 0),
             balloonsPopped = prefs.getInt(KEY_BALLOONS, 0),
             bonusCompleted = prefs.getInt(KEY_BONUS, 0),
-            ageLevel = AgeLevel.fromId(prefs.getString(KEY_AGE_LEVEL, AgeLevel.AGE_4_5.id)),
+            ageLevel = AgeLevel.fromId(prefs.getString(KEY_AGE_LEVEL, AgeLevel.AGE_5_6.id)),
             dailyLimitMinutes = prefs.getInt(KEY_DAILY_LIMIT, 30),
             soundEnabled = prefs.getBoolean(KEY_SOUND, true),
             voiceEnabled = prefs.getBoolean(KEY_VOICE, true),
@@ -221,6 +225,8 @@ class ProgressStore(context: Context) {
             voiceEnabled = _progress.value.voiceEnabled
         )
         _progress.value = reset
+        prefs.edit().remove(KEY_LEARNING_ATTEMPTS).apply()
+        _learningPlan.value = OfflineLearningEngine.analyze(emptyList())
         save(reset)
     }
 
