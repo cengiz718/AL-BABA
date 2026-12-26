@@ -32,6 +32,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.example.R
 import com.example.data.PlayerProgress
 import com.example.data.ChildProfile
 import com.example.data.CurriculumTopics
@@ -276,7 +278,7 @@ fun ParentPanelDialog(
 
                     Text("Çevrimdışı öğrenme analizi", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
                     TextButton(onClick = onShareReport) {
-                        Text("Gelişim Raporunu Paylaş", color = TealSecondary, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.parent_share_report), color = TealSecondary, fontWeight = FontWeight.Bold)
                     }
                     Text(learningPlan.parentSummary, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
                     learningPlan.insights.take(4).forEach { insight ->
