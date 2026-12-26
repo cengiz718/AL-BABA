@@ -77,30 +77,35 @@ private fun newPatternRound(ageLevel: AgeLevel): PatternRound {
     val c = set[2]
     return when (ageLevel) {
         AgeLevel.AGE_3_4 -> {
-            // Simple ABAB with 2 choices for 3-4 years
             PatternRound(
                 sequence = listOf(a, b, a),
                 answer = b,
                 choices = listOf(a, b).shuffled(Random(System.nanoTime() + 9)),
-                levelLabel = "3-4 Yaş • Basit ABAB"
+                levelLabel = "3-4 Yaş • Basit AB"
             )
         }
-        AgeLevel.AGE_4_5 -> {
-            // Classic ABABA with 3 choices for 4-5 years
+        AgeLevel.AGE_5_6 -> {
             PatternRound(
                 sequence = listOf(a, b, a, b, a),
                 answer = b,
                 choices = listOf(a, b, c).shuffled(Random(System.nanoTime() + 9)),
-                levelLabel = "4-5 Yaş • İkili Örüntü"
+                levelLabel = "5-6 Yaş • İkili Örüntü"
             )
         }
-        AgeLevel.AGE_5_6 -> {
-            // Triple ABCAB -> C pattern for 5-6 years school readiness
+        AgeLevel.AGE_7_8 -> {
             PatternRound(
                 sequence = listOf(a, b, c, a, b),
                 answer = c,
                 choices = listOf(a, b, c).shuffled(Random(System.nanoTime() + 9)),
-                levelLabel = "5-6 Yaş • Üçlü ABC"
+                levelLabel = "7-8 Yaş • Üçlü Örüntü"
+            )
+        }
+        AgeLevel.AGE_9_10 -> {
+            PatternRound(
+                sequence = listOf(a, b, c, a, b, c, a),
+                answer = b,
+                choices = listOf(a, b, c).shuffled(Random(System.nanoTime() + 9)),
+                levelLabel = "9-10 Yaş • İleri Örüntü"
             )
         }
     }
