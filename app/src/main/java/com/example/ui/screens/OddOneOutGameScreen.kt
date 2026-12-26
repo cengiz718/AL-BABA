@@ -78,9 +78,14 @@ private data class OddRound(
     val oddName: String
 )
 
-private fun createOddRound(): OddRound {
+private fun createOddRound(ageLevel: com.example.data.AgeLevel): OddRound {
     val pair = OddPairs.random(Random(System.nanoTime()))
-    val count = 6
+    val count = when (ageLevel) {
+        com.example.data.AgeLevel.AGE_3_4 -> 3
+        com.example.data.AgeLevel.AGE_5_6 -> 4
+        com.example.data.AgeLevel.AGE_7_8 -> 5
+        com.example.data.AgeLevel.AGE_9_10 -> 6
+    }
     val oddIdx = Random(System.nanoTime() + 3).nextInt(count)
     val list = List(count) { i -> if (i == oddIdx) pair.oddEmoji else pair.normalEmoji }
     return OddRound(list, oddIdx, pair.oddName)
@@ -98,7 +103,7 @@ fun OddOneOutGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var round by remember { mutableStateOf(createOddRound()) }
+    var round by remember(progress.ageLevel) { mutableStateOf(createOddRound(progress.ageLevel)) }
     var solved by remember { mutableStateOf(false) }
     var wrongIdx by remember { mutableIntStateOf(-1) }
     var confettiKey by remember { mutableIntStateOf(0) }
@@ -123,7 +128,7 @@ fun OddOneOutGameScreen(
             scope.launch {
                 delay(1200)
                 solved = false
-                round = createOddRound()
+                round = createOddRound(progress.ageLevel)
             }
         } else {
             wrongIdx = index
@@ -179,7 +184,7 @@ fun OddOneOutGameScreen(
             Spacer(modifier = Modifier.height(26.dp))
 
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Adaptive(minSize = 120.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
