@@ -17,7 +17,9 @@ data class TopicQuestion(
     val visualEmoji: String,
     val options: List<Pair<String, String>>, // (emoji, label)
     val correctIndex: Int,
-    val praiseSpeech: String
+    val praiseSpeech: String,
+    val minAge: Int = 3,
+    val maxAge: Int = 10
 )
 
 data class CurriculumTopic(
@@ -231,7 +233,9 @@ private fun generate100QuestionsForTopic(topicId:String):List<TopicQuestion> {
             visualEmoji=item.visual,
             options=options,
             correctIndex=options.indexOfFirst { it.second==item.answer },
-            praiseSpeech="Aferin! " + item.explain
+            praiseSpeech="Aferin! " + item.explain,
+            minAge = 3 + (index * 2),
+            maxAge = 4 + (index * 2)
         )
     }
 }
