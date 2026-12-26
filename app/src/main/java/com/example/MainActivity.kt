@@ -145,9 +145,12 @@ private fun KucukKasifApp(context: ComponentActivity) {
     }
 
     LaunchedEffect(isAppForeground, progress.dailyUsedSeconds, progress.dailyLimitMinutes) {
-        if (isAppForeground && progress.dailyUsedMinutes < progress.dailyLimitMinutes) {
+        if (isAppForeground) {
             delay(15_000L)
-            progressStore.recordUsageSeconds(15)
+            progressStore.refreshDailyUsage()
+            if (progress.dailyUsedMinutes < progress.dailyLimitMinutes) {
+                progressStore.recordUsageSeconds(15)
+            }
         }
     }
 
