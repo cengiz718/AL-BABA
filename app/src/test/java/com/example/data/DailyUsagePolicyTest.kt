@@ -1,0 +1,25 @@
+package com.example.data
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class DailyUsagePolicyTest {
+    @Test fun secondsAccumulateWithoutLosingPartialMinutes() {
+        assertEquals(45, DailyUsagePolicy.addSeconds(30, 15))
+        assertEquals(0, DailyUsagePolicy.usedMinutes(59))
+        assertEquals(1, DailyUsagePolicy.usedMinutes(60))
+        assertEquals(2, DailyUsagePolicy.usedMinutes(120))
+    }
+
+    @Test fun limitOnlyTripsAfterFullConfiguredMinutes() {
+        assertFalse(DailyUsagePolicy.isLimitReached(899, 15))
+        assertTrue(DailyUsagePolicy.isLimitReached(900, 15))
+    }
+
+    @Test fun invalidNegativeUsageIsClamped() {
+        assertEquals(0, DailyUsagePolicy.usedMinutes(-90))
+        assertEquals(15, DailyUsagePolicy.addSeconds(-20, 15))
+    }
+}
