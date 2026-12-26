@@ -134,7 +134,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
                     prompt = "$a + $b kaç eder? (#$i/100)",
                     speechPrompt = "$a ile $b sayısını toplarsak kaç eder?",
                     visualEmoji = "➕",
-                    options = listOf("🔢" to "$sum", "🔢" to "$wrong1", "🔢" to "$wrong2").shuffled(rng),
+                    options = listOf("🔢" to "$sum", "🔢" to "$wrong1", "🔢" to "$wrong2"),
                     correctIndex = 0,
                     praiseSpeech = "Harika! Doğru sonuç $sum!"
                 )
@@ -377,8 +377,8 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
 }
 
 val CurriculumTopics = listOf(
-    CurriculumTopic("kelile_dimme", "Kelile ve Dimme Hikayeleri", "100 Çevrimdışı Masal", "Masallar ve Ahlak", "🦁", BerryPurple, generate100QuestionsForTopic("kelile_dimme")),
-    CurriculumTopic("time_country", "Zaman, Takvim & Ülkemiz", "100 Çevrimdışı Soru", "Hayat Bilgisi", "🇹🇷", CoralPrimary, generate100QuestionsForTopic("time_country")),
+    CurriculumTopic("kelile_dimme", "Kelile ve Dimme Hikayeleri", "Masal ve Etkinlikler", "Masallar ve Ahlak", "🦁", BerryPurple, generate100QuestionsForTopic("kelile_dimme")),
+    CurriculumTopic("time_country", "Zaman, Takvim & Ülkemiz", "Alıştırmalar ve Etkinlikler", "Hayat Bilgisi", "🇹🇷", CoralPrimary, generate100QuestionsForTopic("time_country")),
     CurriculumTopic("values_education", "Değerler Eğitimi", "100 Çevrimdışı Soru", "Değerler ve Ahlak", "❤️", SunnyTertiary, generate100QuestionsForTopic("values_education")),
     CurriculumTopic("math_plus", "Matematik & 1-20", "100 Çevrimdışı Soru", "Matematik ve Sayılar", "➕", SkyBlue, generate100QuestionsForTopic("math_plus")),
     CurriculumTopic("seasons_weather", "Mevsimler & Hava", "100 Çevrimdışı Soru", "Doğa ve Mevsimler", "☀️", SunnyTertiary, generate100QuestionsForTopic("seasons_weather")),
