@@ -102,14 +102,19 @@ private data class ShapeChallenge(
 
 private val PraiseMessages = listOf("Harika!", "Aferin Sana!", "Süpersin!", "Bravo Kâşif!")
 
-private fun generateChallenge(mode: MatchMode, roundNumber: Int): ShapeChallenge {
+private fun generateChallenge(mode: MatchMode, roundNumber: Int, ageLevel: com.example.data.AgeLevel): ShapeChallenge {
     val shapes = ToyShapeType.entries
     val colors = ToyColorType.entries
     val targetShape = shapes.random()
     val targetColor = colors.random()
     val target = ShapeOption("${targetShape.name}_${targetColor.name}", targetShape, targetColor)
 
-    val optionCount = if (roundNumber < 2) 2 else 4
+    val optionCount = when (ageLevel) {
+        com.example.data.AgeLevel.AGE_3_4 -> 2
+        com.example.data.AgeLevel.AGE_5_6 -> if (roundNumber < 2) 2 else 3
+        com.example.data.AgeLevel.AGE_7_8 -> if (roundNumber < 2) 3 else 4
+        com.example.data.AgeLevel.AGE_9_10 -> 4
+    }
     val choices = mutableListOf(target)
     var guard = 0
     while (choices.size < optionCount && guard < 40) {
@@ -159,8 +164,8 @@ fun ShapesGameScreen(
     val scope = rememberCoroutineScope()
 
     var mode by remember { mutableStateOf(MatchMode.BOTH) }
-    var round by remember { mutableIntStateOf(0) }
-    var challenge by remember { mutableStateOf(generateChallenge(MatchMode.BOTH, 0)) }
+    var round by remember(progress.ageLevel) { mutableIntStateOf(0) }
+    var challenge by remember(progress.ageLevel) { mutableStateOf(generateChallenge(MatchMode.BOTH, 0, progress.ageLevel)) }
     var isSolved by remember { mutableStateOf(false) }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -180,6 +185,14 @@ fun ShapesGameScreen(
         label = "float_y"
     )
 
+    LaunchedEffect(progress.ageLevel) {
+        mode = MatchMode.BOTH
+        round = 0
+        isSolved = false
+        wrongOptionId = null
+        challenge = generateChallenge(mode, round, progress.ageLevel)
+    }
+
     LaunchedEffect(challenge) {
         soundManager.speak(challenge.speechText)
     }
@@ -189,7 +202,7 @@ fun ShapesGameScreen(
         isSolved = false
         wrongOptionId = null
         round += 1
-        challenge = generateChallenge(newMode, round)
+        challenge = generateChallenge(newMode, round, progress.ageLevel)
     }
 
     fun checkAnswer(option: ShapeOption) {
