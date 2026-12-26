@@ -1,5 +1,6 @@
 package com.example
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -52,6 +53,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.audio.SoundManager
 import com.example.data.CurriculumTopic
+import com.example.data.LearningReportFormatter
 import com.example.data.ProgressStore
 import com.example.data.StickerItem
 import com.example.ui.components.ParentPanelDialog
@@ -492,6 +494,23 @@ private fun KucukKasifApp(context: ComponentActivity) {
             onResetProgress = {
                 showSettingsDialog = false
                 showResetConfirm = true
+            },
+            onShareReport = {
+                val report = LearningReportFormatter.format(
+                    childName = selectedProfileName,
+                    ageLabel = progress.ageLevel.label,
+                    stars = progress.stars,
+                    score = progress.score,
+                    usedMinutes = progress.dailyUsedMinutes,
+                    dailyLimitMinutes = progress.dailyLimitMinutes,
+                    plan = learningPlan
+                )
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, "Kaşifci gelişim raporu")
+                    putExtra(Intent.EXTRA_TEXT, report)
+                }
+                context.startActivity(Intent.createChooser(shareIntent, "Gelişim raporunu paylaş"))
             },
             onDismiss = { showSettingsDialog = false }
         )
