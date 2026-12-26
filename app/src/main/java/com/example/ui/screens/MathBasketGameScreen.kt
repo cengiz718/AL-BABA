@@ -87,8 +87,9 @@ private val NumberWordsTr = mapOf(
 private fun getTargetForAge(level: AgeLevel): Int {
     return when (level) {
         AgeLevel.AGE_3_4 -> 3
-        AgeLevel.AGE_4_5 -> 5
-        AgeLevel.AGE_5_6 -> 7
+        AgeLevel.AGE_5_6 -> 5
+        AgeLevel.AGE_7_8 -> 7
+        AgeLevel.AGE_9_10 -> 8
     }
 }
 
