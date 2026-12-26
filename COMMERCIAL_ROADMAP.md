@@ -32,10 +32,18 @@
 - Release imzası, Play App Signing ve Android App Bundle.
 - Mağaza görselleri, açıklama, yaş derecelendirmesi ve destek kanalı.
 
-## İlk teknik teslimat
+## İlk teknik teslimat — kodlandı
 - Bulut AI bağımlılığı olmadan çalışan OfflineLearningEngine.
-- Beceri bazlı zayıf alan ve sonraki oturum önerisi.
-- Çekirdek analiz için birim testleri.
+- Beceri bazlı genel ve yakın dönem başarı analizi, örneklem güveni ve ortalama cevap süresi.
+- Ebeveyn panelinde açıklanabilir tekrar ve zorluk önerileri.
+- 25 başlığın tamamında 100 özgün çevrimdışı soru; her başlıkta dört yaş bandına ayrılmış soru.
+- Soru seçenekleri karıştırılırken doğru cevap indeksinin korunması.
+- Öğrenme motoru ve müfredat bütünlüğü için birim testleri.
+
+## Geliştirme sırası
+- APK ve cihaz derlemeleri son planlı incelemeye kadar duraklatıldı.
+- Sıradaki işler: çoklu çocuk profilleri, günlük süre sınırının uygulanması, ebeveyn raporlarının genişletilmesi, arayüz yerelleştirmesi ve TV kumanda erişilebilirliği.
+- Bu aşamalar tamamlanınca tüm kod tek seferde gözden geçirilecek; ardından test, cihaz doğrulaması ve APK/AAB süreci başlatılacak.
 
 ## Yayın öncesi kabul ölçütleri
 - Her soru doğru cevap indeksiyle tutarlı.
