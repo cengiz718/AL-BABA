@@ -11,6 +11,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.util.Locale
+import java.util.ArrayDeque
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
@@ -19,7 +20,9 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var tts: TextToSpeech? = null
+    @Volatile
     private var ttsReady = false
+    private val pendingSpeech = ArrayDeque<Pair<String, Boolean>>()
 
     @Volatile
     var soundEnabled: Boolean = true
@@ -54,10 +57,32 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
                 }
             }
         }
+        if (ttsReady) flushPendingSpeech()
     }
 
     fun speak(text: String, flush: Boolean = true) {
-        if (!voiceEnabled || !ttsReady) return
+        if (!voiceEnabled || text.isBlank()) return
+        synchronized(pendingSpeech) {
+            if (!ttsReady) {
+                // Keep early screen prompts until Android finishes initializing TTS.
+                if (pendingSpeech.size >= 12) pendingSpeech.removeFirst()
+                pendingSpeech.addLast(text to flush)
+                return
+            }
+            speakNow(text, flush)
+        }
+    }
+
+    private fun flushPendingSpeech() {
+        synchronized(pendingSpeech) {
+            while (pendingSpeech.isNotEmpty()) {
+                val (text, flush) = pendingSpeech.removeFirst()
+                speakNow(text, flush)
+            }
+        }
+    }
+
+    private fun speakNow(text: String, flush: Boolean) {
         runCatching {
             val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
             tts?.speak(text, mode, null, "kk_${System.nanoTime()}")
