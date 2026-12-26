@@ -388,7 +388,7 @@ fun ShapesGameScreen(
 
             // Choice Grid
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Adaptive(minSize = 140.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
