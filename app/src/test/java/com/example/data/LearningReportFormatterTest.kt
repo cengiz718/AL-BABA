@@ -22,7 +22,7 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("Profil: Ada"))
         assertTrue(report.contains("5–6 yaş"))
         assertTrue(report.contains("14 / 30 dakika"))
-        assertTrue(report.contains("math_plus"))
+        assertTrue(report.contains("Matematik & 1-20"))
         assertTrue(report.contains("klinik"))
     }
 
