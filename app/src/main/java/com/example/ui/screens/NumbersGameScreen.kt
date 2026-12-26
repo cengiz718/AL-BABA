@@ -106,7 +106,7 @@ fun NumbersGameScreen(
     var targetCount by remember(progress.ageLevel) {
         mutableIntStateOf(targetRange.first.coerceAtLeast(2))
     }
-    val poppedIds = remember { mutableStateListOf<Int>() }
+    val poppedIds = remember(progress.ageLevel) { mutableStateListOf<Int>() }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
 
