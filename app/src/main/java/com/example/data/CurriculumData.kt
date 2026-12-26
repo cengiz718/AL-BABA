@@ -88,292 +88,152 @@ val MebDevelopmentDomains = listOf(
     )
 )
 
-private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
-    val list = mutableListOf<TopicQuestion>()
-    val rng = Random(topicId.hashCode().toLong())
+private data class QuestionSeed(val prompt:String,val visual:String,val answer:String,val wrong:List<String>,val explain:String)
+private fun qs(p:String,v:String,a:String,w1:String,w2:String,e:String)=QuestionSeed(p,v,a,listOf(w1,w2),e)
 
-    for (i in 1..100) {
-        val q = when (topicId) {
-            "kelile_dimme" -> {
-                TopicQuestion(
-                    prompt = "Kelile ve Dimme hikâyesini keşfet",
-                    speechPrompt = "Kelile ve Dimme masallarından güzel bir ahlak dersi ve hikaye sorusu.",
-                    visualEmoji = "🦁🦊",
-                    options = listOf("🌟" to "Doğru Ahlak & Dostluk", "🌀" to "Kötülük", "❓" to "Yanlış"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika! Kelile ve Dimme masallarını çok iyi öğrendin!"
-                )
-            }
-            "time_country" -> {
-                TopicQuestion(
-                    prompt = "Zamanı ve takvimi keşfet",
-                    speechPrompt = "Takvim, günler, aylar ve başkentimiz Ankara hakkında bilgi sorusu.",
-                    visualEmoji = "🇹🇷📅",
-                    options = listOf("🌟" to "Doğru Bilgi", "🌀" to "Yanlış", "❓" to "Bilinmiyor"),
-                    correctIndex = 0,
-                    praiseSpeech = "Mükemmel! Vatanımızı ve takvimi çok iyi biliyorsun!"
-                )
-            }
-            "values_education" -> {
-                TopicQuestion(
-                    prompt = "Güzel davranışı seç",
-                    speechPrompt = "Güzel ahlak, yardımlaşma ve dürüstlük üzerine bir değer sorusu.",
-                    visualEmoji = "❤️🤝",
-                    options = listOf("🌟" to "Sevgi & Saygı", "🌀" to "Kötü Davranış", "❓" to "Umursamamak"),
-                    correctIndex = 0,
-                    praiseSpeech = "Aferin! Değerlerimizi çok güzel benimsedin!"
-                )
-            }
-            "math_plus" -> {
-                val a = rng.nextInt(1, 12)
-                val b = rng.nextInt(1, 10)
-                val sum = a + b
-                val wrong1 = (sum + 1).coerceIn(2, 25)
-                val wrong2 = (sum - 1).coerceIn(1, 24)
-                TopicQuestion(
-                    prompt = "$a + $b kaç eder?",
-                    speechPrompt = "$a ile $b sayısını toplarsak kaç eder?",
-                    visualEmoji = "➕",
-                    options = listOf("🔢" to "$sum", "🔢" to "$wrong1", "🔢" to "$wrong2"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika! Doğru sonuç $sum!"
-                )
-            }
-            "seasons_weather" -> {
-                TopicQuestion(
-                    prompt = "Mevsimler ve hava olayları",
-                    speechPrompt = "Mevsimler, hava durumu ve doğa olayları sorusu.",
-                    visualEmoji = "☀️❄️",
-                    options = listOf("🌟" to "Doğru Mevsim", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika! Mevsimleri çok iyi biliyorsun!"
-                )
-            }
-            "space_astronomy" -> {
-                TopicQuestion(
-                    prompt = "Uzay ve astronomiyi keşfet",
-                    speechPrompt = "Gezegenler, yıldızlar, ay ve güneş hakkında uzay sorusu.",
-                    visualEmoji = "🚀🌕",
-                    options = listOf("🌟" to "Doğru Bilgi", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Müthiş astronot! Uzayı çok iyi keşfediyorsun!"
-                )
-            }
-            "science_experiments" -> {
-                TopicQuestion(
-                    prompt = "Fen deneyini keşfet",
-                    speechPrompt = "Basit fizik ve fen deneyi sorusu.",
-                    visualEmoji = "🧪🔬",
-                    options = listOf("🌟" to "Doğru Sonuç", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Tebrikler küçük bilim insanı!"
-                )
-            }
-            "islamic_values" -> {
-                TopicQuestion(
-                    prompt = "Güzel değerleri keşfet",
-                    speechPrompt = "Besmele, şükür ve dini bilgiler sorusu.",
-                    visualEmoji = "🌙🤲",
-                    options = listOf("🌟" to "Doğru Bilgi", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Maşallah! Güzel bilgileri çok güzel öğrendin!"
-                )
-            }
-            "opposites" -> {
-                TopicQuestion(
-                    prompt = "Renk ve zıt kavramı bul",
-                    speechPrompt = "Zıt anlamlı kavramlar ve renk karışımları sorusu.",
-                    visualEmoji = "🌓",
-                    options = listOf("🌟" to "Doğru Kavram", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika! Zıt kavramları çok iyi kavradın!"
-                )
-            }
-            "language_story" -> {
-                TopicQuestion(
-                    prompt = "Hikâyeyi tamamla",
-                    speechPrompt = "Kelime hazinesi ve hikaye tamamlama sorusu.",
-                    visualEmoji = "📖",
-                    options = listOf("🌟" to "Doğru Kelime", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika kelime dağarcığı!"
-                )
-            }
-            "nature" -> {
-                TopicQuestion(
-                    prompt = "Doğa ve canlıları keşfet",
-                    speechPrompt = "Canlılar, bitkiler ve çevre koruma sorusu.",
-                    visualEmoji = "🌱",
-                    options = listOf("🌟" to "Doğru Bilgi", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Doğru! Doğa dostu kâşif!"
-                )
-            }
-            "emotions" -> {
-                TopicQuestion(
-                    prompt = "Duyguyu tanı",
-                    speechPrompt = "Duygular, empati ve paylaşma sorusu.",
-                    visualEmoji = "😊",
-                    options = listOf("🌟" to "Doğru Duygu", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Aferin! Paylaşmak çok güzeldir!"
-                )
-            }
-            "self_care" -> {
-                TopicQuestion(
-                    prompt = "Doğru öz bakım alışkanlığını seç",
-                    speechPrompt = "Temizlik, hijyen ve kişisel güvenlik sorusu.",
-                    visualEmoji = "🪥",
-                    options = listOf("🌟" to "Doğru Alışkanlık", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika! Temizlik sağlık demektir!"
-                )
-            }
-            "values" -> {
-                TopicQuestion(
-                    prompt = "Güvenli davranışı seç",
-                    speechPrompt = "Trafik kuralları ve toplumsal yaşam sorusu.",
-                    visualEmoji = "🚦",
-                    options = listOf("🌟" to "Doğru Kural", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Doğru! Kurallara uymak çok önemlidir!"
-                )
-            }
-            "art_craft" -> {
-                TopicQuestion(
-                    prompt = "Sanat ve hareket etkinliği",
-                    speechPrompt = "Sanat, el becerisi ve drama sorusu.",
-                    visualEmoji = "🎭",
-                    options = listOf("🌟" to "Doğru Sanat", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika el becerisi ve sanat!"
-                )
-            }
-            "english" -> {
-                TopicQuestion(
-                    prompt = "Choose the correct English word",
-                    speechPrompt = "English word and greeting practice.",
-                    visualEmoji = "🇬🇧",
-                    options = listOf("🌟" to "Correct English", "🌀" to "Wrong", "❓" to "Unknown"),
-                    correctIndex = 0,
-                    praiseSpeech = "Great job! English master!"
-                )
-            }
-            "shapes_3d" -> {
-                TopicQuestion(
-                    prompt = "3D şekli ve rengini eşleştir",
-                    speechPrompt = "Geometrik şekiller ve 3D bloklar sorusu.",
-                    visualEmoji = "🟦",
-                    options = listOf("🌟" to "Doğru Şekil", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Mükemmel eşleştirme!"
-                )
-            }
-            "animals_feed" -> {
-                TopicQuestion(
-                    prompt = "Hayvan dostunu tanı",
-                    speechPrompt = "Sevimli hayvanları tanıma ve besleme sorusu.",
-                    visualEmoji = "🐾",
-                    options = listOf("🌟" to "Doğru Eşleşme", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika hayvan dostu!"
-                )
-            }
-            "number_balloons" -> {
-                TopicQuestion(
-                    prompt = "Sayı balonlarını say",
-                    speechPrompt = "Balon patlatma ve miktar eşleştirme sorusu.",
-                    visualEmoji = "🎈",
-                    options = listOf("🌟" to "Doğru Sayı", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Süper sayma becerisi!"
-                )
-            }
-            "shadow_game" -> {
-                TopicQuestion(
-                    prompt = "Gölgeyi eşleştir",
-                    speechPrompt = "Gölgeyi nesneyle eşleştirme ve dikkat sorusu.",
-                    visualEmoji = "🌒",
-                    options = listOf("🌟" to "Doğru Gölge", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika dikkat!"
-                )
-            }
-            "odd_one" -> {
-                TopicQuestion(
-                    prompt = "Farklı olanı bul",
-                    speechPrompt = "Görsel zekâ ve farklı olanı bulma sorusu.",
-                    visualEmoji = "🔍",
-                    options = listOf("🌟" to "Farklı Nesne", "🌀" to "Aynı", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Keskin gözlü kâşif!"
-                )
-            }
-            "letters_abc" -> {
-                TopicQuestion(
-                    prompt = "Harf ve sesleri keşfet",
-                    speechPrompt = "Harfler, ses farkındalığı ve okuryazarlık sorusu.",
-                    visualEmoji = "🔤",
-                    options = listOf("🌟" to "Doğru Harf", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Tebrikler, harika okuma temeli!"
-                )
-            }
-            "memory_cards" -> {
-                TopicQuestion(
-                    prompt = "Hafıza kartlarını eşleştir",
-                    speechPrompt = "Hafıza kartı eşleştirme ve akıl yürütme sorusu.",
-                    visualEmoji = "🧠",
-                    options = listOf("🌟" to "Doğru Eşleşme", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Süper hafıza!"
-                )
-            }
-            "pattern_logic" -> {
-                TopicQuestion(
-                    prompt = "Örüntüyü tamamla",
-                    speechPrompt = "Sıralı örüntü ve mantık tamamlama sorusu.",
-                    visualEmoji = "🧩",
-                    options = listOf("🌟" to "Doğru Öğe", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
-                    correctIndex = 0,
-                    praiseSpeech = "Mantık kahramanı!"
-                )
-            }
-            "superman_wolf" -> {
-                TopicQuestion(
-                    prompt = "Kahramanlarla maceraya katıl",
-                    speechPrompt = "Süpermen ve Bilge Kurt ile cesaret ve dostluk sorusu.",
-                    visualEmoji = "🦸‍♂️🐺",
-                    options = listOf("🌟" to "Cesaret ve İyilik", "🌀" to "Kötülük", "❓" to "Kaçış"),
-                    correctIndex = 0,
-                    praiseSpeech = "Yaşasın! Süper kahraman ve kurt dostumuzla başardın!"
-                )
-            }
-            else -> {
-                TopicQuestion(
-                    prompt = "Doğru seçeneği bul",
-                    speechPrompt = "Doğru seçeneğe dokun ve yıldız kazan!",
-                    visualEmoji = "⭐",
-                    options = listOf("🌟" to "Doğru", "❌" to "Yanlış"),
-                    correctIndex = 0,
-                    praiseSpeech = "Harika bildin!"
-                )
-            }
-        }
+/** Curated offline questions: meaningful prompts, plausible distractors and explanations. */
+private val questionBank:Map<String,List<QuestionSeed>> = mapOf(
+"kelile_dimme" to listOf(
+qs("Arkadaşın sırrını paylaştı. Ne yapmalısın?","🤫","Sırrını korumalıyım","Herkese anlatmalıyım","Onunla alay etmeliyim","Güven arkadaşlığın temelidir."),
+qs("İki arkadaş anlaşmazlık yaşarsa ne yapmalı?","🤝","Birbirini dinlemeli","Bağırmalı","Oyunu bozmalı","Dinlemek anlaşmayı kolaylaştırır."),
+qs("Bir hata yaptığında ne yapmalısın?","💛","Özür dileyip düzeltmeliyim","Başkalarını suçlamalıyım","Saklamalıyım","Hataları kabul etmek öğrenmenin parçasıdır."),
+qs("Bir söz vermeden önce ne düşünmeliyiz?","💬","Yapıp yapamayacağımızı","Sadece ödülü","Başkalarının eşyasını","Verdiğimiz sözü tutmak önemlidir.")),
+"time_country" to listOf(
+qs("Bir haftada kaç gün vardır?","📅","7","5","10","Bir hafta yedi günden oluşur."),
+qs("Türkiye'nin başkenti hangisidir?","🇹🇷","Ankara","İstanbul","İzmir","Türkiye'nin başkenti Ankara'dır."),
+qs("Saatin kısa akrebi neyi gösterir?","🕒","Saati","Saniyeyi","Hava durumunu","Kısa kol saatleri gösterir."),
+qs("Dünden sonra hangi gün gelir?","🌅","Bugün","Geçen hafta","Yarın","Dün, bugün ve yarın zaman sırasını anlatır.")),
+"values_education" to listOf(
+qs("Yerde bulduğun kalemi ne yaparsın?","✏️","Sahibine veririm","Saklarım","Kırarım","Dürüstlük başkasının eşyasını iade etmektir."),
+qs("Oyuna katılmak isteyen arkadaşına ne dersin?","🧒","Birlikte oynayalım","Seni istemiyoruz","Oyuncağı saklarım","Paylaşmak arkadaşlığı güçlendirir."),
+qs("Yaşlı biri yardım isterse ne yaparsın?","🧓","Güvenli biçimde yardım çağırırım","Görmezden gelirim","Uzaklaşırım","Yardım ederken güvenli davranırız."),
+qs("Arkadaşın başarılı olduğunda ne yaparsın?","🎉","Onu tebrik ederim","Alay ederim","Başarısını küçümserim","Başkalarının sevincini paylaşırız.")),
+"math_plus" to listOf(
+qs("8 + 5 işleminin sonucu kaçtır?","➕","13","12","14","Sekiz ile beşin toplamı on üçtür."),
+qs("17 sayısından 9 çıkarırsak kaç kalır?","➖","8","7","9","On yediden dokuz çıkarınca sekiz kalır."),
+qs("3, 6, 9, __ örüntüsünde sıradaki sayı nedir?","🔢","12","10","11","Her adımda üç ekleniyor."),
+qs("Sepette 4 elma, diğerinde 6 elma var. Toplam kaç elma?","🍎","10","9","11","Dört ile altının toplamı ondur.")),
+"seasons_weather" to listOf(
+qs("Kar en çok hangi mevsimde yağar?","❄️","Kış","Yaz","İlkbahar","Kar çoğunlukla soğuk kış günlerinde yağar."),
+qs("Bitkilerin büyümesi için hangisi gereklidir?","🌱","Su ve ışık","Plastik ve taş","Duman","Bitkiler suya ve ışığa ihtiyaç duyar."),
+qs("Yazın güneşten korunmak için ne kullanırız?","🧢","Şapka","Atkı","Kalın eldiven","Şapka güneşten korunmaya yardımcı olur."),
+qs("Gök gürültüsü hangi hava olayıyla duyulur?","⛈️","Fırtınalı yağmur","Sis","Açık hava","Gök gürültüsü fırtınalı bulutlarda oluşur.")),
+"space_astronomy" to listOf(
+qs("Dünya'nın ısı ve ışık kaynağı nedir?","☀️","Güneş","Ay","Mars","Güneş Dünya'ya ışık ve ısı verir."),
+qs("Dünya'nın doğal uydusu hangisidir?","🌙","Ay","Venüs","Jüpiter","Ay, Dünya'nın doğal uydusudur."),
+qs("Astronotlar uzayda ne giyer?","👨‍🚀","Uzay giysisi","Yağmurluk","Pijama","Uzay giysisi astronotu korur."),
+qs("Güneş'e en yakın gezegen hangisidir?","🪐","Merkür","Dünya","Neptün","Merkür Güneş'e en yakın gezegendir.")),
+"science_experiments" to listOf(
+qs("Buz ısınınca neye dönüşür?","🧊","Suya","Kuma","Taşa","Buz eriyerek sıvı su olur."),
+qs("Mıknatıs hangisini çekebilir?","🧲","Demir ataşı","Tahta kaşık","Kâğıt","Mıknatıs demir gibi bazı metalleri çeker."),
+qs("Bitkinin kökleri ne işe yarar?","🌿","Su almak ve tutunmak","Uçmak","Işık üretmek","Kökler bitkiyi toprağa bağlar ve su alır."),
+qs("Gölge oluşması için ne gerekir?","🔦","Işık ve ışığı kesen cisim","Sadece ses","Sadece su","Cisim ışığı engellediğinde gölge oluşur.")),
+"islamic_values" to listOf(
+qs("Yemeğe başlamadan önce hangi alışkanlık yapılır?","🍽️","Besmele çekmek","Yemeği israf etmek","Başkalarını itmek","Besmele güzel bir başlangıçtır."),
+qs("Bir nimete sahip olduğumuzda ne yaparız?","🤲","Şükrederiz","İsraf ederiz","Kibirleniriz","Şükür nimetlerin kıymetini bilmektir."),
+qs("Doğru sözlü olmak hangi değerdir?","💚","Dürüstlük","Kıskançlık","Savurganlık","Dürüstlük güven oluşturur."),
+qs("İhtiyacı olan biriyle ne yapabiliriz?","🤝","İmkânımız ölçüsünde paylaşırız","Alay ederiz","Zarar veririz","Yardımlaşma ve merhamet önemlidir.")),
+"opposites" to listOf(
+qs("Sıcak kelimesinin zıttı hangisidir?","🌡️","Soğuk","Ilık","Islak","Sıcak ve soğuk zıt anlamlıdır."),
+qs("Ağır olmayan nesne nasıldır?","🪶","Hafif","Derin","Geniş","Ağırın zıttı hafiftir."),
+qs("Gece kelimesinin karşıtı nedir?","🌞","Gündüz","Akşam","Sabah","Gece ve gündüz günün farklı zamanlarıdır."),
+qs("Mavi ile sarı boya karışınca hangi renk olur?","🎨","Yeşil","Mor","Turuncu","Mavi ve sarı karışınca yeşil oluşur.")),
+"language_story" to listOf(
+qs("Kedi sütünü içti ve sonra ___. Cümleyi tamamla.","🐈","Uyudu","Uçtu","Yüzdü","Cümlede anlam bütünlüğü aranır."),
+qs("'Kitap' kelimesi hangi sesle başlar?","📚","K","M","S","Kitap kelimesinin ilk sesi K'dir."),
+qs("Hikâyede olayların yaşandığı yere ne denir?","🏡","Mekân","Başlık","Nokta","Mekân olayların geçtiği yerdir."),
+qs("Hangisi nezaket sözüdür?","💬","Lütfen","Çekil","Sus","Lütfen ve teşekkür ederim nazik ifadelerdir.")),
+"nature" to listOf(
+qs("Arılar çiçeklerden ne toplar?","🐝","Nektar","Kum","Kar","Arılar çiçeklerden nektar toplar."),
+qs("Ağaçları korumak için ne yapmalıyız?","🌳","Gereksiz yere kesmemeliyiz","Dallarını kırmalıyız","Çöpleri dibine atmalıyız","Ağaçlar canlılar ve çevre için önemlidir."),
+qs("Balıklar nerede yaşar?","🐟","Suda","Ağaçta","Toprağın üstünde","Balıklar suda yaşayan canlılardır."),
+qs("Kâğıt atık nereye atılmalıdır?","♻️","Kâğıt geri dönüşüm kutusuna","Yere","Suya","Atıkları ayırmak kaynakları korur.")),
+"emotions" to listOf(
+qs("Arkadaşın oyuncağını kaybettiğinde ne hissedebilir?","😢","Üzüntü","Sevinç","Öfke","Başkalarının duygularını anlamaya çalışırız."),
+qs("Korktuğunda ne yapabilirsin?","🫶","Güvendiğim yetişkine anlatırım","Tek başıma saklanırım","Kimseye söylemem","Duyguları paylaşmak destek almaya yardım eder."),
+qs("Arkadaşın başarılı olduğunda ne yaparsın?","🎉","Onu tebrik ederim","Kıskanıp kırarım","Başarısını küçümserim","Empati başkasının sevincini paylaşmaktır."),
+qs("Sinirlendiğinde sakinleşmek için ne deneyebilirsin?","🌬️","Yavaşça nefes almak","Eşya fırlatmak","Bağırmak","Yavaş nefes sakinleşmeye yardımcı olabilir.")),
+"self_care" to listOf(
+qs("Dişlerimizi ne zaman fırçalamalıyız?","🪥","Sabah ve akşam","Yılda bir","Sadece ağrıyınca","Düzenli diş fırçalamak ağız sağlığını korur."),
+qs("Ellerimizi ne zaman yıkamalıyız?","🧼","Tuvaletten sonra ve yemekten önce","Sadece uyurken","Hiçbir zaman","El yıkamak mikropların yayılmasını azaltır."),
+qs("Karşıdan karşıya nereden geçmeliyiz?","🚸","Yaya geçidinden ve yetişkinle","Araçların arasından","Koşarak her yerden","Trafikte güvenli geçiş noktalarını kullanırız."),
+qs("Tanımadığın biri seni çağırırsa ne yapmalısın?","🛡️","Hayır deyip güvendiğim yetişkine giderim","Onunla giderim","Adresimi veririm","Tanımadığımız kişilerle güvenli sınırları koruruz.")),
+"values" to listOf(
+qs("Trafik ışığında kırmızı yanınca ne yapılır?","🚦","Durulur","Hızlanılır","Yola çıkılır","Kırmızı ışık dur anlamına gelir."),
+qs("Kütüphanede nasıl davranmalıyız?","📖","Sessiz ve özenli","Bağırarak","Kitapları yırtarak","Ortak alanlarda saygılı davranırız."),
+qs("Çöpleri nereye atmalıyız?","🗑️","Çöp kutusuna","Sokağa","Dere yatağına","Çevre temizliği ortak sorumluluğumuzdur."),
+qs("Sırada beklerken ne yapmalıyız?","🧍","Sıramızı korumalıyız","Öne geçmeliyiz","Başkalarını itmeliyiz","Sıra beklemek adil davranıştır.")),
+"art_craft" to listOf(
+qs("Makas kullanırken nasıl davranmalıyız?","✂️","Ucu kendimizden uzağa tutmalıyız","Koşarken sallamalıyız","Arkadaşımıza çevirmeliyiz","Kesici araçları dikkatli ve yetişkin gözetiminde kullanırız."),
+qs("Ritmi sürdürmek için ne yaparız?","🥁","Düzenli tekrar ederiz","Rastgele dururuz","Koşarız","Ritim belirli aralıklarla tekrar eder."),
+qs("Hamura şekil verirken hangi beceri gelişir?","👐","İnce motor becerisi","Uyku","İşitme","Yoğurma el kaslarını çalıştırır."),
+qs("Kırmızı ve beyaz karışınca hangi renk oluşur?","🖌️","Pembe","Yeşil","Mavi","Kırmızı ile beyaz pembe tonları oluşturur.")),
+"english" to listOf(
+qs("'Apple' kelimesinin Türkçesi nedir?","🍎","Elma","Armut","Muz","Apple, elma demektir."),
+qs("'Good morning' ne zaman söylenir?","🌅","Sabah","Gece","Veda ederken","Good morning günaydın demektir."),
+qs("'Blue' hangi renktir?","🔵","Mavi","Kırmızı","Sarı","Blue, mavi demektir."),
+qs("'Cat' hangi hayvandır?","🐱","Kedi","Köpek","Kuş","Cat, kedi demektir.")),
+"shapes_3d" to listOf(
+qs("Top hangi üç boyutlu şekle benzer?","⚽","Küre","Küp","Silindir","Top bir küreye benzer."),
+qs("Zar hangi geometrik cisme benzer?","🎲","Küp","Koni","Küre","Zarın altı kare yüzü vardır."),
+qs("Konserve kutusu hangi cisme benzer?","🥫","Silindir","Küre","Piramit","Silindirin iki dairesel tabanı bulunur."),
+qs("Üç kenarı olan düz şekil hangisidir?","🔺","Üçgen","Kare","Daire","Üçgenin üç kenarı vardır.")),
+"animals_feed" to listOf(
+qs("İnek yavrusuna ne denir?","🐄","Buzağı","Kuzu","Tay","İneğin yavrusu buzağıdır."),
+qs("Hangisi yumurtlayarak çoğalır?","🐔","Tavuk","Kedi","Koyun","Tavuk yumurtlayarak çoğalır."),
+qs("Deve hangi ortama uyumludur?","🐪","Çöl","Buzul","Derin deniz","Develer kurak ortama uyum sağlar."),
+qs("Arıların doğaya katkısı nedir?","🌼","Tozlaşmaya yardım etmek","Ağaçları kesmek","Suyu kirletmek","Arılar bitkilerin tozlaşmasına katkıda bulunur.")),
+"number_balloons" to listOf(
+qs("🎈🎈🎈🎈 kaç balon var?","🎈","4","3","5","Balonları tek tek say: dört."),
+qs("12 sayısından sonra hangisi gelir?","🔢","13","11","15","On ikiden sonra on üç gelir."),
+qs("5 çift ayakkabı kaç tek ayakkabı eder?","👟","10","5","15","Beş çift on ayakkabıdır."),
+qs("20 sayısının bir eksiği kaçtır?","🔟","19","18","21","Yirmiden bir çıkarınca on dokuz kalır.")),
+"shadow_game" to listOf(
+qs("Gölge hangi yönde oluşur?","🌤️","Işığın geldiği yönün tersinde","Işığın içinde","Her zaman yukarıda","Gölge ışığın engellendiği tarafta oluşur."),
+qs("Işık kaynağına yaklaşan cismin gölgesi genellikle nasıl değişir?","🔦","Büyür","Yok olur","Mavi olur","Işık kaynağına yaklaşınca gölge büyüyebilir."),
+qs("Hangisi belirgin gölge oluşturur?","📦","Karton kutu","Temiz cam","Şeffaf su","Opak cisimler ışığı engeller."),
+qs("Gölge oyunu için hangi ışık kaynağı kullanılabilir?","💡","El feneri","Yastık","Kaşık","El feneri ışık kaynağıdır.")),
+"odd_one" to listOf(
+qs("Elma, armut, muz, havuç: farklı olan hangisi?","🥕","Havuç","Elma","Armut","Havuç sebzedir; diğerleri meyvedir."),
+qs("Kedi, köpek, kuş, masa: canlı olmayan hangisi?","🪑","Masa","Kedi","Kuş","Masa canlı değildir."),
+qs("Kare, üçgen, daire, salı: şekil olmayan hangisi?","📅","Salı","Kare","Daire","Salı haftanın bir günüdür."),
+qs("Otobüs, bisiklet, tren, çilek: taşıt olmayan hangisi?","🍓","Çilek","Tren","Bisiklet","Çilek bir meyvedir.")),
+"letters_abc" to listOf(
+qs("'Arı' kelimesi hangi harfle başlar?","🐝","A","E","O","Arı kelimesinin ilk harfi A'dır."),
+qs("'Masa' kelimesi kaç hecedir?","🪑","2","1","3","Ma-sa iki hecedir."),
+qs("Hangisi sesli harftir?","🔤","E","K","T","E bir sesli harftir."),
+qs("'Balık' kelimesinin son harfi hangisidir?","🐟","K","B","A","Balık kelimesi K harfiyle biter.")),
+"memory_cards" to listOf(
+qs("Aynı resmi bul: 🍎","🧠","🍎","🚗","🐟","Görseli hatırlayıp eşleştir."),
+qs("Önce kedi, sonra köpek vardı. İlk hangisiydi?","🐾","Kedi","Köpek","Kuş","Sıralamayı aklında tut."),
+qs("3, 1, 4 sayılarında ortadaki sayı hangisi?","🔢","1","3","4","Dizinin ortasındaki sayı birdir."),
+qs("İçmek için hangi nesne kullanılır?","🥛","Bardak","Kaşık","Tabak","Nesnelerin işlevlerini hatırla.")),
+"pattern_logic" to listOf(
+qs("🔴 🔵 🔴 🔵 __ sırada ne gelir?","🧩","🔴","🟢","🟡","Kırmızı ve mavi sırayla tekrar ediyor."),
+qs("2, 4, 6, 8, __ dizisini tamamla.","🔢","10","9","12","Her adımda iki ekleniyor."),
+qs("⭐ ⭐ 🌙 ⭐ ⭐ 🌙 __ sıradaki şekil?","🌟","⭐","🌙","☀️","İki yıldızdan sonra ay geliyor."),
+qs("Pazartesi, Salı, Çarşamba, __ hangi gün gelir?","📆","Perşembe","Pazar","Cuma","Haftanın günleri sırayla ilerler.")),
+"superman_wolf" to listOf(
+qs("Kahraman, arkadaşı zorlanınca ne yapar?","🦸","Yardım eder","Küçümser","Uzaklaşır","Gerçek cesaret iyilikle birlikte olur."),
+qs("Bilge kurt tehlike görünce ne yapmalı?","🐺","Güvenli yere geçip yetişkine haber vermeli","Tek başına yaklaşmalı","Saklamalı","Güvenlik için yardım istemek önemlidir."),
+qs("Takım bir görevi nasıl başarır?","🤜🤛","İş birliği yaparak","Birbirini dinlemeyerek","Kuralları bozarak","İş birliği ortak başarı sağlar."),
+qs("Bir kahramanın önemli gücü hangisidir?","❤️","Cesaret ve merhamet","Başkalarını korkutmak","Kuralları çiğnemek","Güç başkalarına zarar vermek için kullanılmaz."))
+)
 
-        val correctedOptions = q.options.toMutableList()
-        val correctOpt = correctedOptions[0]
-        correctedOptions.shuffle(Random(topicId.hashCode() + i))
-        val newCorrectIdx = correctedOptions.indexOf(correctOpt)
-
-        list.add(
-            q.copy(
-                options = correctedOptions,
-                correctIndex = newCorrectIdx
-            )
+private fun generate100QuestionsForTopic(topicId:String):List<TopicQuestion> {
+    val seeds=questionBank[topicId].orEmpty()
+    return seeds.mapIndexed { index,item ->
+        val options=(listOf(item.answer)+item.wrong).map { label -> (if(label==item.answer) "⭐" else "🔎") to label }
+            .shuffled(Random(topicId.hashCode().toLong()+index))
+        TopicQuestion(
+            prompt=item.prompt,
+            speechPrompt=item.prompt,
+            visualEmoji=item.visual,
+            options=options,
+            correctIndex=options.indexOfFirst { it.second==item.answer },
+            praiseSpeech="Aferin! " + item.explain
         )
     }
-    return list
 }
 
 val CurriculumTopics = listOf(
