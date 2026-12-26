@@ -4,6 +4,7 @@ import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.UUID
 import kotlinx.coroutines.flow.update
 
 enum class AgeLevel(
@@ -25,6 +26,8 @@ enum class AgeLevel(
         }
     }
 }
+
+data class ChildProfile(val id: String, val name: String)
 
 data class StickerItem(
     val id: String,
@@ -63,7 +66,64 @@ val AllStickers = listOf(
 )
 
 class ProgressStore(context: Context) {
-    private val prefs = context.getSharedPreferences("kucuk_kasif_progress", Context.MODE_PRIVATE)
+    private val profileMeta = context.getSharedPreferences("kasifci_profiles", Context.MODE_PRIVATE)
+    private val appContext = context.applicationContext
+    private var activeProfileId = profileMeta.getString(KEY_SELECTED_PROFILE, DEFAULT_PROFILE_ID) ?: DEFAULT_PROFILE_ID
+    private var prefs = profilePreferences(activeProfileId)
+
+    private fun profilePreferences(id: String) = if (id == DEFAULT_PROFILE_ID) {
+        appContext.getSharedPreferences("kucuk_kasif_progress", Context.MODE_PRIVATE)
+    } else {
+        appContext.getSharedPreferences("kasifci_profile_$id", Context.MODE_PRIVATE)
+    }
+
+    private val _profiles = MutableStateFlow(loadProfiles())
+    val profiles: StateFlow<List<ChildProfile>> = _profiles.asStateFlow()
+    private val _selectedProfileId = MutableStateFlow(activeProfileId)
+    val selectedProfileId: StateFlow<String> = _selectedProfileId.asStateFlow()
+
+    private fun loadProfiles(): List<ChildProfile> {
+        val stored = profileMeta.getStringSet(KEY_PROFILES, emptySet()).orEmpty()
+        val parsed = stored.mapNotNull { record ->
+            val split = record.split('|', limit = 2)
+            if (split.size == 2 && split[0].isNotBlank() && split[1].isNotBlank()) {
+                ChildProfile(split[0], split[1])
+            } else null
+        }.toMutableList()
+        if (parsed.none { it.id == DEFAULT_PROFILE_ID }) {
+            parsed.add(0, ChildProfile(DEFAULT_PROFILE_ID, "Çocuk 1"))
+            saveProfiles(parsed)
+        }
+        return parsed.sortedBy { if (it.id == DEFAULT_PROFILE_ID) 0 else 1 }
+    }
+
+    private fun saveProfiles(items: List<ChildProfile>) {
+        profileMeta.edit().putStringSet(
+            KEY_PROFILES,
+            items.map { "${it.id}|${it.name.replace("|", " ").trim()}" }.toSet()
+        ).apply()
+    }
+
+    fun createProfile(name: String): Boolean {
+        val safeName = name.trim().replace("|", " ").take(24)
+        if (safeName.isBlank() || _profiles.value.size >= MAX_PROFILES) return false
+        val created = ChildProfile(UUID.randomUUID().toString().take(8), safeName)
+        val updated = _profiles.value + created
+        saveProfiles(updated)
+        _profiles.value = updated
+        selectProfile(created.id)
+        return true
+    }
+
+    fun selectProfile(profileId: String) {
+        if (_profiles.value.none { it.id == profileId } || activeProfileId == profileId) return
+        activeProfileId = profileId
+        profileMeta.edit().putString(KEY_SELECTED_PROFILE, profileId).apply()
+        prefs = profilePreferences(profileId)
+        _selectedProfileId.value = profileId
+        _progress.value = load()
+        _learningPlan.value = OfflineLearningEngine.analyze(loadAttempts())
+    }
 
     private val _progress = MutableStateFlow(load())
     val progress: StateFlow<PlayerProgress> = _progress.asStateFlow()
@@ -254,6 +314,10 @@ class ProgressStore(context: Context) {
     }
 
     companion object {
+        private const val DEFAULT_PROFILE_ID = "default"
+        private const val MAX_PROFILES = 5
+        private const val KEY_PROFILES = "child_profiles"
+        private const val KEY_SELECTED_PROFILE = "selected_child_profile"
         private const val KEY_STARS = "stars"
         private const val KEY_SCORE = "score"
         private const val KEY_SHAPES = "shapes_completed"
