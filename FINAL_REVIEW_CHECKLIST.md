@@ -1,0 +1,48 @@
+# Kaşifci — Son İnceleme Kontrol Listesi
+
+Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrulama turunu tanımlar. APK/AAB üretimi bu kontrol listesi tamamlanmadan başlatılmaz.
+
+## 1. Kod ve derleme
+- [ ] Tüm Kotlin/Compose kaynaklarında statik inceleme
+- [ ] Debug derlemesi ve kaynak derleme hatalarının giderilmesi
+- [ ] Birim testleri: öğrenme motoru, müfredat, günlük süre politikası
+- [ ] UI/regresyon testleri ve çökme kontrolü
+- [ ] Paket adı, sürüm numarası ve uygulama etiketi kontrolü
+
+## 2. Çocuk profilleri ve gizlilik
+- [ ] Beş profile kadar oluşturma ve profil değiştirme
+- [ ] Her profilde yaş seviyesi, yıldız, puan, beceri geçmişi ve günlük sürenin ayrı tutulması
+- [ ] Uygulama yeniden açıldığında doğru profilin yüklenmesi
+- [ ] Günlük sürenin ön plan/arka plan ve gece yarısı geçişlerinde doğrulanması
+- [ ] Çocuk verilerinin cihazda kalması; gereksiz izin/ağ bağımlılığı bulunmaması
+
+## 3. Öğrenme ve ses
+- [ ] 25 başlıktaki özgün soru içeriklerinin yaş uygunluğu ve doğruluğu
+- [ ] Her cevap seçeneğinin tek tek ve sırayla sesli okunması
+- [ ] Türkçe TTS yüklü/yüklü değil durumlarının kontrolü
+- [ ] Ses kapatma, konuşma kuyruğu ve ekran değişimlerinde sesin kesilmesi
+- [ ] Yaş grubuna göre zorluk seviyelerinin kontrolü
+
+## 4. Telefon, tablet ve Android TV
+- [ ] D-pad ile tüm ana menü, kart, seçenek ve düğmeler arasında gezinme
+- [ ] OK/Enter, Geri ve dokunmatik girişlerin birlikte çalışması
+- [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları
+- [ ] Küçük ekranlarda kaydırma, metin taşması ve kesilme kontrolü
+- [ ] Mi Box ve düşük RAM cihazlarda akıcılık, bellek ve ses performansı
+
+## 5. Telif ve yayın
+- [ ] Mevcut JPG/PNG ve TTF dosyalarının kaynağı/lisansı doğrulanır
+- [ ] Kaynağı doğrulanamayan görseller/fontlar özgün veya sistem varlıklarıyla değiştirilir
+- [ ] Harici ses, müzik, video, font veya veri seti lisansları kaydedilir
+- [ ] Dokuz dilde tüm ekran, soru, açıklama ve sesli yönergelerin çevirileri tamamlanır
+- [ ] Release imza anahtarı ve Play App Signing kararı doğrulanır
+- [ ] Son onaydan sonra debug APK ve gerekli release çıktıları üretilip gerçek cihazda kurulum testi yapılır
+
+## Şu an açık kalan yayın kapıları
+- Dokuz dil için oyun/soru içeriklerinin tamamı henüz çevrilmiş değildir.
+- Depodaki mevcut bazı görsel ve font dosyalarının lisans/kaynakları henüz doğrulanmamıştır.
+- Android TV tüm ekranlarında D-pad uçtan uca test edilmemiştir.
+- Gerçek cihaz performans ve çökme testleri henüz yapılmamıştır.
+- Release imza dosyasının varlığı doğrulanmamıştır.
+
+Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomatik tetiklenmez.
