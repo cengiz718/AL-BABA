@@ -225,7 +225,7 @@ fun HomeScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Rehberleriniz: Süperman & Kurt",
+                        text = "Kâşifio rehberleri: Süper Kahraman & Bilge Kurt",
                         style = MaterialTheme.typography.titleMedium,
                         color = InkPrimary
                     )
@@ -275,7 +275,7 @@ fun HomeScreen(
                         .fillMaxWidth(0.58f)
                 ) {
                     Text(
-                        text = "3-7 Yaş\nOyun Dünyası",
+                        text = "3-10 Yaş\nKeşif Dünyası",
                         style = MaterialTheme.typography.headlineMedium,
                         color = Color.White
                     )
