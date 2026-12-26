@@ -155,11 +155,10 @@ private fun KucukKasifApp(context: ComponentActivity) {
     }
 
     LaunchedEffect(currentScreen, progress.dailyUsedMinutes, progress.dailyLimitMinutes) {
-        if (currentScreen != AppScreen.HOME && progress.dailyUsedMinutes >= progress.dailyLimitMinutes) {
-            currentScreen = AppScreen.HOME
-            showDailyLimitDialog = true
-        }
-        if (progress.dailyUsedMinutes >= progress.dailyLimitMinutes && !showDailyLimitDialog) {
+        if (progress.dailyUsedMinutes < progress.dailyLimitMinutes) {
+            showDailyLimitDialog = false
+        } else {
+            if (currentScreen != AppScreen.HOME) currentScreen = AppScreen.HOME
             showDailyLimitDialog = true
         }
     }
