@@ -35,6 +35,7 @@ object LearningReportFormatter {
             }
         }
         appendLine()
+        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinliklerindeki soru yanıtlarından hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
         appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
     }.trim()
 }
