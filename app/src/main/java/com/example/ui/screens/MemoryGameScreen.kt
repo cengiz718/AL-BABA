@@ -90,9 +90,9 @@ fun MemoryGameScreen(
         com.example.data.AgeLevel.AGE_9_10 -> 6
     }
     var deck by remember(progress.ageLevel) { mutableStateOf(buildDeck(pairCount)) }
-    val flippedIndices = remember { mutableStateListOf<Int>() }
-    val matchedIndices = remember { mutableStateListOf<Int>() }
-    var busy by remember { mutableStateOf(false) }
+    val flippedIndices = remember(progress.ageLevel) { mutableStateListOf<Int>() }
+    val matchedIndices = remember(progress.ageLevel) { mutableStateListOf<Int>() }
+    var busy by remember(progress.ageLevel) { mutableStateOf(false) }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
 
