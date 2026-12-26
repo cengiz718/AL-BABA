@@ -41,8 +41,13 @@
 - Öğrenme motoru ve müfredat bütünlüğü için birim testleri.
 
 ## Geliştirme sırası
-- APK ve cihaz derlemeleri son planlı incelemeye kadar duraklatıldı.
-- Sıradaki işler: çoklu çocuk profilleri, günlük süre sınırının uygulanması, ebeveyn raporlarının genişletilmesi, arayüz yerelleştirmesi ve TV kumanda erişilebilirliği.
+- APK derlemeleri son planlı incelemeye kadar duraklatıldı; yalnızca son incelemede test ve derleme başlatılacak.
+- Çoklu çocuk profilleri (en fazla 5) ve profil başına ayrı ilerleme/yaş seviyesi/öğrenme geçmişi kodlandı.
+- Günlük ekran süresi, uygulama ön plandayken 15 saniyelik aralıklarla biriktiriliyor; limit dolunca öğrenme ekranı kapatılıyor ve ebeveyn kontrolü isteniyor.
+- Ebeveyn panelinde çocuk profili değiştirme/oluşturma, günlük kullanım göstergesi ve raporlar bir araya getirildi.
+- Sorular ve cevap seçenekleri sesli okunabiliyor; harf kartları ve hayvan besleme seçenekleri için de ayrı sesli okuma kontrolleri eklendi.
+- Birincil oyun düğmelerinde Android TV/klavye için görünür odak durumu eklendi.
+- Kalan işler: tüm ekranlarda D-pad uçtan uca erişilebilirlik, içeriklerin tüm desteklenen dillere çevrilmesi, görsel kaynak/lisans denetimi, oyun bazlı raporların derinleştirilmesi ve performans testleri.
 - Bu aşamalar tamamlanınca tüm kod tek seferde gözden geçirilecek; ardından test, cihaz doğrulaması ve APK/AAB süreci başlatılacak.
 
 ## Yayın öncesi kabul ölçütleri
