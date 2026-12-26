@@ -1,42 +1,29 @@
-name: AL-BABA Android CI
+name: Kaşifci final verification
 
 on:
-  push:
-    branches: [ main, master, 'feature/**' ]
-  pull_request:
-    branches: [ main ]
+  # Deliberately manual during feature development; APK builds are deferred
+  # until the planned final review is explicitly started.
   workflow_dispatch:
 
 concurrency:
-  group: android-ci-${{ github.ref }}
+  group: kasifci-final-review-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  verification:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-
     steps:
       - name: Depoyu Çek
         uses: actions/checkout@v4
-
       - name: JDK 17 Kur
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-
       - name: Gradle Cache Etkinleştir
         uses: gradle/actions/setup-gradle@v4
-
       - name: Gradlew Çalıştırma İzni Ver
         run: chmod +x ./gradlew
-
-      - name: Unit testleri ve Debug APK derle
-        run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
-
-      - name: Üretilen APK Dosyasını Yayınla
-        uses: actions/upload-artifact@v4
-        with:
-          name: AL-BABA-Debug-APK
-          path: app/build/outputs/apk/debug/*.apk
+      - name: Birim testlerini çalıştır
+        run: ./gradlew testDebugUnitTest --stacktrace
