@@ -101,6 +101,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
     val progressStore = remember { ProgressStore(context) }
     val soundManager = remember { SoundManager(context) }
     val progress by progressStore.progress.collectAsState()
+    val learningPlan by progressStore.learningPlan.collectAsState()
 
     LaunchedEffect(progress.soundEnabled, progress.voiceEnabled) {
         soundManager.soundEnabled = progress.soundEnabled
@@ -406,6 +407,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                                 val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
                                 if (unlocked != null) newlyUnlockedSticker = unlocked
                             },
+                            onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                                progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                            },
                             onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                             onBack = {
                                 soundManager.playTap()
@@ -430,6 +434,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
     if (showSettingsDialog) {
         ParentPanelDialog(
             progress = progress,
+            learningPlan = learningPlan,
             onSetDailyLimit = { progressStore.setDailyLimit(it) },
             onSetSound = { progressStore.setSoundEnabled(it) },
             onSetVoice = { progressStore.setVoiceEnabled(it) },
