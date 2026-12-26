@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">Ali Baba</string>
-    <string name="home_greeting">Merhaba Ali Baba Çiftliği!</string>
-    <string name="home_subtitle">Bugün ne oynayalım?</string>
+    <string name="app_name">Kâşifio</string>
+    <string name="home_greeting">Kâşifio Keşif Dünyası</string>
+    <string name="home_subtitle">Öğren • Keşfet • Geliş</string>
     <string name="nav_home">Oyunlar</string>
     <string name="nav_curriculum">Müfredat</string>
     <string name="nav_shapes">Şekiller</string>
