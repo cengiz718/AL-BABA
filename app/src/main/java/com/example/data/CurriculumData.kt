@@ -96,7 +96,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
         val q = when (topicId) {
             "kelile_dimme" -> {
                 TopicQuestion(
-                    prompt = "Kelile ve Dimme Hikayesi #$i / 100",
+                    prompt = "Kelile ve Dimme hikâyesini keşfet",
                     speechPrompt = "Kelile ve Dimme masallarından güzel bir ahlak dersi ve hikaye sorusu.",
                     visualEmoji = "🦁🦊",
                     options = listOf("🌟" to "Doğru Ahlak & Dostluk", "🌀" to "Kötülük", "❓" to "Yanlış"),
@@ -106,7 +106,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "time_country" -> {
                 TopicQuestion(
-                    prompt = "Zaman, Takvim ve Ülkemiz #$i / 100",
+                    prompt = "Zamanı ve takvimi keşfet",
                     speechPrompt = "Takvim, günler, aylar ve başkentimiz Ankara hakkında bilgi sorusu.",
                     visualEmoji = "🇹🇷📅",
                     options = listOf("🌟" to "Doğru Bilgi", "🌀" to "Yanlış", "❓" to "Bilinmiyor"),
@@ -116,7 +116,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "values_education" -> {
                 TopicQuestion(
-                    prompt = "Değerler Eğitimi ve Ahlak #$i / 100",
+                    prompt = "Güzel davranışı seç",
                     speechPrompt = "Güzel ahlak, yardımlaşma ve dürüstlük üzerine bir değer sorusu.",
                     visualEmoji = "❤️🤝",
                     options = listOf("🌟" to "Sevgi & Saygı", "🌀" to "Kötü Davranış", "❓" to "Umursamamak"),
@@ -131,7 +131,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
                 val wrong1 = (sum + 1).coerceIn(2, 25)
                 val wrong2 = (sum - 1).coerceIn(1, 24)
                 TopicQuestion(
-                    prompt = "$a + $b kaç eder? (#$i/100)",
+                    prompt = "$a + $b kaç eder?",
                     speechPrompt = "$a ile $b sayısını toplarsak kaç eder?",
                     visualEmoji = "➕",
                     options = listOf("🔢" to "$sum", "🔢" to "$wrong1", "🔢" to "$wrong2"),
@@ -141,7 +141,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "seasons_weather" -> {
                 TopicQuestion(
-                    prompt = "Mevsimler ve Hava Olayları #$i / 100",
+                    prompt = "Mevsimler ve hava olayları",
                     speechPrompt = "Mevsimler, hava durumu ve doğa olayları sorusu.",
                     visualEmoji = "☀️❄️",
                     options = listOf("🌟" to "Doğru Mevsim", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -151,7 +151,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "space_astronomy" -> {
                 TopicQuestion(
-                    prompt = "Uzay ve Astronomi #$i / 100",
+                    prompt = "Uzay ve astronomiyi keşfet",
                     speechPrompt = "Gezegenler, yıldızlar, ay ve güneş hakkında uzay sorusu.",
                     visualEmoji = "🚀🌕",
                     options = listOf("🌟" to "Doğru Bilgi", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -161,7 +161,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "science_experiments" -> {
                 TopicQuestion(
-                    prompt = "Eğlenceli Fen Deneyleri #$i / 100",
+                    prompt = "Fen deneyini keşfet",
                     speechPrompt = "Basit fizik ve fen deneyi sorusu.",
                     visualEmoji = "🧪🔬",
                     options = listOf("🌟" to "Doğru Sonuç", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -171,7 +171,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "islamic_values" -> {
                 TopicQuestion(
-                    prompt = "İslami Bilgiler ve Değerler #$i / 100",
+                    prompt = "Güzel değerleri keşfet",
                     speechPrompt = "Besmele, şükür ve dini bilgiler sorusu.",
                     visualEmoji = "🌙🤲",
                     options = listOf("🌟" to "Doğru Bilgi", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -181,7 +181,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "opposites" -> {
                 TopicQuestion(
-                    prompt = "Renkler ve Zıt Kavramlar #$i / 100",
+                    prompt = "Renk ve zıt kavramı bul",
                     speechPrompt = "Zıt anlamlı kavramlar ve renk karışımları sorusu.",
                     visualEmoji = "🌓",
                     options = listOf("🌟" to "Doğru Kavram", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -191,7 +191,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "language_story" -> {
                 TopicQuestion(
-                    prompt = "Dil Gelişimi ve Hikaye #$i / 100",
+                    prompt = "Hikâyeyi tamamla",
                     speechPrompt = "Kelime hazinesi ve hikaye tamamlama sorusu.",
                     visualEmoji = "📖",
                     options = listOf("🌟" to "Doğru Kelime", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -201,7 +201,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "nature" -> {
                 TopicQuestion(
-                    prompt = "Doğa, Fen ve Canlılar #$i / 100",
+                    prompt = "Doğa ve canlıları keşfet",
                     speechPrompt = "Canlılar, bitkiler ve çevre koruma sorusu.",
                     visualEmoji = "🌱",
                     options = listOf("🌟" to "Doğru Bilgi", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -211,7 +211,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "emotions" -> {
                 TopicQuestion(
-                    prompt = "Sosyal ve Duygusal Gelişim #$i / 100",
+                    prompt = "Duyguyu tanı",
                     speechPrompt = "Duygular, empati ve paylaşma sorusu.",
                     visualEmoji = "😊",
                     options = listOf("🌟" to "Doğru Duygu", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -221,7 +221,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "self_care" -> {
                 TopicQuestion(
-                    prompt = "Öz Bakım Becerileri #$i / 100",
+                    prompt = "Doğru öz bakım alışkanlığını seç",
                     speechPrompt = "Temizlik, hijyen ve kişisel güvenlik sorusu.",
                     visualEmoji = "🪥",
                     options = listOf("🌟" to "Doğru Alışkanlık", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -231,7 +231,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "values" -> {
                 TopicQuestion(
-                    prompt = "Değerler ve Trafik Kuralları #$i / 100",
+                    prompt = "Güvenli davranışı seç",
                     speechPrompt = "Trafik kuralları ve toplumsal yaşam sorusu.",
                     visualEmoji = "🚦",
                     options = listOf("🌟" to "Doğru Kural", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -241,7 +241,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "art_craft" -> {
                 TopicQuestion(
-                    prompt = "Sanat, Motor ve Drama #$i / 100",
+                    prompt = "Sanat ve hareket etkinliği",
                     speechPrompt = "Sanat, el becerisi ve drama sorusu.",
                     visualEmoji = "🎭",
                     options = listOf("🌟" to "Doğru Sanat", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -251,7 +251,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "english" -> {
                 TopicQuestion(
-                    prompt = "English Vocabulary #$i / 100",
+                    prompt = "Choose the correct English word",
                     speechPrompt = "English word and greeting practice.",
                     visualEmoji = "🇬🇧",
                     options = listOf("🌟" to "Correct English", "🌀" to "Wrong", "❓" to "Unknown"),
@@ -261,7 +261,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "shapes_3d" -> {
                 TopicQuestion(
-                    prompt = "3D Şekil ve Renk Eşleştirme #$i / 100",
+                    prompt = "3D şekli ve rengini eşleştir",
                     speechPrompt = "Geometrik şekiller ve 3D bloklar sorusu.",
                     visualEmoji = "🟦",
                     options = listOf("🌟" to "Doğru Şekil", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -271,7 +271,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "animals_feed" -> {
                 TopicQuestion(
-                    prompt = "Hayvanlar Alemi ve Besleme #$i / 100",
+                    prompt = "Hayvan dostunu tanı",
                     speechPrompt = "Sevimli hayvanları tanıma ve besleme sorusu.",
                     visualEmoji = "🐾",
                     options = listOf("🌟" to "Doğru Eşleşme", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -281,7 +281,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "number_balloons" -> {
                 TopicQuestion(
-                    prompt = "Sayı Balonları ve Sayma #$i / 100",
+                    prompt = "Sayı balonlarını say",
                     speechPrompt = "Balon patlatma ve miktar eşleştirme sorusu.",
                     visualEmoji = "🎈",
                     options = listOf("🌟" to "Doğru Sayı", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -291,7 +291,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "shadow_game" -> {
                 TopicQuestion(
-                    prompt = "Gölge Eşleştirme ve Dikkat #$i / 100",
+                    prompt = "Gölgeyi eşleştir",
                     speechPrompt = "Gölgeyi nesneyle eşleştirme ve dikkat sorusu.",
                     visualEmoji = "🌒",
                     options = listOf("🌟" to "Doğru Gölge", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -301,7 +301,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "odd_one" -> {
                 TopicQuestion(
-                    prompt = "Farklı Olanı Bul ve Dikkat #$i / 100",
+                    prompt = "Farklı olanı bul",
                     speechPrompt = "Görsel zekâ ve farklı olanı bulma sorusu.",
                     visualEmoji = "🔍",
                     options = listOf("🌟" to "Farklı Nesne", "🌀" to "Aynı", "❓" to "Bilmiyorum"),
@@ -311,7 +311,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "letters_abc" -> {
                 TopicQuestion(
-                    prompt = "Harf Bilgisi ve Sesler #$i / 100",
+                    prompt = "Harf ve sesleri keşfet",
                     speechPrompt = "Harfler, ses farkındalığı ve okuryazarlık sorusu.",
                     visualEmoji = "🔤",
                     options = listOf("🌟" to "Doğru Harf", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -321,7 +321,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "memory_cards" -> {
                 TopicQuestion(
-                    prompt = "Hafıza ve Zeka Oyunları #$i / 100",
+                    prompt = "Hafıza kartlarını eşleştir",
                     speechPrompt = "Hafıza kartı eşleştirme ve akıl yürütme sorusu.",
                     visualEmoji = "🧠",
                     options = listOf("🌟" to "Doğru Eşleşme", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -331,7 +331,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "pattern_logic" -> {
                 TopicQuestion(
-                    prompt = "Örüntü Kurma ve Mantık #$i / 100",
+                    prompt = "Örüntüyü tamamla",
                     speechPrompt = "Sıralı örüntü ve mantık tamamlama sorusu.",
                     visualEmoji = "🧩",
                     options = listOf("🌟" to "Doğru Öğe", "🌀" to "Yanlış", "❓" to "Bilmiyorum"),
@@ -341,7 +341,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             "superman_wolf" -> {
                 TopicQuestion(
-                    prompt = "Süpermen & Kurt Macerası #$i / 100",
+                    prompt = "Kahramanlarla maceraya katıl",
                     speechPrompt = "Süpermen ve Bilge Kurt ile cesaret ve dostluk sorusu.",
                     visualEmoji = "🦸‍♂️🐺",
                     options = listOf("🌟" to "Cesaret ve İyilik", "🌀" to "Kötülük", "❓" to "Kaçış"),
@@ -351,7 +351,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
             }
             else -> {
                 TopicQuestion(
-                    prompt = "Eğitici Soru $i / 100",
+                    prompt = "Doğru seçeneği bul",
                     speechPrompt = "Doğru seçeneğe dokun ve yıldız kazan!",
                     visualEmoji = "⭐",
                     options = listOf("🌟" to "Doğru", "❌" to "Yanlış"),
@@ -379,7 +379,7 @@ private fun generate100QuestionsForTopic(topicId: String): List<TopicQuestion> {
 val CurriculumTopics = listOf(
     CurriculumTopic("kelile_dimme", "Kelile ve Dimme Hikayeleri", "Masal ve Etkinlikler", "Masallar ve Ahlak", "🦁", BerryPurple, generate100QuestionsForTopic("kelile_dimme")),
     CurriculumTopic("time_country", "Zaman, Takvim & Ülkemiz", "Alıştırmalar ve Etkinlikler", "Hayat Bilgisi", "🇹🇷", CoralPrimary, generate100QuestionsForTopic("time_country")),
-    CurriculumTopic("values_education", "Değerler Eğitimi", "100 Çevrimdışı Soru", "Değerler ve Ahlak", "❤️", SunnyTertiary, generate100QuestionsForTopic("values_education")),
+    CurriculumTopic("values_education", "Değerler Eğitimi", "Alıştırmalar ve Etkinlikler", "Değerler ve Ahlak", "❤️", SunnyTertiary, generate100QuestionsForTopic("values_education")),
     CurriculumTopic("math_plus", "Matematik & 1-20", "100 Çevrimdışı Soru", "Matematik ve Sayılar", "➕", SkyBlue, generate100QuestionsForTopic("math_plus")),
     CurriculumTopic("seasons_weather", "Mevsimler & Hava", "100 Çevrimdışı Soru", "Doğa ve Mevsimler", "☀️", SunnyTertiary, generate100QuestionsForTopic("seasons_weather")),
     CurriculumTopic("space_astronomy", "Uzay & Astronomi", "100 Çevrimdışı Soru", "Uzay ve Keşif", "🚀", BerryPurple, generate100QuestionsForTopic("space_astronomy")),
