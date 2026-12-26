@@ -45,6 +45,7 @@
 - Çoklu çocuk profilleri (en fazla 5) ve profil başına ayrı ilerleme/yaş seviyesi/öğrenme geçmişi kodlandı.
 - Günlük ekran süresi, uygulama ön plandayken 15 saniyelik aralıklarla biriktiriliyor; limit dolunca öğrenme ekranı kapatılıyor ve ebeveyn kontrolü isteniyor.
 - Ebeveyn panelinde çocuk profili değiştirme/oluşturma, günlük kullanım göstergesi ve raporlar bir araya getirildi.
+- Ebeveyn doğrulamasından sonra beceri başarıları, son yanıt eğilimi, örneklem güveni, yanıt süresi ve günlük kullanım özetini içeren metin raporu paylaşılabilir; raporda bunun tanısal değerlendirme olmadığı açıkça belirtilir.
 - Sorular ve cevap seçenekleri sesli okunabiliyor; harf kartları ve hayvan besleme seçenekleri için de ayrı sesli okuma kontrolleri eklendi.
 - Birincil oyun düğmelerinde Android TV/klavye için görünür odak durumu eklendi.
 - Sayı balonları, hafıza kartları, farklı olanı bul ve şekil eşleştirme oyunlarında seçenek/örüntü zorluğu yaş grubuna göre ayarlanır.
