@@ -63,7 +63,11 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
             }
         }
         _voiceAvailable.value = ttsReady
-        if (ttsReady) flushPendingSpeech()
+        if (ttsReady) {
+            flushPendingSpeech()
+        } else {
+            synchronized(pendingSpeech) { pendingSpeech.clear() }
+        }
     }
 
     fun speak(text: String, flush: Boolean = true) {
