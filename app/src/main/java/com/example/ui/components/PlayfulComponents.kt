@@ -107,6 +107,7 @@ fun TactileButton(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    var isFocused by remember { mutableStateOf(false) }
     val lipHeight by animateDpAsState(
         targetValue = if (isPressed) 1.dp else 5.dp,
         animationSpec = spring(stiffness = Spring.StiffnessHigh),
@@ -123,6 +124,12 @@ fun TactileButton(
         modifier = modifier
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .minimumInteractiveComponentSize()
+            .onFocusChanged { isFocused = it.isFocused }
+            .border(
+                width = if (isFocused) 3.dp else 0.dp,
+                color = Color.White,
+                shape = shape
+            )
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
