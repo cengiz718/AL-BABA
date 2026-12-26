@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.PlayerProgress
+import com.example.data.ChildProfile
 import com.example.data.CurriculumTopics
 import com.example.data.OfflineLearningPlan
 import com.example.ui.theme.BerryPurple
@@ -47,6 +48,10 @@ import kotlin.random.Random
 fun ParentPanelDialog(
     progress: PlayerProgress,
     learningPlan: OfflineLearningPlan,
+    childProfiles: List<ChildProfile>,
+    selectedProfileId: String,
+    onSelectProfile: (String) -> Unit,
+    onCreateProfile: (String) -> Boolean,
     onSetDailyLimit: (Int) -> Unit,
     onSetSound: (Boolean) -> Unit,
     onSetVoice: (Boolean) -> Unit,
@@ -58,6 +63,8 @@ fun ParentPanelDialog(
     var answerInput by remember { mutableStateOf("") }
     var unlocked by remember { mutableStateOf(false) }
     var wrongGate by remember { mutableStateOf(false) }
+    var newProfileName by remember { mutableStateOf("") }
+    var profileMessage by remember { mutableStateOf<String?>(null) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -104,6 +111,66 @@ fun ParentPanelDialog(
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = "Çocuk Profilleri",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = InkPrimary
+                    )
+                    Text(
+                        text = "Her çocuğun yıldızları ve gelişim kayıtları ayrı tutulur. En fazla 5 profil oluşturulabilir.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = InkSecondary
+                    )
+                    childProfiles.forEach { profile ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(if (profile.id == selectedProfileId) TealSecondary.copy(alpha = 0.14f) else Color(0xFFF5F2EC))
+                                .border(
+                                    1.dp,
+                                    if (profile.id == selectedProfileId) TealSecondary else Color.Transparent,
+                                    RoundedCornerShape(14.dp)
+                                )
+                                .clickable { onSelectProfile(profile.id) }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = if (profile.id == selectedProfileId) "●  ${profile.name}" else "○  ${profile.name}",
+                                color = InkPrimary,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
+                    if (childProfiles.size < 5) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            OutlinedTextField(
+                                value = newProfileName,
+                                onValueChange = {
+                                    newProfileName = it.take(24)
+                                    profileMessage = null
+                                },
+                                singleLine = true,
+                                label = { Text("Yeni çocuk adı") },
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(onClick = {
+                                val created = onCreateProfile(newProfileName)
+                                profileMessage = if (created) "Profil oluşturuldu." else "Bir ad yazın veya profil sınırını kontrol edin."
+                                if (created) newProfileName = ""
+                            }) {
+                                Text("Ekle", color = TealSecondary)
+                            }
+                        }
+                        profileMessage?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
+                        }
+                    }
+
                     // Screen Time Limit
                     Text(
                         text = "Günlük Ekran Süresi Limiti",
