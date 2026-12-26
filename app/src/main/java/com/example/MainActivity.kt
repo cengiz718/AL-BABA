@@ -104,6 +104,7 @@ private data class BottomNavDest(
 private fun KucukKasifApp(context: ComponentActivity) {
     val progressStore = remember { ProgressStore(context) }
     val soundManager = remember { SoundManager(context) }
+    val voiceAvailable by soundManager.voiceAvailable.collectAsState()
     val progress by progressStore.progress.collectAsState()
     val learningPlan by progressStore.learningPlan.collectAsState()
     val childProfiles by progressStore.profiles.collectAsState()
@@ -477,6 +478,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
             learningPlan = learningPlan,
             childProfiles = childProfiles,
             selectedProfileId = selectedProfileId,
+            voiceAvailable = voiceAvailable,
             onSelectProfile = { progressStore.selectProfile(it) },
             onCreateProfile = { progressStore.createProfile(it) },
             onSetDailyLimit = { progressStore.setDailyLimit(it) },
