@@ -309,6 +309,8 @@ class ProgressStore(context: Context) {
         val reset = PlayerProgress(
             ageLevel = _progress.value.ageLevel,
             dailyLimitMinutes = _progress.value.dailyLimitMinutes,
+            dailyUsedMinutes = _progress.value.dailyUsedMinutes,
+            dailyUsedSeconds = _progress.value.dailyUsedSeconds,
             soundEnabled = _progress.value.soundEnabled,
             voiceEnabled = _progress.value.voiceEnabled
         )
