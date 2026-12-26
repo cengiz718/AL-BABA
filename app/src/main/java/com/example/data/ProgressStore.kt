@@ -187,6 +187,13 @@ class ProgressStore(context: Context) {
         } else 0
     }
 
+    fun refreshDailyUsage() {
+        val seconds = readTodayUsageSeconds()
+        _progress.update {
+            it.copy(dailyUsedSeconds = seconds, dailyUsedMinutes = seconds / 60)
+        }
+    }
+
     fun recordUsageSeconds(seconds: Int = 15) {
         val today = todayKey()
         val current = if (prefs.getString(KEY_USAGE_DAY, null) == today) {
