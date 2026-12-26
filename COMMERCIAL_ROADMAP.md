@@ -38,7 +38,7 @@
 - Ebeveyn panelinde açıklanabilir tekrar ve zorluk önerileri.
 - 25 başlığın tamamında 100 özgün çevrimdışı soru; her başlıkta dört yaş bandına ayrılmış soru.
 - Soru seçenekleri karıştırılırken doğru cevap indeksinin korunması.
-- Öğrenme motoru ve müfredat bütünlüğü için birim testleri.
+- Öğrenme motoru, müfredat bütünlüğü ve günlük ekran süresi hesaplaması için birim testleri.
 
 ## Geliştirme sırası
 - APK derlemeleri son planlı incelemeye kadar duraklatıldı; yalnızca son incelemede test ve derleme başlatılacak.
