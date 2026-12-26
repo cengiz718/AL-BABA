@@ -47,6 +47,7 @@ data class PlayerProgress(
     val ageLevel: AgeLevel = AgeLevel.AGE_5_6,
     val dailyLimitMinutes: Int = 30,
     val dailyUsedMinutes: Int = 0,
+    val dailyUsedSeconds: Int = 0,
     val soundEnabled: Boolean = true,
     val voiceEnabled: Boolean = true,
     val unlockedStickerIds: Set<String> = emptySet()
@@ -169,32 +170,36 @@ class ProgressStore(context: Context) {
             bonusCompleted = prefs.getInt(KEY_BONUS, 0),
             ageLevel = AgeLevel.fromId(prefs.getString(KEY_AGE_LEVEL, AgeLevel.AGE_5_6.id)),
             dailyLimitMinutes = prefs.getInt(KEY_DAILY_LIMIT, 30),
-            dailyUsedMinutes = readTodayUsage(),
+            dailyUsedMinutes = readTodayUsageSeconds() / 60,
+            dailyUsedSeconds = readTodayUsageSeconds(),
             soundEnabled = prefs.getBoolean(KEY_SOUND, true),
             voiceEnabled = prefs.getBoolean(KEY_VOICE, true),
             unlockedStickerIds = AllStickers.filter { stars >= it.requiredStars }.map { it.id }.toSet()
         )
     }
 
-    private fun readTodayUsage(): Int {
-        val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT)
-            .format(java.util.Date())
-        val savedDay = prefs.getString(KEY_USAGE_DAY, null)
-        return if (savedDay == today) prefs.getInt(KEY_USAGE_MINUTES, 0).coerceAtLeast(0) else 0
+    private fun todayKey(): String =
+        java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date())
+
+    private fun readTodayUsageSeconds(): Int {
+        return if (prefs.getString(KEY_USAGE_DAY, null) == todayKey()) {
+            prefs.getInt(KEY_USAGE_SECONDS, 0).coerceAtLeast(0)
+        } else 0
     }
 
-    fun recordUsageMinute() {
-        val today = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT)
-            .format(java.util.Date())
+    fun recordUsageSeconds(seconds: Int = 15) {
+        val today = todayKey()
         val current = if (prefs.getString(KEY_USAGE_DAY, null) == today) {
-            prefs.getInt(KEY_USAGE_MINUTES, 0).coerceAtLeast(0)
+            prefs.getInt(KEY_USAGE_SECONDS, 0).coerceAtLeast(0)
         } else 0
-        val updated = current + 1
+        val updated = current + seconds.coerceIn(1, 60)
         prefs.edit()
             .putString(KEY_USAGE_DAY, today)
-            .putInt(KEY_USAGE_MINUTES, updated)
+            .putInt(KEY_USAGE_SECONDS, updated)
             .apply()
-        _progress.update { it.copy(dailyUsedMinutes = updated) }
+        _progress.update {
+            it.copy(dailyUsedSeconds = updated, dailyUsedMinutes = updated / 60)
+        }
     }
 
     private fun save(p: PlayerProgress) {
@@ -330,7 +335,7 @@ class ProgressStore(context: Context) {
         private const val KEY_VOICE = "voice_enabled"
         private const val KEY_LEARNING_ATTEMPTS = "learning_attempts"
         private const val KEY_USAGE_DAY = "daily_usage_day"
-        private const val KEY_USAGE_MINUTES = "daily_usage_minutes"
+        private const val KEY_USAGE_SECONDS = "daily_usage_seconds"
         private const val MAX_STORED_ATTEMPTS = 500
     }
 }
