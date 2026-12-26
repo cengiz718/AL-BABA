@@ -106,6 +106,8 @@ private fun KucukKasifApp(context: ComponentActivity) {
     val soundManager = remember { SoundManager(context) }
     val progress by progressStore.progress.collectAsState()
     val learningPlan by progressStore.learningPlan.collectAsState()
+    val childProfiles by progressStore.profiles.collectAsState()
+    val selectedProfileId by progressStore.selectedProfileId.collectAsState()
 
     LaunchedEffect(progress.soundEnabled, progress.voiceEnabled) {
         soundManager.soundEnabled = progress.soundEnabled
@@ -464,6 +466,10 @@ private fun KucukKasifApp(context: ComponentActivity) {
         ParentPanelDialog(
             progress = progress,
             learningPlan = learningPlan,
+            childProfiles = childProfiles,
+            selectedProfileId = selectedProfileId,
+            onSelectProfile = { progressStore.selectProfile(it) },
+            onCreateProfile = { progressStore.createProfile(it) },
             onSetDailyLimit = { progressStore.setDailyLimit(it) },
             onSetSound = { progressStore.setSoundEnabled(it) },
             onSetVoice = { progressStore.setVoiceEnabled(it) },
