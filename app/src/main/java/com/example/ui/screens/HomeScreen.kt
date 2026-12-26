@@ -114,7 +114,7 @@ fun HomeScreen(
                         color = InkPrimary
                     )
                     Text(
-                        text = "ÖĞREN • KEŞFET • GELİŞ",
+                        text = stringResource(R.string.home_tagline),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = CoralPrimary
                     )
