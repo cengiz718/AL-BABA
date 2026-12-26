@@ -222,7 +222,7 @@ qs("Takım bir görevi nasıl başarır?","🤜🤛","İş birliği yaparak","Bi
 qs("Bir kahramanın önemli gücü hangisidir?","❤️","Cesaret ve merhamet","Başkalarını korkutmak","Kuralları çiğnemek","Güç başkalarına zarar vermek için kullanılmaz."))
 )
 
-private fun generate100QuestionsForTopic(topicId:String):List<TopicQuestion> {
+private fun generateQuestionsForTopic(topicId:String):List<TopicQuestion> {
     val seeds=questionBank[topicId].orEmpty()
     return seeds.mapIndexed { index,item ->
         val options=(listOf(item.answer)+item.wrong).map { label -> (if(label==item.answer) "⭐" else "🔎") to label }
@@ -241,29 +241,29 @@ private fun generate100QuestionsForTopic(topicId:String):List<TopicQuestion> {
 }
 
 val CurriculumTopics = listOf(
-    CurriculumTopic("kelile_dimme", "Kelile ve Dimme Hikayeleri", "Masal ve Etkinlikler", "Masallar ve Ahlak", "🦁", BerryPurple, generate100QuestionsForTopic("kelile_dimme")),
-    CurriculumTopic("time_country", "Zaman, Takvim & Ülkemiz", "Alıştırmalar ve Etkinlikler", "Hayat Bilgisi", "🇹🇷", CoralPrimary, generate100QuestionsForTopic("time_country")),
-    CurriculumTopic("values_education", "Değerler Eğitimi", "Alıştırmalar ve Etkinlikler", "Değerler ve Ahlak", "❤️", SunnyTertiary, generate100QuestionsForTopic("values_education")),
-    CurriculumTopic("math_plus", "Matematik & 1-20", "Çevrimdışı öğrenme etkinlikleri", "Matematik ve Sayılar", "➕", SkyBlue, generate100QuestionsForTopic("math_plus")),
-    CurriculumTopic("seasons_weather", "Mevsimler & Hava", "Çevrimdışı öğrenme etkinlikleri", "Doğa ve Mevsimler", "☀️", SunnyTertiary, generate100QuestionsForTopic("seasons_weather")),
-    CurriculumTopic("space_astronomy", "Uzay & Astronomi", "Çevrimdışı öğrenme etkinlikleri", "Uzay ve Keşif", "🚀", BerryPurple, generate100QuestionsForTopic("space_astronomy")),
-    CurriculumTopic("science_experiments", "Eğlenceli Deneyler", "Çevrimdışı öğrenme etkinlikleri", "Bilim ve Deney", "🧪", MeadowGreen, generate100QuestionsForTopic("science_experiments")),
-    CurriculumTopic("islamic_values", "İslami Bilgiler & Değerler", "Çevrimdışı öğrenme etkinlikleri", "Değerler Eğitimi", "🌙", TealSecondary, generate100QuestionsForTopic("islamic_values")),
-    CurriculumTopic("opposites", "Renkler & Zıtlar", "Çevrimdışı öğrenme etkinlikleri", "Renkler ve Zıt Kavramlar", "🌓", BerryPurple, generate100QuestionsForTopic("opposites")),
-    CurriculumTopic("language_story", "Dil & Hikaye", "Çevrimdışı öğrenme etkinlikleri", "Dil Gelişimi", "📖", TealSecondary, generate100QuestionsForTopic("language_story")),
-    CurriculumTopic("nature", "Doğa & Fen", "Çevrimdışı öğrenme etkinlikleri", "Doğa, Fen ve Canlılar", "🌱", MeadowGreen, generate100QuestionsForTopic("nature")),
-    CurriculumTopic("emotions", "Duygular & Empati", "Çevrimdışı öğrenme etkinlikleri", "Sosyal ve Duygusal Gelişim", "😊", SunnyTertiary, generate100QuestionsForTopic("emotions")),
-    CurriculumTopic("self_care", "Öz Bakım & Güvenlik", "Çevrimdışı öğrenme etkinlikleri", "Öz Bakım Becerileri", "🪥", TealSecondary, generate100QuestionsForTopic("self_care")),
-    CurriculumTopic("values", "Değerler & Trafik", "Çevrimdışı öğrenme etkinlikleri", "Değerler ve Toplumsal Yaşam", "🚦", CoralPrimary, generate100QuestionsForTopic("values")),
-    CurriculumTopic("art_craft", "Sanat, Motor & Drama", "Çevrimdışı öğrenme etkinlikleri", "Sanat, Motor ve Drama", "🎭", BubblePink, generate100QuestionsForTopic("art_craft")),
-    CurriculumTopic("english", "Temel İngilizce", "Çevrimdışı öğrenme etkinlikleri", "İngilizce / Yabancı Dil", "🇬🇧", ToyOrange, generate100QuestionsForTopic("english")),
-    CurriculumTopic("shapes_3d", "3D Şekil Avı", "Çevrimdışı öğrenme etkinlikleri", "Bilişsel Gelişim", "🟦", SkyBlue, generate100QuestionsForTopic("shapes_3d")),
-    CurriculumTopic("animals_feed", "Hayvanlar Alemi", "Çevrimdışı öğrenme etkinlikleri", "Doğa ve Canlılar", "🐾", MeadowGreen, generate100QuestionsForTopic("animals_feed")),
-    CurriculumTopic("number_balloons", "Sayı Balonları", "Çevrimdışı öğrenme etkinlikleri", "Matematik", "🎈", SkyBlue, generate100QuestionsForTopic("number_balloons")),
-    CurriculumTopic("shadow_game", "Gölge Eşleştirme", "Çevrimdışı öğrenme etkinlikleri", "Bilişsel Gelişim", "🌒", BerryPurple, generate100QuestionsForTopic("shadow_game")),
-    CurriculumTopic("odd_one", "Farklı Olanı Bul", "Çevrimdışı öğrenme etkinlikleri", "Dikkat Eğitimi", "🔍", ToyOrange, generate100QuestionsForTopic("odd_one")),
-    CurriculumTopic("letters_abc", "Harf Bilgisi", "Çevrimdışı öğrenme etkinlikleri", "Erken Okuryazarlık", "🔤", TealSecondary, generate100QuestionsForTopic("letters_abc")),
-    CurriculumTopic("memory_cards", "Hafıza Eğitimi", "Çevrimdışı öğrenme etkinlikleri", "Zeka Oyunları", "🧠", BerryPurple, generate100QuestionsForTopic("memory_cards")),
-    CurriculumTopic("pattern_logic", "Örüntü Kurma", "Çevrimdışı öğrenme etkinlikleri", "Mantık ve Sıralama", "🧩", CoralPrimary, generate100QuestionsForTopic("pattern_logic")),
-    CurriculumTopic("superman_wolf", "Süpermen & Kurt", "Çevrimdışı öğrenme etkinlikleri", "Kahraman Macerası", "🦸‍♂️", SkyBlue, generate100QuestionsForTopic("superman_wolf"))
+    CurriculumTopic("kelile_dimme", "Kelile ve Dimme Hikayeleri", "Masal ve Etkinlikler", "Masallar ve Ahlak", "🦁", BerryPurple, generateQuestionsForTopic("kelile_dimme")),
+    CurriculumTopic("time_country", "Zaman, Takvim & Ülkemiz", "Alıştırmalar ve Etkinlikler", "Hayat Bilgisi", "🇹🇷", CoralPrimary, generateQuestionsForTopic("time_country")),
+    CurriculumTopic("values_education", "Değerler Eğitimi", "Alıştırmalar ve Etkinlikler", "Değerler ve Ahlak", "❤️", SunnyTertiary, generateQuestionsForTopic("values_education")),
+    CurriculumTopic("math_plus", "Matematik & 1-20", "Çevrimdışı öğrenme etkinlikleri", "Matematik ve Sayılar", "➕", SkyBlue, generateQuestionsForTopic("math_plus")),
+    CurriculumTopic("seasons_weather", "Mevsimler & Hava", "Çevrimdışı öğrenme etkinlikleri", "Doğa ve Mevsimler", "☀️", SunnyTertiary, generateQuestionsForTopic("seasons_weather")),
+    CurriculumTopic("space_astronomy", "Uzay & Astronomi", "Çevrimdışı öğrenme etkinlikleri", "Uzay ve Keşif", "🚀", BerryPurple, generateQuestionsForTopic("space_astronomy")),
+    CurriculumTopic("science_experiments", "Eğlenceli Deneyler", "Çevrimdışı öğrenme etkinlikleri", "Bilim ve Deney", "🧪", MeadowGreen, generateQuestionsForTopic("science_experiments")),
+    CurriculumTopic("islamic_values", "İslami Bilgiler & Değerler", "Çevrimdışı öğrenme etkinlikleri", "Değerler Eğitimi", "🌙", TealSecondary, generateQuestionsForTopic("islamic_values")),
+    CurriculumTopic("opposites", "Renkler & Zıtlar", "Çevrimdışı öğrenme etkinlikleri", "Renkler ve Zıt Kavramlar", "🌓", BerryPurple, generateQuestionsForTopic("opposites")),
+    CurriculumTopic("language_story", "Dil & Hikaye", "Çevrimdışı öğrenme etkinlikleri", "Dil Gelişimi", "📖", TealSecondary, generateQuestionsForTopic("language_story")),
+    CurriculumTopic("nature", "Doğa & Fen", "Çevrimdışı öğrenme etkinlikleri", "Doğa, Fen ve Canlılar", "🌱", MeadowGreen, generateQuestionsForTopic("nature")),
+    CurriculumTopic("emotions", "Duygular & Empati", "Çevrimdışı öğrenme etkinlikleri", "Sosyal ve Duygusal Gelişim", "😊", SunnyTertiary, generateQuestionsForTopic("emotions")),
+    CurriculumTopic("self_care", "Öz Bakım & Güvenlik", "Çevrimdışı öğrenme etkinlikleri", "Öz Bakım Becerileri", "🪥", TealSecondary, generateQuestionsForTopic("self_care")),
+    CurriculumTopic("values", "Değerler & Trafik", "Çevrimdışı öğrenme etkinlikleri", "Değerler ve Toplumsal Yaşam", "🚦", CoralPrimary, generateQuestionsForTopic("values")),
+    CurriculumTopic("art_craft", "Sanat, Motor & Drama", "Çevrimdışı öğrenme etkinlikleri", "Sanat, Motor ve Drama", "🎭", BubblePink, generateQuestionsForTopic("art_craft")),
+    CurriculumTopic("english", "Temel İngilizce", "Çevrimdışı öğrenme etkinlikleri", "İngilizce / Yabancı Dil", "🇬🇧", ToyOrange, generateQuestionsForTopic("english")),
+    CurriculumTopic("shapes_3d", "3D Şekil Avı", "Çevrimdışı öğrenme etkinlikleri", "Bilişsel Gelişim", "🟦", SkyBlue, generateQuestionsForTopic("shapes_3d")),
+    CurriculumTopic("animals_feed", "Hayvanlar Alemi", "Çevrimdışı öğrenme etkinlikleri", "Doğa ve Canlılar", "🐾", MeadowGreen, generateQuestionsForTopic("animals_feed")),
+    CurriculumTopic("number_balloons", "Sayı Balonları", "Çevrimdışı öğrenme etkinlikleri", "Matematik", "🎈", SkyBlue, generateQuestionsForTopic("number_balloons")),
+    CurriculumTopic("shadow_game", "Gölge Eşleştirme", "Çevrimdışı öğrenme etkinlikleri", "Bilişsel Gelişim", "🌒", BerryPurple, generateQuestionsForTopic("shadow_game")),
+    CurriculumTopic("odd_one", "Farklı Olanı Bul", "Çevrimdışı öğrenme etkinlikleri", "Dikkat Eğitimi", "🔍", ToyOrange, generateQuestionsForTopic("odd_one")),
+    CurriculumTopic("letters_abc", "Harf Bilgisi", "Çevrimdışı öğrenme etkinlikleri", "Erken Okuryazarlık", "🔤", TealSecondary, generateQuestionsForTopic("letters_abc")),
+    CurriculumTopic("memory_cards", "Hafıza Eğitimi", "Çevrimdışı öğrenme etkinlikleri", "Zeka Oyunları", "🧠", BerryPurple, generateQuestionsForTopic("memory_cards")),
+    CurriculumTopic("pattern_logic", "Örüntü Kurma", "Çevrimdışı öğrenme etkinlikleri", "Mantık ve Sıralama", "🧩", CoralPrimary, generateQuestionsForTopic("pattern_logic")),
+    CurriculumTopic("superman_wolf", "Süpermen & Kurt", "Çevrimdışı öğrenme etkinlikleri", "Kahraman Macerası", "🦸‍♂️", SkyBlue, generateQuestionsForTopic("superman_wolf"))
 )
