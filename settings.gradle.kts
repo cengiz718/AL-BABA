@@ -20,6 +20,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Kasifio"
+rootProject.name = "Kasifci"
 
 include(":app")
