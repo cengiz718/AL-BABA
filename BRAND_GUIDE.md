@@ -1,9 +1,10 @@
-# Kâşifio — Marka ve Arayüz Rehberi
+# Kaşifci — Marka ve Arayüz Rehberi
 
 ## Marka
 - Ürün adı: Kâşifio
 - Slogan: Öğren • Keşfet • Geliş
 - Hedef: 3–10 yaş çocuklar ve ebeveynleri
+- Dil stratejisi: Android sistem diliyle otomatik yerelleştirme; ilk sürümde Türkçe, İngilizce, Arapça, Almanca, Fransızca, İspanyolca, Rusça, Çince ve Hintçe; sonraki aşamada topluluk ve profesyonel çeviriyle ek diller.
 - Karakter tonu: merak uyandıran, güvenli, sıcak, yargılamayan
 
 ## Renk sistemi
