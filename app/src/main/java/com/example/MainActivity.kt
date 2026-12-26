@@ -132,7 +132,10 @@ private fun KucukKasifApp(context: ComponentActivity) {
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_START -> isAppForeground = true
+                Lifecycle.Event.ON_START -> {
+                    isAppForeground = true
+                    progressStore.refreshDailyUsage()
+                }
                 Lifecycle.Event.ON_STOP -> isAppForeground = false
                 else -> Unit
             }
