@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import android.os.SystemClock
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -67,6 +69,7 @@ fun TopicActivityScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onQuestionSolved: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -76,6 +79,7 @@ fun TopicActivityScreen(
 
     var qIndex by remember(topic.id) { mutableIntStateOf(0) }
     val question = topic.questions[qIndex]
+    val questionStartedAt = remember(topic.id, qIndex) { SystemClock.elapsedRealtime() }
     var solved by remember(topic.id, qIndex) { mutableStateOf(false) }
     var wrongIdx by remember(topic.id, qIndex) { mutableIntStateOf(-1) }
     var confettiKey by remember { mutableIntStateOf(0) }
@@ -90,6 +94,7 @@ fun TopicActivityScreen(
 
     fun pick(index: Int) {
         if (solved) return
+        onAnswerAttempt(topic.id, index == question.correctIndex, SystemClock.elapsedRealtime() - questionStartedAt)
         if (index == question.correctIndex) {
             solved = true
             wrongIdx = -1
