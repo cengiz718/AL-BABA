@@ -108,6 +108,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
     val learningPlan by progressStore.learningPlan.collectAsState()
     val childProfiles by progressStore.profiles.collectAsState()
     val selectedProfileId by progressStore.selectedProfileId.collectAsState()
+    val selectedProfileName = childProfiles.firstOrNull { it.id == selectedProfileId }?.name ?: "Çocuk 1"
 
     LaunchedEffect(progress.soundEnabled, progress.voiceEnabled) {
         soundManager.soundEnabled = progress.soundEnabled
@@ -236,7 +237,8 @@ private fun KucukKasifApp(context: ComponentActivity) {
                     onOpenSettings = {
                         soundManager.playTap()
                         showSettingsDialog = true
-                    }
+                    },
+                    profileName = selectedProfileName
                 )
 
                 AppScreen.CURRICULUM -> CurriculumScreen(
