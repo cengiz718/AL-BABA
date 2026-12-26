@@ -1,0 +1,46 @@
+# AL-BABA — Ticari Ürün Yol Haritası
+
+## Ürün kararı
+- Hedef: 3–10 yaş; yaşa göre ayrı içerik ve zorluk profilleri.
+- Cihazlar: Android telefon, tablet ve Android TV.
+- İş modeli: ücretsiz temel deneyim + ebeveyn tarafından yönetilen uygulama içi satın alma.
+- Öğrenme zekâsı: tamamen cihaz üzerinde çalışan, deterministik ve açıklanabilir analiz. Ağ bağlantısı veya bulut AI gerektirmez.
+
+## Sürüm kapıları
+### P0 — Güvenilir temel
+- Gerçek ve editoryal olarak doğrulanmış soru bankası; şablonla çoğaltılmış sorular gerçek içerik olarak sayılmayacak.
+- Her soru için doğru seçenek indeksi, benzersiz seçenekler ve test.
+- Etkinlik bazında beceri, cevap, süre ve tarih kaydı.
+- Çocuk verisini cihazda tutma; gereksiz SDK ve izinleri kaldırma.
+- Debug APK ile release AAB süreçlerini ayırma.
+### P1 — Öğrenme motoru
+- Beceri bazlı doğruluk, örneklem güveni ve zorluk önerisi.
+- Ebeveyn panelinde güçlü yönler, destek alanları ve haftalık gelişim.
+- Yaş grupları: 3–4, 5–6, 7–8, 9–10.
+- İçerik editörlüğü ve yaş uygunluğu kontrol listesi.
+### P2 — Çoklu cihaz deneyimi
+- Dokunmatik cihazlarda erişilebilir hedef boyutları.
+- Android TV'de D-pad/OK/Geri navigasyonu, görünür odak halkası ve kumanda testleri.
+- Düşük RAM cihazlarda görsel/ses varlıklarını gerektiğinde yükleme ve bellek testi.
+### P3 — Ticari altyapı
+- Ücretsiz içerik sınırı ve Premium katalog.
+- Google Play Billing; satın alma doğrulama, geri yükleme ve ebeveyn onayı.
+- Çocuk ekranlarında satın alma çağrısı yok; ticari işlemler ebeveyn alanında.
+- Gizlilik politikası, Data safety ve Families beyanları.
+### P4 — Yayın kapısı
+- Unit/UI/regresyon testleri ve gerçek cihaz matrisi.
+- Release imzası, Play App Signing ve Android App Bundle.
+- Mağaza görselleri, açıklama, yaş derecelendirmesi ve destek kanalı.
+
+## İlk teknik teslimat
+- Bulut AI bağımlılığı olmadan çalışan OfflineLearningEngine.
+- Beceri bazlı zayıf alan ve sonraki oturum önerisi.
+- Çekirdek analiz için birim testleri.
+
+## Yayın öncesi kabul ölçütleri
+- Her soru doğru cevap indeksiyle tutarlı.
+- İçerik başına gerçek, benzersiz soru; tekrarlı şablonlar sayıya dahil edilmez.
+- Uygulamanın temel öğrenme akışı uçak modunda çalışır.
+- TV'de tüm temel akış kumandayla tamamlanır.
+- Satın alma yalnızca ebeveyn alanında ve Play Billing ile yapılır.
+- Çocuk profili verileri reklam kimliği veya gereksiz kişisel veriyle ilişkilendirilmez.
