@@ -47,6 +47,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.audio.SoundManager
 import com.example.data.CurriculumTopic
 import com.example.data.ProgressStore
@@ -119,12 +122,26 @@ private fun KucukKasifApp(context: ComponentActivity) {
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showResetConfirm by remember { mutableStateOf(false) }
     var showDailyLimitDialog by remember { mutableStateOf(false) }
+    var isAppForeground by remember { mutableStateOf(true) }
+    val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(currentScreen, progress.dailyUsedMinutes, progress.dailyLimitMinutes) {
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> isAppForeground = true
+                Lifecycle.Event.ON_STOP -> isAppForeground = false
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(currentScreen, progress.dailyUsedMinutes, progress.dailyLimitMinutes, isAppForeground) {
         if (currentScreen != AppScreen.HOME && progress.dailyUsedMinutes >= progress.dailyLimitMinutes) {
             currentScreen = AppScreen.HOME
             showDailyLimitDialog = true
-        } else if (currentScreen != AppScreen.HOME) {
+        } else if (currentScreen != AppScreen.HOME && isAppForeground) {
             delay(60_000L)
             progressStore.recordUsageMinute()
         }
