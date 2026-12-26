@@ -19,6 +19,10 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,23 +61,25 @@ import kotlin.random.Random
 
 private data class OddPair(
     val normalEmoji: String,
+    val normalName: String,
     val oddEmoji: String,
     val oddName: String
 )
 
 private val OddPairs = listOf(
-    OddPair("🍎", "🍌", "Muz"),
-    OddPair("🐱", "🐶", "Köpek"),
-    OddPair("🚗", "✈️", "Uçak"),
-    OddPair("⭐", "🌙", "Ay"),
-    OddPair("🌸", "🍀", "Yonca"),
-    OddPair("🎈", "🎁", "Hediye"),
-    OddPair("🐰", "🐻", "Ayı"),
-    OddPair("🍦", "🍕", "Pizza")
+    OddPair("🍎", "Elma", "🍌", "Muz"),
+    OddPair("🐱", "Kedi", "🐶", "Köpek"),
+    OddPair("🚗", "Araba", "✈️", "Uçak"),
+    OddPair("⭐", "Yıldız", "🌙", "Ay"),
+    OddPair("🌸", "Çiçek", "🍀", "Yonca"),
+    OddPair("🎈", "Balon", "🎁", "Hediye"),
+    OddPair("🐰", "Tavşan", "🐻", "Ayı"),
+    OddPair("🍦", "Dondurma", "🍕", "Pizza")
 )
 
 private data class OddRound(
     val items: List<String>,
+    val labels: List<String>,
     val oddIndex: Int,
     val oddName: String
 )
@@ -88,7 +94,8 @@ private fun createOddRound(ageLevel: com.example.data.AgeLevel): OddRound {
     }
     val oddIdx = Random(System.nanoTime() + 3).nextInt(count)
     val list = List(count) { i -> if (i == oddIdx) pair.oddEmoji else pair.normalEmoji }
-    return OddRound(list, oddIdx, pair.oddName)
+    val labels = List(count) { i -> if (i == oddIdx) pair.oddName else pair.normalName }
+    return OddRound(list, labels, oddIdx, pair.oddName)
 }
 
 @Composable
@@ -219,7 +226,20 @@ fun OddOneOutGameScreen(
                             .clickable(enabled = !solved) { pick(idx) },
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = emoji, fontSize = 58.sp)
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(text = emoji, fontSize = 54.sp)
+                            IconButton(
+                                onClick = { soundManager.speak(round.labels[idx]) },
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.VolumeUp,
+                                    contentDescription = "${round.labels[idx]} seçeneğini sesli oku",
+                                    tint = ToyOrange,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
                     }
                 }
             }
