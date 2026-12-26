@@ -9,6 +9,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.util.Locale
 import java.util.ArrayDeque
@@ -23,6 +26,8 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     @Volatile
     private var ttsReady = false
     private val pendingSpeech = ArrayDeque<Pair<String, Boolean>>()
+    private val _voiceAvailable = MutableStateFlow(false)
+    val voiceAvailable: StateFlow<Boolean> = _voiceAvailable.asStateFlow()
 
     @Volatile
     var soundEnabled: Boolean = true
@@ -57,6 +62,7 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
                 }
             }
         }
+        _voiceAvailable.value = ttsReady
         if (ttsReady) flushPendingSpeech()
     }
 
@@ -226,6 +232,9 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
 
     fun release() {
         scope.cancel()
+        synchronized(pendingSpeech) { pendingSpeech.clear() }
+        _voiceAvailable.value = false
+        ttsReady = false
         runCatching {
             tts?.stop()
             tts?.shutdown()
