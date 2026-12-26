@@ -28,10 +28,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.foundation.focusable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -517,14 +523,17 @@ private fun FeaturedGameCard(
     testTag: String,
     onClick: () -> Unit
 ) {
+    var focused by remember { mutableStateOf(false) }
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(testTag)
-            .shadow(12.dp, RoundedCornerShape(28.dp))
+            .onFocusChanged { focused = it.isFocused }
+            .focusable()
+            .shadow(if (focused) 18.dp else 12.dp, RoundedCornerShape(28.dp))
             .clip(RoundedCornerShape(28.dp))
             .background(Brush.verticalGradient(listOf(Color.White, accentColor.copy(alpha = 0.07f))))
-            .border(2.dp, accentColor.copy(alpha = 0.32f), RoundedCornerShape(28.dp))
+            .border(if (focused) 4.dp else 2.dp, if (focused) BerryPurple else accentColor.copy(alpha = 0.32f), RoundedCornerShape(28.dp))
             .clickable(onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -592,13 +601,16 @@ private fun MiniGameTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var focused by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .testTag(testTag)
-            .shadow(10.dp, RoundedCornerShape(26.dp))
+            .onFocusChanged { focused = it.isFocused }
+            .focusable()
+            .shadow(if (focused) 16.dp else 10.dp, RoundedCornerShape(26.dp))
             .clip(RoundedCornerShape(26.dp))
             .background(Brush.verticalGradient(listOf(Color.White, accent.copy(alpha = 0.10f))))
-            .border(2.dp, accent.copy(alpha = 0.34f), RoundedCornerShape(26.dp))
+            .border(if (focused) 4.dp else 2.dp, if (focused) BerryPurple else accent.copy(alpha = 0.34f), RoundedCornerShape(26.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 18.dp, horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
