@@ -1,7 +1,7 @@
 # Kaşifci — Marka ve Arayüz Rehberi
 
 ## Marka
-- Ürün adı: Kâşifio
+- Ürün adı: Kaşifci
 - Slogan: Öğren • Keşfet • Geliş
 - Hedef: 3–10 yaş çocuklar ve ebeveynleri
 - Dil stratejisi: Android sistem diliyle otomatik yerelleştirme; ilk sürümde Türkçe, İngilizce, Arapça, Almanca, Fransızca, İspanyolca, Rusça, Çince ve Hintçe; sonraki aşamada topluluk ve profesyonel çeviriyle ek diller.
