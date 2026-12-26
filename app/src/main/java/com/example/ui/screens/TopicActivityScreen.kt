@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -265,18 +266,40 @@ fun TopicActivityScreen(
                                     .clickable(enabled = !solved) { pick(actualIndex) },
                                 contentAlignment = Alignment.Center
                             ) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(text = emoji, fontSize = 36.sp)
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = label,
-                                        style = MaterialTheme.typography.titleMedium.copy(
-                                            fontSize = 15.sp,
-                                            fontWeight = FontWeight.Bold
-                                        ),
-                                        color = if (isCorrect) Color.White else InkPrimary,
-                                        textAlign = TextAlign.Center
-                                    )
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 5.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Text(text = emoji, fontSize = 30.sp)
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        Text(
+                                            text = label,
+                                            modifier = Modifier.weight(1f),
+                                            style = MaterialTheme.typography.titleMedium.copy(
+                                                fontSize = 14.sp,
+                                                fontWeight = FontWeight.Bold
+                                            ),
+                                            color = if (isCorrect) Color.White else InkPrimary,
+                                            textAlign = TextAlign.Center
+                                        )
+                                        IconButton(
+                                            onClick = { soundManager.speak(label) },
+                                            modifier = Modifier.size(38.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Rounded.VolumeUp,
+                                                contentDescription = "$label seçeneğini sesli oku",
+                                                tint = if (isCorrect) Color.White else topic.accentColor,
+                                                modifier = Modifier.size(23.dp)
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
