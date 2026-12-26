@@ -71,7 +71,7 @@ class ProgressStore(context: Context) {
     val learningPlan: StateFlow<OfflineLearningPlan> = _learningPlan.asStateFlow()
 
     private fun loadAttempts(): List<LearningAttempt> = prefs
-        .getStringSet(KEY_LEARNING_ATTEMPTS, emptySet())
+        .getStringSet(KEY_LEARNING_ATTEMPTS, mutableSetOf())
         .orEmpty()
         .mapNotNull { encoded ->
             val parts = encoded.split('|')
@@ -92,7 +92,7 @@ class ProgressStore(context: Context) {
         )).takeLast(MAX_STORED_ATTEMPTS)
         prefs.edit().putStringSet(
             KEY_LEARNING_ATTEMPTS,
-            updated.map { "${it.skillId}|${if (it.isCorrect) 1 else 0}|${it.durationMs}|${it.occurredAtEpochMs}" }.toSet()
+            updated.map { "${it.skillId}|${if (it.isCorrect) 1 else 0}|${it.durationMs}|${it.occurredAtEpochMs}" }.toMutableSet()
         ).apply()
         _learningPlan.value = OfflineLearningEngine.analyze(updated)
     }
