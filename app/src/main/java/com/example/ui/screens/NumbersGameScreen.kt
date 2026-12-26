@@ -97,7 +97,15 @@ fun NumbersGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var targetCount by remember { mutableIntStateOf(3) }
+    val targetRange = when (progress.ageLevel) {
+        com.example.data.AgeLevel.AGE_3_4 -> 1..4
+        com.example.data.AgeLevel.AGE_5_6 -> 2..6
+        com.example.data.AgeLevel.AGE_7_8 -> 3..8
+        com.example.data.AgeLevel.AGE_9_10 -> 4..10
+    }
+    var targetCount by remember(progress.ageLevel) {
+        mutableIntStateOf(targetRange.first.coerceAtLeast(2))
+    }
     val poppedIds = remember { mutableStateListOf<Int>() }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -119,7 +127,7 @@ fun NumbersGameScreen(
 
     fun startNewRound(nextCount: Int? = null) {
         poppedIds.clear()
-        targetCount = nextCount ?: (2..8).random(Random(System.nanoTime()))
+        targetCount = nextCount ?: targetRange.random(Random(System.nanoTime()))
     }
 
     LaunchedEffect(targetCount) {
@@ -144,7 +152,7 @@ fun NumbersGameScreen(
                 delay(400)
                 soundManager.speak("Harika saydın! Tam $targetCount balon!")
                 delay(1400)
-                val next = if (targetCount < 8) targetCount + 1 else 2
+                val next = if (targetCount < targetRange.last) targetCount + 1 else targetRange.first
                 startNewRound(next)
             }
         }
