@@ -34,7 +34,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -462,6 +465,24 @@ fun ShapesGameScreen(
                                 color = InkPrimary,
                                 maxLines = 1
                             )
+                            IconButton(
+                                onClick = {
+                                    val label = when (mode) {
+                                        MatchMode.COLOR -> option.color.labelTr
+                                        MatchMode.SHAPE -> option.shape.labelTr
+                                        MatchMode.BOTH -> "${option.color.labelTr} ${option.shape.labelTr}"
+                                    }
+                                    soundManager.speak(label)
+                                },
+                                modifier = Modifier.size(34.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.VolumeUp,
+                                    contentDescription = "Seçeneği sesli oku",
+                                    tint = option.color.color,
+                                    modifier = Modifier.size(19.dp)
+                                )
+                            }
                         }
                     }
                 }
