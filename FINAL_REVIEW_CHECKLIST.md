@@ -19,6 +19,8 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 
 ## 3. Öğrenme ve ses
 - [ ] 25 başlıktaki özgün soru içeriklerinin yaş uygunluğu ve doğruluğu
+- [ ] Beceri analizinin yalnızca kayıt üreten konu etkinliklerini kapsadığı raporda açıkça belirtilir; diğer oyunların ölçüm kapsamı genişletilir
+- [ ] Veri miktarı göstergesinin istatistiksel güven aralığı olmadığı kullanıcıya açıklanır
 - [ ] Her cevap seçeneğinin tek tek ve sırayla sesli okunması
 - [ ] Türkçe TTS yüklü/yüklü değil durumlarının kontrolü
 - [ ] Ses kapatma, konuşma kuyruğu ve ekran değişimlerinde sesin kesilmesi
