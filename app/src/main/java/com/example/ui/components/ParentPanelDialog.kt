@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.PlayerProgress
+import com.example.data.OfflineLearningPlan
 import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
@@ -44,6 +45,7 @@ import kotlin.random.Random
 @Composable
 fun ParentPanelDialog(
     progress: PlayerProgress,
+    learningPlan: OfflineLearningPlan,
     onSetDailyLimit: (Int) -> Unit,
     onSetSound: (Boolean) -> Unit,
     onSetVoice: (Boolean) -> Unit,
@@ -164,6 +166,16 @@ fun ParentPanelDialog(
                     ProgressBarRow("Hayvan & Doğa", progress.animalsFed, 10, MeadowGreen)
                     ProgressBarRow("Matematik & Sayı", progress.balloonsPopped, 25, SkyBlue)
                     ProgressBarRow("Dil, Sanat & Diğer", progress.bonusCompleted, 10, SunnyTertiary)
+
+                    Text("Çevrimdışı öğrenme analizi", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
+                    Text(learningPlan.parentSummary, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
+                    learningPlan.insights.take(4).forEach { insight ->
+                        Text(
+                            text = "${insight.skillId}: %${insight.accuracyPercent} doğruluk · ${insight.attempts} deneme · %${insight.confidencePercent} veri güveni",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = InkPrimary
+                        )
+                    }
 
                     Spacer(modifier = Modifier.height(2.dp))
                     TextButton(onClick = onResetProgress) {
