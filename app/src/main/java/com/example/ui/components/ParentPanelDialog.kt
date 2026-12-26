@@ -171,9 +171,14 @@ fun ParentPanelDialog(
                     Text(learningPlan.parentSummary, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
                     learningPlan.insights.take(4).forEach { insight ->
                         Text(
-                            text = "${insight.skillId}: %${insight.accuracyPercent} doğruluk · ${insight.attempts} deneme · %${insight.confidencePercent} veri güveni",
+                            text = "${insight.skillId}: %${insight.accuracyPercent} genel · %${insight.recentAccuracyPercent} son yanıtlar · ${insight.attempts} deneme",
                             style = MaterialTheme.typography.bodySmall,
                             color = InkPrimary
+                        )
+                        Text(
+                            text = insight.recommendation,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = InkSecondary
                         )
                     }
 
