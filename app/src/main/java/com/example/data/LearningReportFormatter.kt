@@ -1,0 +1,39 @@
+package com.example.data
+
+/**
+ * Builds a parent-readable, shareable progress snapshot.
+ * No child identifiers or device data are included beyond the chosen profile name.
+ */
+object LearningReportFormatter {
+    fun format(
+        childName: String,
+        ageLabel: String,
+        stars: Int,
+        score: Int,
+        usedMinutes: Int,
+        dailyLimitMinutes: Int,
+        plan: OfflineLearningPlan
+    ): String = buildString {
+        appendLine("KAŞİFCİ — EBEVEYN GELİŞİM RAPORU")
+        appendLine("Profil: ${childName.trim().ifBlank { "Çocuk" }}")
+        appendLine("Yaş grubu: $ageLabel")
+        appendLine("Yıldız: $stars | Puan: $score")
+        appendLine("Bugünkü süre: $usedMinutes / $dailyLimitMinutes dakika")
+        appendLine()
+        appendLine("GENEL DEĞERLENDİRME")
+        appendLine(plan.parentSummary)
+        appendLine()
+        appendLine("BECERİ GÖZLEMLERİ")
+        if (plan.insights.isEmpty()) {
+            appendLine("Henüz raporlanacak etkinlik verisi yok.")
+        } else {
+            plan.insights.forEach { insight ->
+                appendLine("- ${insight.skillId}: %${insight.accuracyPercent} genel başarı, %${insight.recentAccuracyPercent} son yanıt başarısı, ${insight.attempts} deneme.")
+                appendLine("  Gözlem güveni: %${insight.confidencePercent}; ortalama yanıt: ${insight.averageDurationSeconds} sn; önerilen zorluk: ${insight.suggestedDifficulty}/4.")
+                appendLine("  Öneri: ${insight.recommendation}")
+            }
+        }
+        appendLine()
+        appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
+    }.trim()
+}
