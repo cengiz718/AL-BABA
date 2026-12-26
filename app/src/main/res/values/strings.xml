@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Kaşifci</string>
-    <string name="home_greeting">Kâşifio Keşif Dünyası</string>
+    <string name="home_greeting">Kaşifci Keşif Dünyası</string>
     <string name="home_subtitle">Öğren • Keşfet • Geliş</string>
     <string name="home_tagline">ÖĞREN • KEŞFET • GELİŞ</string>
     <string name="nav_home">Oyunlar</string>
