@@ -92,6 +92,7 @@ fun HomeScreen(
     onOpenGame: (AppScreen) -> Unit,
     onToggleSound: () -> Unit,
     onOpenSettings: () -> Unit,
+    profileName: String = "Çocuk 1",
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -118,6 +119,11 @@ fun HomeScreen(
                         text = stringResource(R.string.home_tagline),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = CoralPrimary
+                    )
+                    Text(
+                        text = "Profil: $profileName",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = InkSecondary
                     )
                 }
 
