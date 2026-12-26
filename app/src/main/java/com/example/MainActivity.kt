@@ -139,13 +139,20 @@ private fun KucukKasifApp(context: ComponentActivity) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    LaunchedEffect(currentScreen, progress.dailyUsedMinutes, progress.dailyLimitMinutes, isAppForeground) {
+    LaunchedEffect(isAppForeground, progress.dailyUsedSeconds, progress.dailyLimitMinutes) {
+        if (isAppForeground && progress.dailyUsedMinutes < progress.dailyLimitMinutes) {
+            delay(15_000L)
+            progressStore.recordUsageSeconds(15)
+        }
+    }
+
+    LaunchedEffect(currentScreen, progress.dailyUsedMinutes, progress.dailyLimitMinutes) {
         if (currentScreen != AppScreen.HOME && progress.dailyUsedMinutes >= progress.dailyLimitMinutes) {
             currentScreen = AppScreen.HOME
             showDailyLimitDialog = true
-        } else if (currentScreen != AppScreen.HOME && isAppForeground) {
-            delay(60_000L)
-            progressStore.recordUsageMinute()
+        }
+        if (progress.dailyUsedMinutes >= progress.dailyLimitMinutes && !showDailyLimitDialog) {
+            showDailyLimitDialog = true
         }
     }
 
