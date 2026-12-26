@@ -289,7 +289,7 @@ fun ParentPanelDialog(
                             color = InkPrimary
                         )
                         Text(
-                            text = "Gözlem güveni: %${insight.confidencePercent} · Ortalama yanıt: ${insight.averageDurationSeconds} sn · Önerilen seviye: ${insight.suggestedDifficulty}/4",
+                            text = "Veri miktarı göstergesi: %${insight.confidencePercent} · Ortalama yanıt: ${insight.averageDurationSeconds} sn · Önerilen seviye: ${insight.suggestedDifficulty}/4",
                             style = MaterialTheme.typography.bodySmall,
                             color = InkSecondary
                         )
