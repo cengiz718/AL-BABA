@@ -77,8 +77,12 @@ fun TopicActivityScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var qIndex by remember(topic.id) { mutableIntStateOf(0) }
-    val question = topic.questions[qIndex]
+    val activeQuestions = remember(topic.id, progress.ageLevel) {
+        val ageStart = progress.ageLevel.id.substringBefore("_").toIntOrNull() ?: 5
+        topic.questions.filter { ageStart in it.minAge..it.maxAge }.ifEmpty { topic.questions }
+    }
+    var qIndex by remember(topic.id, progress.ageLevel) { mutableIntStateOf(0) }
+    val question = activeQuestions[qIndex.coerceIn(0, activeQuestions.lastIndex)]
     val questionStartedAt = remember(topic.id, qIndex) { SystemClock.elapsedRealtime() }
     var solved by remember(topic.id, qIndex) { mutableStateOf(false) }
     var wrongIdx by remember(topic.id, qIndex) { mutableIntStateOf(-1) }
@@ -108,7 +112,7 @@ fun TopicActivityScreen(
                 cardScale.animateTo(1.12f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                 cardScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                 delay(1350)
-                qIndex = (qIndex + 1) % topic.questions.size
+                qIndex = (qIndex + 1) % activeQuestions.size
             }
         } else {
             wrongIdx = index
@@ -153,7 +157,7 @@ fun TopicActivityScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.padding(vertical = 8.dp)
             ) {
-                topic.questions.indices.forEach { i ->
+                activeQuestions.indices.forEach { i ->
                     Box(
                         modifier = Modifier
                             .size(width = if (i == qIndex) 26.dp else 10.dp, height = 10.dp)
