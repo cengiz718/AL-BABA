@@ -59,6 +59,7 @@ fun ParentPanelDialog(
     onSetSound: (Boolean) -> Unit,
     onSetVoice: (Boolean) -> Unit,
     onResetProgress: () -> Unit,
+    onShareReport: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val a = remember { Random.nextInt(3, 8) }
@@ -274,6 +275,9 @@ fun ParentPanelDialog(
                     ProgressBarRow("Dil, Sanat & Diğer", progress.bonusCompleted, 10, SunnyTertiary)
 
                     Text("Çevrimdışı öğrenme analizi", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
+                    TextButton(onClick = onShareReport) {
+                        Text("Gelişim Raporunu Paylaş", color = TealSecondary, fontWeight = FontWeight.Bold)
+                    }
                     Text(learningPlan.parentSummary, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
                     learningPlan.insights.take(4).forEach { insight ->
                         val skillTitle = CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
