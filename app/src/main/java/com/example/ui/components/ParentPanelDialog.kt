@@ -283,6 +283,11 @@ fun ParentPanelDialog(
                             color = InkPrimary
                         )
                         Text(
+                            text = "Gözlem güveni: %${insight.confidencePercent} · Ortalama yanıt: ${insight.averageDurationSeconds} sn · Önerilen seviye: ${insight.suggestedDifficulty}/4",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = InkSecondary
+                        )
+                        Text(
                             text = insight.recommendation,
                             style = MaterialTheme.typography.bodySmall,
                             color = InkSecondary
