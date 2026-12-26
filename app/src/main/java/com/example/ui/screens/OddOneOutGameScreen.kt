@@ -110,6 +110,11 @@ fun OddOneOutGameScreen(
     var confettiMessage by remember { mutableStateOf<String?>(null) }
     val shake = remember { Animatable(0f) }
 
+    LaunchedEffect(progress.ageLevel) {
+        solved = false
+        wrongIdx = -1
+    }
+
     LaunchedEffect(round) {
         soundManager.speak("Hangisi diğerlerinden farklı? Dikkatlice bul!")
     }
