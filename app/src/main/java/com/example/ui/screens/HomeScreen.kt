@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -108,7 +109,7 @@ fun HomeScreen(
                         color = InkPrimary
                     )
                     Text(
-                        text = "Yapımcı: Mehmet Cengiz Akdağ",
+                        text = "ÖĞREN • KEŞFET • GELİŞ",
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = CoralPrimary
                     )
@@ -229,7 +230,7 @@ fun HomeScreen(
                         color = InkPrimary
                     )
                     Text(
-                        text = "1000 Çevrimdışı Soru • Mi Box TV & Mobil Uyumlu",
+                        text = "Çevrimdışı öğrenme • Telefon, tablet ve TV",
                         style = MaterialTheme.typography.labelMedium,
                         color = InkSecondary
                     )
@@ -242,7 +243,8 @@ fun HomeScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(176.dp)
+                    .height(190.dp)
+                    .shadow(16.dp, RoundedCornerShape(30.dp))
                     .clip(RoundedCornerShape(30.dp))
                     .border(3.dp, Color.White, RoundedCornerShape(30.dp))
                     .clickable { onOpenGame(AppScreen.SHAPES) }
@@ -519,9 +521,10 @@ private fun FeaturedGameCard(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(testTag)
+            .shadow(12.dp, RoundedCornerShape(28.dp))
             .clip(RoundedCornerShape(28.dp))
-            .background(Color.White)
-            .border(2.5.dp, accentColor.copy(alpha = 0.28f), RoundedCornerShape(28.dp))
+            .background(Brush.verticalGradient(listOf(Color.White, accentColor.copy(alpha = 0.07f))))
+            .border(2.dp, accentColor.copy(alpha = 0.32f), RoundedCornerShape(28.dp))
             .clickable(onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -532,6 +535,7 @@ private fun FeaturedGameCard(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(106.dp, 92.dp)
+                .shadow(7.dp, RoundedCornerShape(20.dp))
                 .clip(RoundedCornerShape(20.dp))
         )
         Spacer(modifier = Modifier.width(14.dp))
@@ -591,9 +595,10 @@ private fun MiniGameTile(
     Column(
         modifier = modifier
             .testTag(testTag)
+            .shadow(10.dp, RoundedCornerShape(26.dp))
             .clip(RoundedCornerShape(26.dp))
-            .background(Color.White)
-            .border(2.5.dp, accent.copy(alpha = 0.30f), RoundedCornerShape(26.dp))
+            .background(Brush.verticalGradient(listOf(Color.White, accent.copy(alpha = 0.10f))))
+            .border(2.dp, accent.copy(alpha = 0.34f), RoundedCornerShape(26.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 18.dp, horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -601,8 +606,9 @@ private fun MiniGameTile(
         Box(
             modifier = Modifier
                 .size(62.dp)
+                .shadow(5.dp, CircleShape)
                 .clip(CircleShape)
-                .background(accent.copy(alpha = 0.16f)),
+                .background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.30f), accent.copy(alpha = 0.10f)))),
             contentAlignment = Alignment.Center
         ) {
             Text(text = emoji, fontSize = 32.sp)
