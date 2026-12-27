@@ -224,6 +224,7 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
         }
 
         synchronized(audioPlaybackLock) {
+            if (!soundEnabled) return
             var audioTrack: AudioTrack? = null
             try {
                 val createdAudioTrack = AudioTrack.Builder()
@@ -259,6 +260,8 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     fun release() {
+        soundEnabled = false
+        voiceEnabled = false
         scope.cancel()
         synchronized(pendingSpeech) { pendingSpeech.clear() }
         _voiceAvailable.value = false
