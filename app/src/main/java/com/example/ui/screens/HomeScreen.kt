@@ -459,7 +459,7 @@ fun HomeScreen(
                 ) {
                     MiniGameTile(
                         title = "Müzik & Ritim",
-                        subtitle = "Orff ksilofon",
+                        subtitle = "Renkli nota tuşları",
                         emoji = "🎵",
                         accent = BubblePink,
                         testTag = "card_game_music",
