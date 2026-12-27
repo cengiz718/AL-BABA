@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -131,14 +132,16 @@ fun ParentPanelDialog(
                         color = InkSecondary
                     )
                     childProfiles.forEach { profile ->
+                        var profileFocused by remember(profile.id) { mutableStateOf(false) }
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .onFocusChanged { profileFocused = it.isFocused }
                                 .clip(RoundedCornerShape(14.dp))
                                 .background(if (profile.id == selectedProfileId) TealSecondary.copy(alpha = 0.14f) else Color(0xFFF5F2EC))
                                 .border(
-                                    1.dp,
-                                    if (profile.id == selectedProfileId) TealSecondary else Color.Transparent,
+                                    width = if (profileFocused) 4.dp else 1.dp,
+                                    color = if (profileFocused) BerryPurple else if (profile.id == selectedProfileId) TealSecondary else Color.Transparent,
                                     RoundedCornerShape(14.dp)
                                 )
                                 .clickable { onSelectProfile(profile.id) }
@@ -215,14 +218,16 @@ fun ParentPanelDialog(
                     ) {
                         listOf(15, 30, 45).forEach { mins ->
                             val selected = progress.dailyLimitMinutes == mins
+                            var limitFocused by remember(mins) { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
+                                    .onFocusChanged { limitFocused = it.isFocused }
                                     .clip(RoundedCornerShape(14.dp))
                                     .background(if (selected) TealSecondary else Color(0xFFF3EFE8))
                                     .border(
-                                        width = 1.5.dp,
-                                        color = if (selected) TealSecondary else Color.Transparent,
+                                        width = if (limitFocused) 4.dp else 1.5.dp,
+                                        color = if (limitFocused) BerryPurple else if (selected) TealSecondary else Color.Transparent,
                                         shape = RoundedCornerShape(14.dp)
                                     )
                                     .clickable { onSetDailyLimit(mins) }
