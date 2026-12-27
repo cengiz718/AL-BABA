@@ -21,7 +21,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] 25 başlıktaki özgün soru içeriklerinin yaş uygunluğu ve doğruluğu
 - [ ] Beceri analizi konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma, harf tanıma, mevsim/giysi seçimi ve gölge/şekil tanıma etkinliklerinde doğru/yanlış kaydı üretir; diğer oyunların ölçüm kapsamı genişletilir
 - [ ] Veri miktarı göstergesinin istatistiksel güven aralığı olmadığı kullanıcıya açıklanır
-- [ ] Her cevap seçeneğinin tek tek ve sırayla sesli okunması
+- [ ] Her cevap seçeneğinin tek tek ve sırayla sesli okunması (konu ve bilim soruları için mevcut kontrollerin yanında mevsim/giysi, örüntü ve gölge oyunlarına ortak seçenekleri sesli oku düğmesi eklendi; hayvan, harf, şekil ve farklı olanı bul oyunlarında seçenek başına sesli okuma mevcut)
 - [ ] Hafıza kartı açıldığında resmin Türkçe adının sesli söylenmesi ve ses kuyruğunun kontrolü
 - [ ] Hafıza kartları, sayı balonları, harf, mevsim/giysi, gölge, hayvan besleme, şekil, örüntü, farklı olanı bul ve bilim cevaplarında Android TV D-pad odak sırası, odak görünümü ve OK/Enter testi
 - [ ] Türkçe TTS yüklü/yüklü değil durumlarının kontrolü
