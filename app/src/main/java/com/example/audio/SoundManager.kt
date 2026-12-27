@@ -19,7 +19,11 @@ import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
 
-class SoundManager(context: Context) : TextToSpeech.OnInitListener {
+class SoundManager(
+    context: Context,
+    initialSoundEnabled: Boolean = true,
+    initialVoiceEnabled: Boolean = true
+) : TextToSpeech.OnInitListener {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val audioPlaybackLock = Any()
@@ -33,14 +37,14 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     val voiceAvailable: StateFlow<Boolean> = _voiceAvailable.asStateFlow()
 
     @Volatile
-    var soundEnabled: Boolean = true
+    var soundEnabled: Boolean = initialSoundEnabled
         set(value) {
             field = value
             if (!value) runCatching { activeAudioTrack?.stop() }
         }
 
     @Volatile
-    var voiceEnabled: Boolean = true
+    var voiceEnabled: Boolean = initialVoiceEnabled
         set(value) {
             field = value
             if (!value) {
