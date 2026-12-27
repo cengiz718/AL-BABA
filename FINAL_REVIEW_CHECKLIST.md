@@ -38,7 +38,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 
 ## 5. Telif ve yayın
 - [ ] Görsel, font, karakter adı, marka ve hikâye uyarlaması açısından telif/marka denetimi yapılır (eski çizgi roman kahramanı adı özgün genel kahraman adıyla değiştirildi; eski beceri kayıtları yeni konu kimliğine taşınır)
-- [ ] Mevcut JPG/PNG ve launcher PNG görsellerinin kaynağı/lisansı doğrulanır; Fredoka/Nunito için SIL OFL 1.1 lisans metinleri eklendi, mevcut TTF ikililerinin upstream sürüm hash'i eşleştirilir
+- [ ] Mevcut JPG/PNG ve launcher PNG görsellerinin kaynağı/lisansı doğrulanır; Fredoka/Nunito için SIL OFL 1.1 lisans metinleri repo ve APK raw kaynaklarına eklendi, mevcut TTF ikililerinin upstream sürüm hash'i eşleştirilir
 - [ ] Kaynağı doğrulanamayan görseller/fontlar özgün veya sistem varlıklarıyla değiştirilir
 - [ ] Harici ses, müzik, video, font veya veri seti lisansları kaydedilir
 - [ ] Dokuz dilde tüm ekran, soru, açıklama ve sesli yönergelerin çevirileri tamamlanır (seçenekleri sesli oku ve tüm seçenekleri sırayla dinle düğmelerinin etiketleri dokuz dilde eklendi; uygulamanın geri kalan sabit Türkçe içerikleri henüz tam çevrilmedi)
