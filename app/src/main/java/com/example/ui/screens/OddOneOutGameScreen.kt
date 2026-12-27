@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -103,6 +104,7 @@ fun OddOneOutGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -111,6 +113,7 @@ fun OddOneOutGameScreen(
     val scope = rememberCoroutineScope()
 
     var round by remember(progress.ageLevel) { mutableStateOf(createOddRound(progress.ageLevel)) }
+    var roundStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var solved by remember { mutableStateOf(false) }
     var wrongIdx by remember { mutableIntStateOf(-1) }
     var confettiKey by remember { mutableIntStateOf(0) }
@@ -128,6 +131,7 @@ fun OddOneOutGameScreen(
 
     fun pick(index: Int) {
         if (solved) return
+        onAnswerAttempt("odd_one_out", index == round.oddIndex, SystemClock.elapsedRealtime() - roundStartedAt)
         if (index == round.oddIndex) {
             solved = true
             wrongIdx = -1
@@ -141,6 +145,7 @@ fun OddOneOutGameScreen(
                 delay(1200)
                 solved = false
                 round = createOddRound(progress.ageLevel)
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         } else {
             wrongIdx = index
