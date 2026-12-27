@@ -36,4 +36,13 @@
     <string name="cd_shapes_card">Renk ve şekil 3D blokları</string>
     <string name="cd_animals_card">Sevimli 3D hayvan dostlar</string>
     <string name="cd_numbers_card">Renkli 3D sayı balonları</string>
+    <string name="curriculum_title">MEB Gelişim ve Konular</string>
+    <string name="curriculum_subtitle">Türkiye Yüzyılı Maarif Modeli Temelli</string>
+    <string name="music_rhythm_title">Müzik ve Ritim (Orff)</string>
+    <string name="music_rhythm_desc">Renkli ksilofonda kendi melodini çal!</string>
+    <string name="learning_topics">Temel Öğrenme Konuları</string>
+    <string name="development_domains">5 Gelişim Alanı</string>
+    <string name="listen_question">Soruyu Dinle</string>
+    <string name="try_again">Tekrar dene bakalım!</string>
+    <string name="praise">Aferin Kâşif!</string>
 </resources>
