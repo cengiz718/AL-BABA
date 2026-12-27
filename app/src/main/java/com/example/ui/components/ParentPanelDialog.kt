@@ -350,6 +350,12 @@ fun ParentPanelDialog(
                         testTag = "parent_share_report_button"
                     )
                     Text(learningPlan.parentSummary, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
+                    Text(
+                        "Önerilen tekrar sayısı: ${learningPlan.suggestedQuestionCount} soru",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TealSecondary,
+                        fontWeight = FontWeight.Bold
+                    )
                     learningPlan.insights.take(4).forEach { insight ->
                         val skillTitle = CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
                         Text(
