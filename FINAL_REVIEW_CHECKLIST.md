@@ -69,3 +69,5 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Ebeveyn doğrulamasındaki sayısal tuşların her biri görünür D-pad odak çerçevesi aldı; ebeveyn panelindeki ses ve TTS anahtarlarının bulunduğu satırlara da odak çerçevesi eklendi.
 
 - [x] Ebeveyn panelindeki profil ekleme, rapor paylaşma, ilerlemeyi sıfırlama ve doğrulama/kapama eylemleri ortak yüksek kontrastlı `TactileButton` odak görünümüne taşındı; gerçek kumanda testi son incelemede yapılacak.
+
+- [x] Ebeveyn panelinde ilerlemeyi silme işlemi doğrudan çalıştırılmıyor; önce seçili çocuğun kayıtlarının silineceği açıklanıyor ve ayrı onay/vazgeç düğmeleri sunuluyor. Kumanda odak testi son incelemede yapılacak.
