@@ -72,4 +72,5 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 
 - [x] Ebeveyn panelinde ilerlemeyi silme işlemi doğrudan çalıştırılmıyor; önce seçili çocuğun kayıtlarının silineceği açıklanıyor ve ayrı onay/vazgeç düğmeleri sunuluyor. Kumanda odak testi son incelemede yapılacak.
 - [x] Şekil oyunundaki renk/şekil mod seçicilerine görünür D-pad odak çerçevesi eklendi.
+- [x] Bilim deneylerinde yanlış cevap sonrası deneyle ilişkili kısa ipucu ekranda gösterilir ve sesli okunur; genel 'tekrar dene' mesajı yerine çocuğa düşünme yönü verir.
 - [x] Uzay/Bilim ekranında sekmeler, gezegen seçim kartları ve deney kartları için görünür D-pad odak çerçeveleri eklendi; gerçek kumanda ile gezinme/odak geri yükleme son incelemede doğrulanacak.
