@@ -53,3 +53,9 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - Release imza dosyasının varlığı doğrulanmamıştır.
 
 Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomatik tetiklenmez.
+
+
+## Sonraki Android TV odak iyileştirmeleri
+- [x] Orff ksilofonundaki yedi nota tuşuna görünür odak çerçevesi eklendi.
+- [x] Ortak `TactileButton` bileşeninin odak çerçevesi yüksek kontrastlı mor renge ve 5 dp kalınlığa çıkarıldı.
+- [ ] Gerçek Android TV / Mi Box kumandasıyla D-pad gezinme, OK/Enter etkinleştirme ve odak sırası cihaz üzerinde doğrulanacak.
