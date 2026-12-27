@@ -15,4 +15,12 @@ object DailyUsagePolicy {
 
     fun isLimitReached(totalSeconds: Int, limitMinutes: Int): Boolean =
         usedMinutes(totalSeconds) >= limitMinutes.coerceAtLeast(1)
+
+    fun shouldShowLimitDialog(
+        usedMinutes: Int,
+        limitMinutes: Int,
+        parentSettingsOpen: Boolean,
+        resetConfirmationOpen: Boolean
+    ): Boolean = usedMinutes >= limitMinutes.coerceAtLeast(1) &&
+        !parentSettingsOpen && !resetConfirmationOpen
 }
