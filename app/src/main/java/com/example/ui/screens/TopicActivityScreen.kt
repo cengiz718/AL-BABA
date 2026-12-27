@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -271,17 +272,20 @@ fun TopicActivityScreen(
                             val actualIndex = rowIdx * 2 + colIdx
                             val isWrong = wrongIdx == actualIndex
                             val isCorrect = solved && actualIndex == question.correctIndex
+                            var hasFocus by remember(topic.id, qIndex, actualIndex) { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
                                     .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
                                     .height(114.dp)
                                     .testTag("topic_option_$actualIndex")
+                                    .onFocusChanged { hasFocus = it.isFocused }
                                     .clip(RoundedCornerShape(28.dp))
                                     .background(if (isCorrect) MeadowGreen else Color.White)
                                     .border(
-                                        width = 3.dp,
+                                        width = if (hasFocus) 5.dp else 3.dp,
                                         color = when {
+                                            hasFocus -> InkPrimary
                                             isCorrect -> MeadowGreen
                                             isWrong -> CoralPrimary
                                             else -> topic.accentColor.copy(alpha = 0.35f)
