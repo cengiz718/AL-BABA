@@ -19,6 +19,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,7 +36,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -73,6 +73,7 @@ import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
 import com.example.ui.components.TactileButton
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
@@ -249,14 +250,16 @@ fun AnimalsGameScreen(
             ) {
                 itemsIndexed(AllAnimals) { idx, item ->
                     val selected = idx == animalIndex
+                    var animalFocused by remember(item.id) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .size(50.dp)
+                            .onFocusChanged { animalFocused = it.isFocused }
                             .clip(CircleShape)
                             .background(if (selected) Color.White else Color.White.copy(alpha = 0.6f))
                             .border(
-                                width = if (selected) 3.dp else 1.5.dp,
-                                color = if (selected) MeadowGreen else Color.White,
+                                width = if (animalFocused) 5.dp else if (selected) 3.dp else 1.5.dp,
+                                color = if (animalFocused) Color(0xFF1677B8) else if (selected) MeadowGreen else Color.White,
                                 shape = CircleShape
                             )
                             .clickable {
@@ -371,8 +374,16 @@ fun AnimalsGameScreen(
                 text = "Yiyeceğe dokun veya ${animal.name}'ye doğru sürükle!",
                 style = MaterialTheme.typography.bodyMedium,
                 color = InkSecondary,
-                modifier = Modifier.padding(bottom = 10.dp)
+                modifier = Modifier.padding(bottom = 6.dp)
             )
+            SpeakChoicesButton(
+                choices = foodChoices.map { it.name },
+                soundManager = soundManager,
+                accentColor = MeadowGreen,
+                testTag = "animals_speak_food_choices_button",
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+            )
+            Spacer(modifier = Modifier.height(6.dp))
 
             // 3D Wooden Feeding Tray
             Row(
@@ -458,17 +469,7 @@ fun AnimalsGameScreen(
                                     ),
                                     color = InkPrimary
                                 )
-                                IconButton(
-                                    onClick = { soundManager.speak(food.name) },
-                                    modifier = Modifier.size(34.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.VolumeUp,
-                                        contentDescription = "${food.name} kelimesini sesli oku",
-                                        tint = MeadowGreenDark,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
+
                             }
                         }
                     }
