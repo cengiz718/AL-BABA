@@ -2,6 +2,7 @@ package com.example
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -160,18 +161,33 @@ private fun KucukKasifApp(context: ComponentActivity) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    LaunchedEffect(isAppForeground, progress.dailyUsedSeconds, progress.dailyLimitMinutes) {
+    LaunchedEffect(isAppForeground, progress.dailyLimitMinutes) {
         if (isAppForeground) {
-            progressStore.refreshDailyUsage()
-            val latestProgress = progressStore.progress.value
-            val tickSeconds = DailyUsagePolicy.nextUsageTickSeconds(
-                usedSeconds = latestProgress.dailyUsedSeconds,
-                limitMinutes = latestProgress.dailyLimitMinutes
-            )
-            if (tickSeconds > 0) {
-                // Use 15-second batches normally, then stop exactly at the configured limit.
-                delay(tickSeconds * 1_000L)
-                if (isAppForeground) progressStore.recordUsageSeconds(tickSeconds)
+            var lastRecordedAt = SystemClock.elapsedRealtime()
+            try {
+                while (true) {
+                    progressStore.refreshDailyUsage()
+                    val latestProgress = progressStore.progress.value
+                    val tickSeconds = DailyUsagePolicy.nextUsageTickSeconds(
+                        usedSeconds = latestProgress.dailyUsedSeconds,
+                        limitMinutes = latestProgress.dailyLimitMinutes
+                    )
+                    if (tickSeconds <= 0) break
+
+                    // Use 15-second batches normally, then stop exactly at the configured limit.
+                    delay(tickSeconds * 1_000L)
+                    val now = SystemClock.elapsedRealtime()
+                    val elapsedSeconds = ((now - lastRecordedAt) / 1_000L).toInt()
+                    if (elapsedSeconds > 0) {
+                        progressStore.recordUsageSeconds(elapsedSeconds)
+                        lastRecordedAt += elapsedSeconds * 1_000L
+                    }
+                }
+            } finally {
+                // Count the final partial interval when Android backgrounds or destroys the activity.
+                val now = SystemClock.elapsedRealtime()
+                val elapsedSeconds = ((now - lastRecordedAt) / 1_000L).toInt()
+                if (elapsedSeconds > 0) progressStore.recordUsageSeconds(elapsedSeconds)
             }
         }
     }
