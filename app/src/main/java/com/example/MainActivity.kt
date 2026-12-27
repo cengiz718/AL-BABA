@@ -79,6 +79,7 @@ import com.example.ui.screens.ShapesGameScreen
 import com.example.ui.screens.SpaceScienceGameScreen
 import com.example.ui.screens.StickersScreen
 import com.example.ui.screens.TopicActivityScreen
+import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.CreamBackground
 import com.example.ui.theme.InkPrimary
