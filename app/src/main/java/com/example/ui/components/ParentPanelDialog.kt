@@ -274,17 +274,35 @@ fun ParentPanelDialog(
                         }
                     }
 
-                    // Audio Toggles
+                    // Audio Toggles: outline the complete row while the switch receives TV remote focus.
+                    var soundRowFocused by remember { mutableStateOf(false) }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { soundRowFocused = it.hasFocus }
+                            .border(
+                                width = if (soundRowFocused) 3.dp else 1.dp,
+                                color = if (soundRowFocused) BerryPurple else Color(0xFFEDE7DE),
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text("Oyun Sesleri", style = MaterialTheme.typography.bodyLarge, color = InkPrimary)
                         Switch(checked = progress.soundEnabled, onCheckedChange = onSetSound)
                     }
+                    var voiceRowFocused by remember { mutableStateOf(false) }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { voiceRowFocused = it.hasFocus }
+                            .border(
+                                width = if (voiceRowFocused) 3.dp else 1.dp,
+                                color = if (voiceRowFocused) BerryPurple else Color(0xFFEDE7DE),
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
