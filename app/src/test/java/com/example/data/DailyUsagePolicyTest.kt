@@ -24,6 +24,13 @@ class DailyUsagePolicyTest {
         assertEquals(895, DailyUsagePolicy.addSeconds(880, 15, 895))
     }
 
+    @Test fun dailyLimitDialogReturnsAfterParentSettingsClose() {
+        assertFalse(DailyUsagePolicy.shouldShowLimitDialog(15, 15, true, false))
+        assertTrue(DailyUsagePolicy.shouldShowLimitDialog(15, 15, false, false))
+        assertFalse(DailyUsagePolicy.shouldShowLimitDialog(15, 15, false, true))
+        assertFalse(DailyUsagePolicy.shouldShowLimitDialog(14, 15, false, false))
+    }
+
     @Test fun invalidNegativeUsageIsClamped() {
         assertEquals(0, DailyUsagePolicy.usedMinutes(-90))
         assertEquals(15, DailyUsagePolicy.addSeconds(-20, 15))
