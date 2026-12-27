@@ -87,3 +87,5 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Uzay/Bilim ekranında sekmeler, gezegen seçim kartları ve deney kartları için görünür D-pad odak çerçeveleri eklendi; gerçek kumanda ile gezinme/odak geri yükleme son incelemede doğrulanacak.
 - [x] Ana sayfa yaş grubu seçicisi, şekil oyun modu seçicisi ve uzay/bilim sekmeleri `focusGroup` ile gruplanarak D-pad odak dolaşımı düzenlendi; cihaz doğrulaması bekliyor.
 - [x] Harf oyunundaki büyük hedef kartı Android TV odağı için görünür çerçeve aldı ve TalkBack açıklaması eklendi; OK/dokunma ile yönergeyi dinleme davranışı korunur. Fiziksel cihaz testi son incelemede yapılacak.
+- [x] Yaş uygunluğu statik taramasında 3–4 yaşa denk gelen bazı ilk soru örnekleri somutlaştırıldı: temel toplama 2+1'e indirildi; günün bölümü, hikâye dinleme ve temel örüntü soruları sadeleştirildi. Bu içerik düzenlemesi soru sayısını değiştirmez; 300 soru koşulu korunur.
+- [x] Harf oyununun büyük hedef kartına görünür D-pad odak çerçevesi ve TalkBack açıklaması eklendi.
