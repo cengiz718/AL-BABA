@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -57,6 +58,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.components.TactileButton
 import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralPrimary
@@ -357,7 +359,10 @@ fun SpaceScienceGameScreen(
 
                     if (expRunState) {
                         Spacer(modifier = Modifier.height(10.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             Text(
                                 text = activeExp.question,
                                 style = MaterialTheme.typography.titleMedium,
@@ -366,8 +371,24 @@ fun SpaceScienceGameScreen(
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
                             )
-                            Text("🔊", modifier = Modifier.clickable { soundManager.speak(activeExp.question) })
+                            TactileButton(
+                                text = "Soruyu Dinle",
+                                onClick = { soundManager.speak(activeExp.question) },
+                                color = SkyBlue,
+                                shadowColor = SkyBlue.copy(alpha = 0.65f),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                                cornerRadius = 14.dp,
+                                testTag = "science_question_speak_button"
+                            )
                         }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        SpeakChoicesButton(
+                            choices = activeExp.choices,
+                            soundManager = soundManager,
+                            accentColor = SkyBlue,
+                            testTag = "science_speak_choices_button",
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+                        )
                         Spacer(modifier = Modifier.height(6.dp))
                         activeExp.choices.forEachIndexed { index, choice ->
                             var hasFocus by remember(activeExp.id, index) { mutableStateOf(false) }
@@ -415,12 +436,6 @@ fun SpaceScienceGameScreen(
                                         style = MaterialTheme.typography.bodyMedium,
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.weight(1f)
-                                    )
-                                    Text(
-                                        text = "🔊",
-                                        modifier = Modifier
-                                            .padding(start = 8.dp)
-                                            .clickable { soundManager.speak(choice) }
                                     )
                                 }
                             }
