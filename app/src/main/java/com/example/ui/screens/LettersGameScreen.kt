@@ -62,7 +62,6 @@ import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MeadowGreen
-import com.example.ui.theme.SkyBlue
 import com.example.ui.theme.TealDark
 import com.example.ui.theme.TealSecondary
 import kotlinx.coroutines.delay
