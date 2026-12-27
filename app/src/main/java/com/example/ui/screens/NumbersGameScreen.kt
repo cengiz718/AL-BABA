@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -90,6 +91,7 @@ fun NumbersGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onRoundComplete: (poppedCount: Int) -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -103,6 +105,7 @@ fun NumbersGameScreen(
         com.example.data.AgeLevel.AGE_7_8 -> 3..8
         com.example.data.AgeLevel.AGE_9_10 -> 4..10
     }
+    var roundStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var targetCount by remember(progress.ageLevel) {
         mutableIntStateOf(targetRange.first.coerceAtLeast(2))
     }
@@ -126,6 +129,7 @@ fun NumbersGameScreen(
     )
 
     fun startNewRound(nextCount: Int? = null) {
+        roundStartedAt = SystemClock.elapsedRealtime()
         poppedIds.clear()
         targetCount = nextCount ?: targetRange.random(Random(System.nanoTime()))
     }
@@ -146,6 +150,7 @@ fun NumbersGameScreen(
         if (countSoFar == targetCount) {
             confettiMessage = "Aferin! $targetCount balon!"
             confettiKey += 1
+            onAnswerAttempt("number_counting", true, SystemClock.elapsedRealtime() - roundStartedAt)
             onRoundComplete(targetCount)
             soundManager.playCelebrationFanfare()
             scope.launch {
