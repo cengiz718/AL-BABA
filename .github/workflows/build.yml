@@ -28,10 +28,21 @@ jobs:
       - name: Gradle çalıştırma izni ver
         run: chmod +x ./gradlew
       - name: Birim testlerini çalıştır
+        id: tests
         run: ./gradlew testDebugUnitTest --stacktrace
+      - name: Test raporlarını sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kasifci-test-reports
+          path: app/build/test-results/testDebugUnitTest/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Debug APK derle
+        if: steps.tests.outcome == 'success'
         run: ./gradlew assembleDebug --stacktrace
       - name: APK dosyasını yükle
+        if: steps.tests.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: Kasifci-debug-apk
