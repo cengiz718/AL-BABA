@@ -43,7 +43,7 @@ data class DevelopmentDomain(
     val linkedTopicId: String? = null
 )
 
-val MebDevelopmentDomains = listOf(
+val DevelopmentDomains = listOf(
     DevelopmentDomain(
         id = "cognitive",
         title = "Bilişsel Gelişim",
