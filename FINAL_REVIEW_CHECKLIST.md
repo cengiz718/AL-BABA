@@ -40,7 +40,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Mevcut JPG/PNG ve TTF dosyalarının kaynağı/lisansı doğrulanır
 - [ ] Kaynağı doğrulanamayan görseller/fontlar özgün veya sistem varlıklarıyla değiştirilir
 - [ ] Harici ses, müzik, video, font veya veri seti lisansları kaydedilir
-- [ ] Dokuz dilde tüm ekran, soru, açıklama ve sesli yönergelerin çevirileri tamamlanır (seçenekleri sesli oku düğmesinin etiketi dokuz dilde eklendi; uygulamanın geri kalan sabit Türkçe içerikleri henüz tam çevrilmedi)
+- [ ] Dokuz dilde tüm ekran, soru, açıklama ve sesli yönergelerin çevirileri tamamlanır (seçenekleri sesli oku ve tüm seçenekleri sırayla dinle düğmelerinin etiketleri dokuz dilde eklendi; uygulamanın geri kalan sabit Türkçe içerikleri henüz tam çevrilmedi)
 - [ ] Release imza anahtarı ve Play App Signing kararı doğrulanır
 - [ ] Son onaydan sonra debug APK ve gerekli release çıktıları üretilip gerçek cihazda kurulum testi yapılır
 
