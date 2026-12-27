@@ -62,3 +62,5 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [ ] Gerçek Android TV / Mi Box kumandasıyla D-pad gezinme, OK/Enter etkinleştirme ve odak sırası cihaz üzerinde doğrulanacak.
 
 - [x] Boyama etkinliğinin renk paletindeki her renk Android TV kumandasıyla odaklanabilir; odaklanan renk daha kalın ve koyu çerçeveyle ayırt edilir.
+
+- [x] Ebeveyn panelinde çocuk profili satırları ve günlük süre seçeneklerine yüksek kontrastlı Android TV D-pad odak çerçeveleri eklendi.
