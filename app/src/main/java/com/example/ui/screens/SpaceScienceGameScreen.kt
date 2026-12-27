@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -80,7 +81,10 @@ private data class ScienceExperiment(
     val emoji: String,
     val description: String,
     val result: String,
-    val speech: String
+    val speech: String,
+    val question: String,
+    val choices: List<String>,
+    val correctChoice: Int
 )
 
 private val SpaceList = listOf(
@@ -93,10 +97,10 @@ private val SpaceList = listOf(
 )
 
 private val ExperimentList = listOf(
-    ScienceExperiment("ice", "Buzun Erimesi", "🧊", "Buz sıcağa gelince su olur.", "Buz güneş ışığıyla eriyip suya dönüştü!", "Buz sıcağı görünce erir ve su olur!"),
-    ScienceExperiment("magnet", "Mıknatıs", "🧲", "Mıknatıs demir nesneleri kendine çeker.", "Mıknatıs demir çivileri ve ataçları çekti!", "Mıknatıs demir eşyaları görünce hemen kendine çeker!"),
-    ScienceExperiment("plant", "Bitki Çimlenmesi", "🌱", "Tohum su ve güneşle büyüyüp ağaç olur.", "Tohum filizlenip yeşil bir yaprak açtı!", "Tohumlar toprak, su ve güneşle büyüyüp koca bir ağaç olur!"),
-    ScienceExperiment("float", "Yüzen ve Batan", "⛵", "Tahta yüzer, demir top suya batar.", "Tahta parça suyun üstünde neşeyle yüzdü!", "Tahta hafif olduğu için suyun üstünde yüzer!")
+    ScienceExperiment("ice", "Buzun Erimesi", "🧊", "Buz ısı aldığında eriyerek sıvı suya dönüşür.", "Buz ısı alıp eriyerek sıvı suya dönüştü!", "Buz ısı aldığında erir ve sıvı su olur!", "Buz ısı aldığında neye dönüşür?", listOf("Sıvı suya", "Kuma", "Taşa", "Havaya"), 0),
+    ScienceExperiment("magnet", "Mıknatıs", "🧲", "Mıknatıs demir ve çelik gibi bazı metalleri çeker.", "Mıknatıs demir çivileri ve ataçları çekti!", "Mıknatıs demir ve çelik gibi bazı metalleri çeker!", "Mıknatıs aşağıdakilerden hangisini çekebilir?", listOf("Tahta kaşık", "Demir çivi", "Kâğıt", "Plastik top"), 1),
+    ScienceExperiment("plant", "Bitki Çimlenmesi", "🌱", "Tohum uygun su, hava ve sıcaklık koşullarında filizlenir; bitki büyümek için ışığa da ihtiyaç duyar.", "Tohum uygun koşullarda filizlenmeye başladı!", "Tohum uygun su, hava ve sıcaklıkla filizlenir; bitki büyürken ışığa da ihtiyaç duyar!", "Bir tohumun filizlenmesine hangisi yardımcı olur?", listOf("Yeterli su", "Plastik boya", "Kum saati", "Oyuncak araba"), 0),
+    ScienceExperiment("float", "Yüzen ve Batan", "⛵", "Bir cismin suda yüzmesi veya batması; yoğunluğu ve cismin şekli gibi etkenlere bağlıdır.", "Tahta parça suyun üstünde yüzdü!", "Tahta parçası, sudan daha düşük ortalama yoğunluğa sahip olduğu için yüzer!", "Verilen deneyde hangisi suyun üstünde kaldı?", listOf("Demir bilye", "Tahta parçası", "Taş", "Metal anahtar"), 1)
 )
 
 @Composable
@@ -104,6 +108,7 @@ fun SpaceScienceGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onExperimentComplete: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -115,6 +120,9 @@ fun SpaceScienceGameScreen(
     var activeSpaceItem by remember { mutableStateOf(SpaceList[0]) }
     var activeExp by remember { mutableStateOf(ExperimentList[0]) }
     var expRunState by remember { mutableStateOf(false) }
+    var selectedQuizAnswer by remember { mutableIntStateOf(-1) }
+    var quizSolved by remember { mutableStateOf(false) }
+    val quizStartedAt = remember(activeExp.id) { SystemClock.elapsedRealtime() }
 
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -142,6 +150,8 @@ fun SpaceScienceGameScreen(
     fun runExperiment(exp: ScienceExperiment) {
         activeExp = exp
         expRunState = true
+        selectedQuizAnswer = -1
+        quizSolved = false
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
         soundManager.playSuccessChime()
         soundManager.speak(exp.result)
@@ -264,6 +274,47 @@ fun SpaceScienceGameScreen(
                         }
                     }
 
+                    if (expRunState) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(activeExp.question, style = MaterialTheme.typography.titleMedium, color = InkPrimary, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        activeExp.choices.forEachIndexed { index, choice ->
+                            val isSelected = selectedQuizAnswer == index
+                            val isCorrectChoice = index == activeExp.correctChoice
+                            val optionColor = when {
+                                quizSolved && isCorrectChoice -> MeadowGreen
+                                isSelected && !isCorrectChoice -> CoralPrimary
+                                else -> SkyBlue.copy(alpha = 0.18f)
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 3.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(optionColor)
+                                    .border(1.5.dp, optionColor.copy(alpha = 0.9f), RoundedCornerShape(14.dp))
+                                    .clickable(enabled = !quizSolved) {
+                                        val correct = index == activeExp.correctChoice
+                                        selectedQuizAnswer = index
+                                        onAnswerAttempt("science_" + activeExp.id, correct, SystemClock.elapsedRealtime() - quizStartedAt)
+                                        if (correct) {
+                                            quizSolved = true
+                                            soundManager.playSuccessChime()
+                                            soundManager.speak("Aferin! Doğru cevap.")
+                                        } else {
+                                            soundManager.playTap()
+                                            soundManager.speak("Bir daha düşün ve tekrar dene.")
+                                        }
+                                    }
+                                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(choice, color = InkPrimary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                            }
+                        }
+                        if (quizSolved) Text("Harika! Bilgini doğru kullandın.", color = MeadowGreen, fontWeight = FontWeight.Bold)
+                    }
+
                     Spacer(modifier = Modifier.height(14.dp))
 
                     LazyVerticalGrid(
@@ -346,7 +397,7 @@ fun SpaceScienceGameScreen(
                         columns = GridCells.Fixed(2),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(1f),
+                            .weight(if (expRunState) 0.55f else 1f),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
