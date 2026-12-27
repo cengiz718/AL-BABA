@@ -28,9 +28,12 @@ object LearningReportFormatter {
             appendLine("Henüz raporlanacak etkinlik verisi yok.")
         } else {
             plan.insights.forEach { insight ->
-                val skillTitle = when (insight.skillId) {\n                    "animals_food" -> "Hayvanları Tanıma ve Beslenme"
+                val skillTitle = when (insight.skillId) {
+                    "animals_food" -> "Hayvanları Tanıma ve Beslenme"
                     "number_counting" -> "Sayı Sayma ve Dikkat"
-                    "memory_matching" -> "Görsel Hafıza ve Eşleştirme"\n                    else -> CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId\n                }
+                    "memory_matching" -> "Görsel Hafıza ve Eşleştirme"
+                    else -> CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
+                }
                 appendLine("- $skillTitle: %${insight.accuracyPercent} genel başarı, %${insight.recentAccuracyPercent} son yanıt başarısı, ${insight.attempts} deneme.")
                 appendLine("  Veri miktarı göstergesi: %${insight.confidencePercent}; ortalama yanıt: ${insight.averageDurationSeconds} sn; önerilen zorluk: ${insight.suggestedDifficulty}/4.")
                 appendLine("  Öneri: ${insight.recommendation}")
