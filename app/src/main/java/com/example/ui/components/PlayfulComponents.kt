@@ -187,7 +187,8 @@ fun SpeakChoicesButton(
     soundManager: SoundManager,
     accentColor: Color = CoralPrimary,
     testTag: String = "speak_choices_button",
-    contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 14.dp)
+    contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 14.dp),
+    modifier: Modifier = Modifier
 ) {
     if (choices.isEmpty()) return
     TactileButton(
@@ -197,6 +198,7 @@ fun SpeakChoicesButton(
                 soundManager.speak(choice, flush = index == 0)
             }
         },
+        modifier = modifier,
         color = accentColor,
         shadowColor = accentColor.copy(alpha = 0.62f),
         testTag = testTag,
