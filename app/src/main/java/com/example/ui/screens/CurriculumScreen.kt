@@ -74,12 +74,12 @@ fun CurriculumScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "MEB Gelişim & Konular",
+                        text = "Gelişim Alanları & Konular",
                         style = MaterialTheme.typography.headlineLarge,
                         color = InkPrimary
                     )
                     Text(
-                        text = "Türkiye Yüzyılı Maarif Modeli Temelli",
+                        text = "Okul öncesi ve ilkokula hazırlık etkinlikleri",
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkSecondary
                     )
