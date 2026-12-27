@@ -36,6 +36,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Mi Box ve düşük RAM cihazlarda akıcılık, bellek ve ses performansı
 
 ## 5. Telif ve yayın
+- [ ] Görsel, font, karakter adı, marka ve hikâye uyarlaması açısından telif/marka denetimi yapılır (Süpermen adı özgün genel kahraman adıyla değiştirildi)
 - [ ] Mevcut JPG/PNG ve TTF dosyalarının kaynağı/lisansı doğrulanır
 - [ ] Kaynağı doğrulanamayan görseller/fontlar özgün veya sistem varlıklarıyla değiştirilir
 - [ ] Harici ses, müzik, video, font veya veri seti lisansları kaydedilir
