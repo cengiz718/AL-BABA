@@ -32,6 +32,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.example.alibaba.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -69,12 +71,12 @@ fun CurriculumScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "MEB Gelişim & Konular",
+                        text = stringResource(R.string.curriculum_title),
                         style = MaterialTheme.typography.headlineLarge,
                         color = InkPrimary
                     )
                     Text(
-                        text = "Türkiye Yüzyılı Maarif Modeli Temelli",
+                        text = stringResource(R.string.curriculum_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkSecondary
                     )
@@ -107,12 +109,12 @@ fun CurriculumScreen(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Müzik ve Ritim (Orff)",
+                        text = stringResource(R.string.music_rhythm_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = Color.White
                     )
                     Text(
-                        text = "Renkli ksilofonda kendi melodini çal!",
+                        text = stringResource(R.string.music_rhythm_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.White.copy(alpha = 0.9f)
                     )
@@ -130,7 +132,7 @@ fun CurriculumScreen(
         item {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Temel Öğrenme Konuları",
+                text = stringResource(R.string.learning_topics),
                 style = MaterialTheme.typography.titleLarge,
                 color = InkPrimary
             )
@@ -191,7 +193,7 @@ fun CurriculumScreen(
         item {
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "5 Gelişim Alanı",
+                text = stringResource(R.string.development_domains),
                 style = MaterialTheme.typography.titleLarge,
                 color = InkPrimary
             )
