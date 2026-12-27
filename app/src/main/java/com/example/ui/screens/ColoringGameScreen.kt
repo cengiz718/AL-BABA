@@ -392,12 +392,14 @@ fun ColoringGameScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 itemsIndexed(coloringRegions(page.id), key = { _, region -> region.id }) { _, region ->
-                    val regionPainted = partColors.containsKey(region.id)
+                    val regionColor = partColors[region.id] ?: Color.White
+                    val regionLuminance = regionColor.red * 0.299f + regionColor.green * 0.587f + regionColor.blue * 0.114f
+                    val regionTextColor = if (regionLuminance > 0.58f) InkPrimary else Color.White
                     TactileButton(
                         text = "${region.emoji} ${region.label}",
                         onClick = { paintPart(region.id) },
-                        color = if (regionPainted) activeColor else Color.White,
-                        contentColor = if (regionPainted) Color.White else InkPrimary,
+                        color = regionColor,
+                        contentColor = regionTextColor,
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                         cornerRadius = 16.dp,
                         testTag = "coloring_region_${region.id}"
