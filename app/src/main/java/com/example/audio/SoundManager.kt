@@ -27,6 +27,7 @@ class SoundManager(
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val audioPlaybackLock = Any()
+    @Volatile
     private var tts: TextToSpeech? = null
     @Volatile
     private var activeAudioTrack: AudioTrack? = null
