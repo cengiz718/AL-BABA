@@ -74,6 +74,17 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("şekil/renk eşleştirme sorularından"))
     }
 
+    @Test fun basketAndLetterSkillsUseReadableTitles() {
+        val attempts = listOf(
+            LearningAttempt("math_basket_counting", true, 18_000L, 1L),
+            LearningAttempt("letter_recognition", false, 6_000L, 2L)
+        )
+        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, OfflineLearningEngine.analyze(attempts))
+        assertTrue(report.contains("Sepetle Sayma"))
+        assertTrue(report.contains("Harf Tanıma"))
+        assertTrue(report.contains("sepetle sayma ve harf tanıma etkinliklerinden"))
+    }
+
     @Test fun emptyReportDoesNotInventSkillResults() {
         val report = LearningReportFormatter.format(
             childName = " ",
