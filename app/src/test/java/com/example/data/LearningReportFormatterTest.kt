@@ -96,6 +96,21 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("mevsim/giysi seçimi ve gölge/şekil tanıma etkinliklerinden"))
     }
 
+    @Test fun scienceQuizSkillsUseReadableTitlesAndAreIncludedInScope() {
+        val attempts = listOf(
+            LearningAttempt("science_ice", true, 8_000L, 1L),
+            LearningAttempt("science_magnet", false, 9_000L, 2L),
+            LearningAttempt("science_plant", true, 7_000L, 3L),
+            LearningAttempt("science_float", true, 10_000L, 4L)
+        )
+        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, OfflineLearningEngine.analyze(attempts))
+        assertTrue(report.contains("Bilim: Buzun Erimesi"))
+        assertTrue(report.contains("Bilim: Mıknatıslar"))
+        assertTrue(report.contains("Bilim: Bitki Çimlenmesi"))
+        assertTrue(report.contains("Bilim: Yüzen ve Batan"))
+        assertTrue(report.contains("dört bilim deneyi sonrasındaki bilgi sorularından"))
+    }
+
     @Test fun emptyReportDoesNotInventSkillResults() {
         val report = LearningReportFormatter.format(
             childName = " ",
