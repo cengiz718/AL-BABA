@@ -1,8 +1,8 @@
 name: Kaşifci final verification
 
 on:
-  # Deliberately manual during feature development; APK builds are deferred
-  # until the planned final review is explicitly started.
+  push:
+    branches: [feature/offline-adaptive-core]
   workflow_dispatch:
 
 concurrency:
@@ -12,18 +12,29 @@ concurrency:
 jobs:
   verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
-      - name: Depoyu Çek
+      - name: Depoyu çek
         uses: actions/checkout@v4
-      - name: JDK 17 Kur
+      - name: JDK 17 kur
         uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: 'temurin'
-      - name: Gradle Cache Etkinleştir
+          distribution: temurin
+      - name: Android SDK kur
+        uses: android-actions/setup-android@v3
+      - name: Gradle önbelleğini etkinleştir
         uses: gradle/actions/setup-gradle@v4
-      - name: Gradlew Çalıştırma İzni Ver
+      - name: Gradle çalıştırma izni ver
         run: chmod +x ./gradlew
       - name: Birim testlerini çalıştır
         run: ./gradlew testDebugUnitTest --stacktrace
+      - name: Debug APK derle
+        run: ./gradlew assembleDebug --stacktrace
+      - name: APK dosyasını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kasifci-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
