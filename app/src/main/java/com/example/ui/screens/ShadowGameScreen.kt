@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -85,6 +86,7 @@ fun ShadowGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onMatchSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -93,6 +95,7 @@ fun ShadowGameScreen(
     val scope = rememberCoroutineScope()
 
     var round by remember { mutableStateOf(newShadowRound()) }
+    var roundStartedAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
     val target = round.first
     val options = round.second
 
@@ -109,6 +112,7 @@ fun ShadowGameScreen(
 
     fun pick(item: ShadowItem) {
         if (solved) return
+        onAnswerAttempt("shadow_shape_recognition", item.shape == target.shape, SystemClock.elapsedRealtime() - roundStartedAt)
         if (item.shape == target.shape) {
             solved = true
             wrongShape = null
@@ -124,6 +128,7 @@ fun ShadowGameScreen(
                 delay(1200)
                 solved = false
                 round = newShadowRound()
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         } else {
             wrongShape = item.shape
