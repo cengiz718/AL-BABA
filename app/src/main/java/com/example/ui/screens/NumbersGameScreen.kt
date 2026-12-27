@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -248,12 +249,19 @@ fun NumbersGameScreen(
                         rowIds.forEach { idx ->
                             val isPopped = poppedIds.contains(idx)
                             val poppedOrder = poppedIds.indexOf(idx) + 1
+                            var hasFocus by remember(idx) { mutableStateOf(false) }
                             val bob = if (idx % 2 == 0) bobOffset else -bobOffset
                             Box(
                                 modifier = Modifier
                                     .size(96.dp, 118.dp)
                                     .offset(y = if (isPopped) 0.dp else bob.dp)
                                     .testTag("balloon_item_$idx")
+                                    .onFocusChanged { hasFocus = it.isFocused }
+                                    .border(
+                                        width = if (hasFocus) 5.dp else 0.dp,
+                                        color = if (hasFocus) SkyBlueDark else Color.Transparent,
+                                        shape = RoundedCornerShape(28.dp)
+                                    )
                                     .clickable(enabled = !isPopped) { popBalloon(idx) },
                                 contentAlignment = Alignment.Center
                             ) {
