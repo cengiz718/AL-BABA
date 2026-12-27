@@ -9,23 +9,52 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.util.Locale
+import java.util.ArrayDeque
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
 
-class SoundManager(context: Context) : TextToSpeech.OnInitListener {
+class SoundManager(
+    context: Context,
+    initialSoundEnabled: Boolean = true,
+    initialVoiceEnabled: Boolean = true
+) : TextToSpeech.OnInitListener {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val audioPlaybackLock = Any()
+    @Volatile
     private var tts: TextToSpeech? = null
+    @Volatile
+    private var activeAudioTrack: AudioTrack? = null
+    @Volatile
     private var ttsReady = false
+    @Volatile
+    private var released = false
+    private val pendingSpeech = ArrayDeque<Pair<String, Boolean>>()
+    private val _voiceAvailable = MutableStateFlow(false)
+    val voiceAvailable: StateFlow<Boolean> = _voiceAvailable.asStateFlow()
 
     @Volatile
-    var soundEnabled: Boolean = true
+    var soundEnabled: Boolean = initialSoundEnabled
+        set(value) {
+            field = value
+            if (!value) runCatching { activeAudioTrack?.stop() }
+        }
 
     @Volatile
-    var voiceEnabled: Boolean = true
+    var voiceEnabled: Boolean = initialVoiceEnabled
+        set(value) {
+            field = value
+            if (!value) {
+                synchronized(pendingSpeech) { pendingSpeech.clear() }
+                runCatching { tts?.stop() }
+            }
+        }
 
     init {
         runCatching {
@@ -34,24 +63,74 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     override fun onInit(status: Int) {
+        if (released) {
+            runCatching { tts?.shutdown() }
+            tts = null
+            return
+        }
         if (status == TextToSpeech.SUCCESS) {
             val trLocale = Locale.Builder().setLanguage("tr").setRegion("TR").build()
-            val result = tts?.setLanguage(trLocale)
-            if (result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED) {
+            val result = tts?.setLanguage(trLocale) ?: TextToSpeech.LANG_NOT_SUPPORTED
+            if (result >= TextToSpeech.LANG_AVAILABLE) {
                 tts?.setPitch(1.12f)
                 tts?.setSpeechRate(0.92f)
                 ttsReady = true
             } else {
-                // Fallback so TTS still initializes gracefully on devices lacking Turkish voice pack
-                tts?.setPitch(1.08f)
-                tts?.setSpeechRate(0.92f)
-                ttsReady = true
+                // Never silently read Turkish prompts with an unrelated language voice.
+                // A Turkish-configured device may still have a usable default Turkish voice.
+                val defaultLocale = Locale.getDefault()
+                if (defaultLocale.language == "tr") {
+                    val fallbackResult = tts?.setLanguage(defaultLocale)
+                        ?: TextToSpeech.LANG_NOT_SUPPORTED
+                    ttsReady = fallbackResult >= TextToSpeech.LANG_AVAILABLE
+                } else {
+                    ttsReady = false
+                }
             }
+        }
+        if (released) {
+            ttsReady = false
+            _voiceAvailable.value = false
+            runCatching { tts?.shutdown() }
+            tts = null
+            return
+        }
+        _voiceAvailable.value = ttsReady
+        if (ttsReady) {
+            flushPendingSpeech()
+        } else {
+            synchronized(pendingSpeech) { pendingSpeech.clear() }
         }
     }
 
     fun speak(text: String, flush: Boolean = true) {
-        if (!voiceEnabled || !ttsReady) return
+        if (released || !voiceEnabled || text.isBlank()) return
+        synchronized(pendingSpeech) {
+            if (!ttsReady) {
+                // Keep early screen prompts until Android finishes initializing TTS.
+                if (pendingSpeech.size >= 12) pendingSpeech.removeFirst()
+                pendingSpeech.addLast(text to flush)
+                return
+            }
+            speakNow(text, flush)
+        }
+    }
+
+    private fun flushPendingSpeech() {
+        synchronized(pendingSpeech) {
+            if (!voiceEnabled) {
+                pendingSpeech.clear()
+                return
+            }
+            while (pendingSpeech.isNotEmpty() && voiceEnabled) {
+                val (text, flush) = pendingSpeech.removeFirst()
+                speakNow(text, flush)
+            }
+        }
+    }
+
+    private fun speakNow(text: String, flush: Boolean) {
+        if (!voiceEnabled || text.isBlank()) return
         runCatching {
             val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
             tts?.speak(text, mode, null, "kk_${System.nanoTime()}")
@@ -134,10 +213,12 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     private fun playMelody(notes: List<Double>, noteDurationMs: Int, gapMs: Long, volume: Double) {
-        notes.forEachIndexed { index, freq ->
-            playTone(startFreq = freq, endFreq = freq, durationMs = noteDurationMs, volume = volume)
-            if (index < notes.lastIndex && gapMs > 0) {
-                runCatching { Thread.sleep(gapMs) }
+        synchronized(audioPlaybackLock) {
+            notes.forEachIndexed { index, freq ->
+                playTone(startFreq = freq, endFreq = freq, durationMs = noteDurationMs, volume = volume)
+                if (index < notes.lastIndex && gapMs > 0) {
+                    runCatching { Thread.sleep(gapMs) }
+                }
             }
         }
     }
@@ -167,34 +248,53 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
                 .coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
         }
 
-        runCatching {
-            val audioTrack = AudioTrack.Builder()
-                .setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_GAME)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build()
-                )
-                .setAudioFormat(
-                    AudioFormat.Builder()
-                        .setSampleRate(sampleRate)
-                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                        .build()
-                )
-                .setBufferSizeInBytes(buffer.size * 2)
-                .setTransferMode(AudioTrack.MODE_STATIC)
-                .build()
-            audioTrack.write(buffer, 0, buffer.size)
-            audioTrack.play()
-            Thread.sleep(durationMs.toLong() + 30L)
-            audioTrack.stop()
-            audioTrack.release()
+        synchronized(audioPlaybackLock) {
+            if (!soundEnabled) return
+            var audioTrack: AudioTrack? = null
+            try {
+                val createdAudioTrack = AudioTrack.Builder()
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_GAME)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    .setAudioFormat(
+                        AudioFormat.Builder()
+                            .setSampleRate(sampleRate)
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                            .build()
+                    )
+                    .setBufferSizeInBytes(buffer.size * 2)
+                    .setTransferMode(AudioTrack.MODE_STATIC)
+                    .build()
+                audioTrack = createdAudioTrack
+                activeAudioTrack = createdAudioTrack
+                createdAudioTrack.write(buffer, 0, buffer.size)
+                createdAudioTrack.play()
+                Thread.sleep(durationMs.toLong() + 30L)
+            } catch (_: InterruptedException) {
+                Thread.currentThread().interrupt()
+            } catch (_: Exception) {
+                // Audio effects are optional; a device audio failure must not crash a game.
+            } finally {
+                runCatching { audioTrack?.stop() }
+                runCatching { audioTrack?.release() }
+                if (activeAudioTrack === audioTrack) activeAudioTrack = null
+            }
         }
     }
 
     fun release() {
+        if (released) return
+        released = true
+        soundEnabled = false
+        voiceEnabled = false
         scope.cancel()
+        synchronized(pendingSpeech) { pendingSpeech.clear() }
+        _voiceAvailable.value = false
+        ttsReady = false
         runCatching {
             tts?.stop()
             tts?.shutdown()

@@ -1,16 +1,19 @@
 package com.example.ui.screens
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -54,6 +58,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.components.TactileButton
 import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralPrimary
@@ -62,7 +67,6 @@ import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MeadowGreen
 import com.example.ui.theme.SkyBlue
 import com.example.ui.theme.SunnyTertiary
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private data class SpaceItem(
@@ -80,7 +84,11 @@ private data class ScienceExperiment(
     val emoji: String,
     val description: String,
     val result: String,
-    val speech: String
+    val speech: String,
+    val question: String,
+    val hint: String,
+    val choices: List<String>,
+    val correctChoice: Int
 )
 
 private val SpaceList = listOf(
@@ -93,10 +101,10 @@ private val SpaceList = listOf(
 )
 
 private val ExperimentList = listOf(
-    ScienceExperiment("ice", "Buzun Erimesi", "🧊", "Buz sıcağa gelince su olur.", "Buz güneş ışığıyla eriyip suya dönüştü!", "Buz sıcağı görünce erir ve su olur!"),
-    ScienceExperiment("magnet", "Mıknatıs", "🧲", "Mıknatıs demir nesneleri kendine çeker.", "Mıknatıs demir çivileri ve ataçları çekti!", "Mıknatıs demir eşyaları görünce hemen kendine çeker!"),
-    ScienceExperiment("plant", "Bitki Çimlenmesi", "🌱", "Tohum su ve güneşle büyüyüp ağaç olur.", "Tohum filizlenip yeşil bir yaprak açtı!", "Tohumlar toprak, su ve güneşle büyüyüp koca bir ağaç olur!"),
-    ScienceExperiment("float", "Yüzen ve Batan", "⛵", "Tahta yüzer, demir top suya batar.", "Tahta parça suyun üstünde neşeyle yüzdü!", "Tahta hafif olduğu için suyun üstünde yüzer!")
+    ScienceExperiment("ice", "Buzun Erimesi", "🧊", "Buz ısı aldığında eriyerek sıvı suya dönüşür.", "Buz ısı alıp eriyerek sıvı suya dönüştü!", "Buz ısı aldığında erir ve sıvı su olur!", "Buz ısı aldığında neye dönüşür?", "Buzun ısı aldığını düşün. Katı hâlden sıvı hâle geçişi hatırla.", listOf("Sıvı suya", "Kuma", "Taşa", "Havaya"), 0),
+    ScienceExperiment("magnet", "Mıknatıs", "🧲", "Mıknatıs demir ve çelik gibi bazı metalleri çeker.", "Mıknatıs demir çivileri ve ataçları çekti!", "Mıknatıs demir ve çelik gibi bazı metalleri çeker!", "Mıknatıs aşağıdakilerden hangisini çekebilir?", "Demirden yapılmış küçük bir nesneyi düşün.", listOf("Tahta kaşık", "Demir çivi", "Kâğıt", "Plastik top"), 1),
+    ScienceExperiment("plant", "Bitki Çimlenmesi", "🌱", "Tohum uygun su, hava ve sıcaklık koşullarında filizlenir; bitki büyümek için ışığa da ihtiyaç duyar.", "Tohum uygun koşullarda filizlenmeye başladı!", "Tohum uygun su, hava ve sıcaklıkla filizlenir; bitki büyürken ışığa da ihtiyaç duyar!", "Bir tohumun filizlenmesine hangisi yardımcı olur?", "Tohumun filizlenmesi için su, hava ve uygun sıcaklığı hatırla.", listOf("Yeterli su", "Plastik boya", "Kum saati", "Oyuncak araba"), 0),
+    ScienceExperiment("float", "Yüzen ve Batan", "⛵", "Bir cismin suda yüzmesi veya batması; yoğunluğu ve cismin şekli gibi etkenlere bağlıdır.", "Tahta parça suyun üstünde yüzdü!", "Tahta parçası, sudan daha düşük ortalama yoğunluğa sahip olduğu için yüzer!", "Verilen deneyde hangisi suyun üstünde kaldı?", "Deneyde suyun üzerinde kalan tahta parçasını hatırla.", listOf("Demir bilye", "Tahta parçası", "Taş", "Metal anahtar"), 1)
 )
 
 @Composable
@@ -104,6 +112,7 @@ fun SpaceScienceGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onExperimentComplete: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -115,6 +124,9 @@ fun SpaceScienceGameScreen(
     var activeSpaceItem by remember { mutableStateOf(SpaceList[0]) }
     var activeExp by remember { mutableStateOf(ExperimentList[0]) }
     var expRunState by remember { mutableStateOf(false) }
+    var selectedQuizAnswer by remember { mutableIntStateOf(-1) }
+    var quizSolved by remember { mutableStateOf(false) }
+    var lastQuizAttemptAt by remember(activeExp.id) { mutableStateOf(SystemClock.elapsedRealtime()) }
 
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -142,6 +154,8 @@ fun SpaceScienceGameScreen(
     fun runExperiment(exp: ScienceExperiment) {
         activeExp = exp
         expRunState = true
+        selectedQuizAnswer = -1
+        quizSolved = false
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
         soundManager.playSuccessChime()
         soundManager.speak(exp.result)
@@ -151,8 +165,6 @@ fun SpaceScienceGameScreen(
         scope.launch {
             cardScale.animateTo(1.16f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
             cardScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
-            delay(1500)
-            expRunState = false
         }
     }
 
@@ -185,19 +197,22 @@ fun SpaceScienceGameScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 6.dp),
+                    .padding(horizontal = 20.dp, vertical = 6.dp)
+                    .focusGroup(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
             ) {
                 listOf("space" to "🚀 Uzay Keşfi", "science" to "🧪 Bilim Deneyleri").forEach { (id, label) ->
                     val selected = selectedTab == id
+                    var tabFocused by remember(id) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .weight(1f)
+                            .onFocusChanged { tabFocused = it.isFocused }
                             .clip(RoundedCornerShape(50))
                             .background(if (selected) SkyBlue else Color.White.copy(alpha = 0.15f))
                             .border(
-                                width = 2.dp,
-                                color = if (selected) SkyBlue else Color.White.copy(alpha = 0.3f),
+                                width = if (tabFocused) 4.dp else 2.dp,
+                                color = if (tabFocused) Color(0xFF1677B8) else if (selected) SkyBlue else Color.White.copy(alpha = 0.3f),
                                 shape = RoundedCornerShape(50)
                             )
                             .clickable {
@@ -276,15 +291,17 @@ fun SpaceScienceGameScreen(
                     ) {
                         items(SpaceList, key = { it.id }) { item ->
                             val selected = activeSpaceItem.id == item.id
+                            var itemFocused by remember(item.id) { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier
                                     .height(90.dp)
                                     .testTag("space_item_${item.id}")
+                                    .onFocusChanged { itemFocused = it.isFocused }
                                     .clip(RoundedCornerShape(22.dp))
                                     .background(if (selected) SkyBlue else Color.White.copy(alpha = 0.9f))
                                     .border(
-                                        width = 2.5f.dp,
-                                        color = if (selected) Color.White else SkyBlue.copy(alpha = 0.4f),
+                                        width = if (itemFocused) 4.dp else 2.5f.dp,
+                                        color = if (itemFocused) Color(0xFF1677B8) else if (selected) Color.White else SkyBlue.copy(alpha = 0.4f),
                                         shape = RoundedCornerShape(22.dp)
                                     )
                                     .clickable { exploreSpace(item) },
@@ -340,27 +357,124 @@ fun SpaceScienceGameScreen(
                         }
                     }
 
+                    if (expRunState) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = activeExp.question,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = InkPrimary,
+                                textAlign = TextAlign.Center,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TactileButton(
+                                text = "Soruyu Dinle",
+                                onClick = { soundManager.speak(activeExp.question) },
+                                color = SkyBlue,
+                                shadowColor = SkyBlue.copy(alpha = 0.65f),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                                cornerRadius = 14.dp,
+                                testTag = "science_question_speak_button"
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        SpeakChoicesButton(
+                            choices = activeExp.choices,
+                            soundManager = soundManager,
+                            accentColor = SkyBlue,
+                            testTag = "science_speak_choices_button",
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        activeExp.choices.forEachIndexed { index, choice ->
+                            var hasFocus by remember(activeExp.id, index) { mutableStateOf(false) }
+                            val isSelected = selectedQuizAnswer == index
+                            val isCorrectChoice = index == activeExp.correctChoice
+                            val optionColor = when {
+                                quizSolved && isCorrectChoice -> MeadowGreen
+                                isSelected && !isCorrectChoice -> CoralPrimary
+                                else -> SkyBlue.copy(alpha = 0.18f)
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 3.dp)
+                                    .onFocusChanged { hasFocus = it.isFocused }
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(optionColor)
+                                    .border(
+                                        width = if (hasFocus) 4.dp else 1.5.dp,
+                                        color = if (hasFocus) Color(0xFF1677B8) else optionColor.copy(alpha = 0.9f),
+                                        shape = RoundedCornerShape(14.dp)
+                                    )
+                                    .clickable(enabled = !quizSolved) {
+                                        val correct = index == activeExp.correctChoice
+                                        selectedQuizAnswer = index
+                                        val now = SystemClock.elapsedRealtime()
+                                        onAnswerAttempt("science_" + activeExp.id, correct, now - lastQuizAttemptAt)
+                                        lastQuizAttemptAt = now
+                                        if (correct) {
+                                            quizSolved = true
+                                            soundManager.playSuccessChime()
+                                            soundManager.speak("Aferin! Doğru cevap.")
+                                        } else {
+                                            soundManager.playTap()
+                                            soundManager.speak(activeExp.hint)
+                                        }
+                                    }
+                                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = choice,
+                                        color = InkPrimary,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
+                        }
+                        if (selectedQuizAnswer >= 0 && !quizSolved) {
+                            Text(
+                                text = "İpucu: ${activeExp.hint}",
+                                color = CoralPrimary,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                        if (quizSolved) Text("Harika! Bilgini doğru kullandın.", color = MeadowGreen, fontWeight = FontWeight.Bold)
+                    }
+
                     Spacer(modifier = Modifier.height(14.dp))
 
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(2),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(1f),
+                            .weight(if (expRunState) 0.55f else 1f),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         items(ExperimentList, key = { it.id }) { exp ->
                             val selected = activeExp.id == exp.id
+                            var experimentFocused by remember(exp.id) { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier
                                     .height(104.dp)
                                     .testTag("science_exp_${exp.id}")
+                                    .onFocusChanged { experimentFocused = it.isFocused }
                                     .clip(RoundedCornerShape(26.dp))
                                     .background(if (selected) MeadowGreen.copy(alpha = 0.15f) else Color.White.copy(alpha = 0.9f))
                                     .border(
-                                        width = 2.5f.dp,
-                                        color = if (selected) MeadowGreen else MeadowGreen.copy(alpha = 0.4f),
+                                        width = if (experimentFocused) 4.dp else 2.5f.dp,
+                                        color = if (experimentFocused) Color(0xFF1677B8) else if (selected) MeadowGreen else MeadowGreen.copy(alpha = 0.4f),
                                         shape = RoundedCornerShape(26.dp)
                                     )
                                     .clickable { runExperiment(exp) },

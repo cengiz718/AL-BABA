@@ -1,11 +1,14 @@
 package com.example
 
+import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -43,12 +46,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.audio.SoundManager
 import com.example.data.CurriculumTopic
+import com.example.data.DailyUsagePolicy
+import com.example.data.LearningReportFormatter
 import com.example.data.ProgressStore
 import com.example.data.StickerItem
 import com.example.ui.components.ParentPanelDialog
@@ -71,12 +81,14 @@ import com.example.ui.screens.ShapesGameScreen
 import com.example.ui.screens.SpaceScienceGameScreen
 import com.example.ui.screens.StickersScreen
 import com.example.ui.screens.TopicActivityScreen
+import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.CreamBackground
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.theme.SoftPeachContainer
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,8 +111,20 @@ private data class BottomNavDest(
 @Composable
 private fun KucukKasifApp(context: ComponentActivity) {
     val progressStore = remember { ProgressStore(context) }
-    val soundManager = remember { SoundManager(context) }
+    val soundManager = remember {
+        val initialProgress = progressStore.progress.value
+        SoundManager(
+            context = context,
+            initialSoundEnabled = initialProgress.soundEnabled,
+            initialVoiceEnabled = initialProgress.voiceEnabled
+        )
+    }
+    val voiceAvailable by soundManager.voiceAvailable.collectAsState()
     val progress by progressStore.progress.collectAsState()
+    val learningPlan by progressStore.learningPlan.collectAsState()
+    val childProfiles by progressStore.profiles.collectAsState()
+    val selectedProfileId by progressStore.selectedProfileId.collectAsState()
+    val selectedProfileName = childProfiles.firstOrNull { it.id == selectedProfileId }?.name ?: "Çocuk 1"
 
     LaunchedEffect(progress.soundEnabled, progress.voiceEnabled) {
         soundManager.soundEnabled = progress.soundEnabled
@@ -116,6 +140,80 @@ private fun KucukKasifApp(context: ComponentActivity) {
     var newlyUnlockedSticker by remember { mutableStateOf<StickerItem?>(null) }
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showResetConfirm by remember { mutableStateOf(false) }
+    var showDailyLimitDialog by remember { mutableStateOf(false) }
+    var limitSettingsButtonFocused by remember { mutableStateOf(false) }
+    var resetConfirmFocused by remember { mutableStateOf(false) }
+    var resetCancelFocused by remember { mutableStateOf(false) }
+    var isAppForeground by remember { mutableStateOf(true) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> {
+                    isAppForeground = true
+                    progressStore.refreshDailyUsage()
+                }
+                Lifecycle.Event.ON_STOP -> isAppForeground = false
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(isAppForeground, progress.dailyLimitMinutes) {
+        if (isAppForeground) {
+            var lastRecordedAt = SystemClock.elapsedRealtime()
+            try {
+                while (true) {
+                    progressStore.refreshDailyUsage()
+                    val latestProgress = progressStore.progress.value
+                    val tickSeconds = DailyUsagePolicy.nextUsageTickSeconds(
+                        usedSeconds = latestProgress.dailyUsedSeconds,
+                        limitMinutes = latestProgress.dailyLimitMinutes
+                    )
+                    if (tickSeconds <= 0) break
+
+                    // Use 15-second batches normally, then stop exactly at the configured limit.
+                    delay(tickSeconds * 1_000L)
+                    val now = SystemClock.elapsedRealtime()
+                    val elapsedSeconds = ((now - lastRecordedAt) / 1_000L).toInt()
+                    if (elapsedSeconds > 0) {
+                        progressStore.recordUsageSeconds(elapsedSeconds)
+                        lastRecordedAt += elapsedSeconds * 1_000L
+                    }
+                }
+            } finally {
+                // Count the final partial interval when Android backgrounds or destroys the activity.
+                val now = SystemClock.elapsedRealtime()
+                val elapsedSeconds = ((now - lastRecordedAt) / 1_000L).toInt()
+                if (elapsedSeconds > 0) progressStore.recordUsageSeconds(elapsedSeconds)
+            }
+        }
+    }
+
+    LaunchedEffect(
+        currentScreen,
+        showSettingsDialog,
+        showResetConfirm,
+        progress.dailyUsedMinutes,
+        progress.dailyLimitMinutes
+    ) {
+        if (progress.dailyUsedMinutes < progress.dailyLimitMinutes) {
+            showDailyLimitDialog = false
+        } else {
+            if (currentScreen != AppScreen.HOME) currentScreen = AppScreen.HOME
+            // The limit dialog is temporarily replaced by parent settings/confirmation.
+            // Re-open it when those dialogs close unless the parent raises the limit.
+            showDailyLimitDialog = DailyUsagePolicy.shouldShowLimitDialog(
+                usedMinutes = progress.dailyUsedMinutes,
+                limitMinutes = progress.dailyLimitMinutes,
+                parentSettingsOpen = showSettingsDialog,
+                resetConfirmationOpen = showResetConfirm
+            )
+        }
+    }
 
     val navItems = remember {
         listOf(
@@ -145,7 +243,16 @@ private fun KucukKasifApp(context: ComponentActivity) {
                 ) {
                     navItems.forEach { item ->
                         val selected = currentScreen == item.screen
+                        var navFocused by remember(item.screen) { mutableStateOf(false) }
                         NavigationBarItem(
+                            modifier = Modifier
+                                .testTag("nav_${item.screen.name.lowercase()}")
+                                .onFocusChanged { navFocused = it.isFocused }
+                                .border(
+                                    width = if (navFocused) 4.dp else 0.dp,
+                                    color = BerryPurple,
+                                    shape = RoundedCornerShape(14.dp)
+                                ),
                             selected = selected,
                             onClick = {
                                 soundManager.playTap()
@@ -197,7 +304,8 @@ private fun KucukKasifApp(context: ComponentActivity) {
                     onOpenSettings = {
                         soundManager.playTap()
                         showSettingsDialog = true
-                    }
+                    },
+                    profileName = selectedProfileName
                 )
 
                 AppScreen.CURRICULUM -> CurriculumScreen(
@@ -220,6 +328,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordShapeMatch()
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
@@ -234,6 +345,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordAnimalFed()
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
@@ -247,6 +361,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                     onRoundComplete = { popped ->
                         val unlocked = progressStore.recordBalloonRound(popped)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
                     },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
@@ -276,6 +393,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
@@ -289,6 +409,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                     onSuccess = {
                         val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
                     },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
@@ -304,6 +427,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
@@ -318,6 +444,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordBonusSuccess(earnedPoints = 20, earnedStars = 2)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
@@ -331,6 +460,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                     onSuccess = {
                         val unlocked = progressStore.recordBonusSuccess(earnedPoints = 15, earnedStars = 1)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
                     },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
@@ -360,6 +492,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordBonusSuccess(earnedPoints = 15, earnedStars = 1)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
@@ -373,6 +508,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                     onRoundComplete = { count ->
                         val unlocked = progressStore.recordBalloonRound(count)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
                     },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
@@ -388,6 +526,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordBonusSuccess(earnedPoints = 15, earnedStars = 1)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
@@ -401,10 +542,14 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         TopicActivityScreen(
                             topic = topic,
                             progress = progress,
+                            learningPlan = learningPlan,
                             soundManager = soundManager,
                             onQuestionSolved = {
                                 val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
                                 if (unlocked != null) newlyUnlockedSticker = unlocked
+                            },
+                            onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                                progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
                             },
                             onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                             onBack = {
@@ -430,6 +575,12 @@ private fun KucukKasifApp(context: ComponentActivity) {
     if (showSettingsDialog) {
         ParentPanelDialog(
             progress = progress,
+            learningPlan = learningPlan,
+            childProfiles = childProfiles,
+            selectedProfileId = selectedProfileId,
+            voiceAvailable = voiceAvailable,
+            onSelectProfile = { progressStore.selectProfile(it) },
+            onCreateProfile = { progressStore.createProfile(it) },
             onSetDailyLimit = { progressStore.setDailyLimit(it) },
             onSetSound = { progressStore.setSoundEnabled(it) },
             onSetVoice = { progressStore.setVoiceEnabled(it) },
@@ -437,7 +588,54 @@ private fun KucukKasifApp(context: ComponentActivity) {
                 showSettingsDialog = false
                 showResetConfirm = true
             },
+            onShareReport = {
+                val report = LearningReportFormatter.format(
+                    childName = selectedProfileName,
+                    ageLabel = progress.ageLevel.label,
+                    stars = progress.stars,
+                    score = progress.score,
+                    usedMinutes = progress.dailyUsedMinutes,
+                    dailyLimitMinutes = progress.dailyLimitMinutes,
+                    plan = learningPlan
+                )
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, "Kaşifci gelişim raporu")
+                    putExtra(Intent.EXTRA_TEXT, report)
+                }
+                context.startActivity(Intent.createChooser(shareIntent, "Gelişim raporunu paylaş"))
+            },
             onDismiss = { showSettingsDialog = false }
+        )
+    }
+
+    if (showDailyLimitDialog) {
+        AlertDialog(
+            onDismissRequest = { },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = Color.White,
+            title = { Text("Bugünkü keşif zamanı tamamlandı") },
+            text = {
+                Text("Bugün için belirlenen ${progress.dailyLimitMinutes} dakikalık öğrenme süresi doldu. Yeni süre belirlemek için ebeveyn kontrolünü açın.")
+            },
+            confirmButton = {
+                TextButton(
+                    modifier = Modifier
+                        .testTag("daily_limit_parent_settings")
+                        .onFocusChanged { limitSettingsButtonFocused = it.isFocused }
+                        .border(
+                            width = if (limitSettingsButtonFocused) 4.dp else 0.dp,
+                            color = BerryPurple,
+                            shape = RoundedCornerShape(12.dp)
+                        ),
+                    onClick = {
+                        showDailyLimitDialog = false
+                        showSettingsDialog = true
+                    }
+                ) {
+                    Text("Ebeveyn Ayarları", color = CoralPrimary)
+                }
+            }
         )
     }
 
@@ -449,15 +647,35 @@ private fun KucukKasifApp(context: ComponentActivity) {
             title = { Text(stringResource(R.string.settings_reset)) },
             text = { Text(stringResource(R.string.settings_reset_confirm)) },
             confirmButton = {
-                TextButton(onClick = {
-                    progressStore.resetAll()
-                    showResetConfirm = false
-                }) {
+                TextButton(
+                    modifier = Modifier
+                        .testTag("reset_confirm_yes")
+                        .onFocusChanged { resetConfirmFocused = it.isFocused }
+                        .border(
+                            width = if (resetConfirmFocused) 4.dp else 0.dp,
+                            color = BerryPurple,
+                            shape = RoundedCornerShape(12.dp)
+                        ),
+                    onClick = {
+                        progressStore.resetAll()
+                        showResetConfirm = false
+                    }
+                ) {
                     Text(stringResource(R.string.btn_yes), color = CoralPrimary)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showResetConfirm = false }) {
+                TextButton(
+                    modifier = Modifier
+                        .testTag("reset_confirm_cancel")
+                        .onFocusChanged { resetCancelFocused = it.isFocused }
+                        .border(
+                            width = if (resetCancelFocused) 4.dp else 0.dp,
+                            color = BerryPurple,
+                            shape = RoundedCornerShape(12.dp)
+                        ),
+                    onClick = { showResetConfirm = false }
+                ) {
                     Text(stringResource(R.string.btn_cancel))
                 }
             }

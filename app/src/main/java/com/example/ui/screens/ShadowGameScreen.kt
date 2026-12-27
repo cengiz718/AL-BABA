@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -38,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -53,6 +55,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.components.ToyColorType
 import com.example.ui.components.ToyShape3D
 import com.example.ui.components.ToyShapeType
@@ -85,6 +88,7 @@ fun ShadowGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onMatchSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -93,6 +97,7 @@ fun ShadowGameScreen(
     val scope = rememberCoroutineScope()
 
     var round by remember { mutableStateOf(newShadowRound()) }
+    var roundStartedAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
     val target = round.first
     val options = round.second
 
@@ -109,6 +114,7 @@ fun ShadowGameScreen(
 
     fun pick(item: ShadowItem) {
         if (solved) return
+        onAnswerAttempt("shadow_shape_recognition", item.shape == target.shape, SystemClock.elapsedRealtime() - roundStartedAt)
         if (item.shape == target.shape) {
             solved = true
             wrongShape = null
@@ -124,6 +130,7 @@ fun ShadowGameScreen(
                 delay(1200)
                 solved = false
                 round = newShadowRound()
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         } else {
             wrongShape = item.shape
@@ -175,7 +182,14 @@ fun ShadowGameScreen(
                 color = InkSecondary
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            SpeakChoicesButton(
+                choices = options.map { "${it.color.labelTr} ${it.shape.labelTr}" },
+                soundManager = soundManager,
+                accentColor = BerryPurple,
+                testTag = "shadow_speak_choices"
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Shadow Mystery Card
             Box(
@@ -219,16 +233,19 @@ fun ShadowGameScreen(
             ) {
                 items(options, key = { it.shape.name }) { item ->
                     val isWrong = wrongShape == item.shape
+                    var hasFocus by remember(item.shape) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
                             .height(132.dp)
                             .testTag("shadow_option_${item.shape.name.lowercase()}")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(28.dp))
                             .background(Color.White)
                             .border(
-                                width = 3.dp,
+                                width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
+                                    hasFocus -> Color(0xFF1677B8)
                                     solved && item.shape == target.shape -> MeadowGreen
                                     isWrong -> Color(0xFFFF595E)
                                     else -> BerryPurple.copy(alpha = 0.28f)

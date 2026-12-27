@@ -27,9 +27,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -38,7 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.CurriculumTopic
 import com.example.data.CurriculumTopics
 import com.example.data.DevelopmentDomain
-import com.example.data.MebDevelopmentDomains
+import com.example.data.DevelopmentDomains
 import com.example.data.PlayerProgress
 import com.example.ui.components.StarPill
 import com.example.ui.theme.CoralPrimary
@@ -69,12 +74,12 @@ fun CurriculumScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "MEB Gelişim & Konular",
+                        text = "Gelişim Alanları & Konular",
                         style = MaterialTheme.typography.headlineLarge,
                         color = InkPrimary
                     )
                     Text(
-                        text = "Türkiye Yüzyılı Maarif Modeli Temelli",
+                        text = "Okul öncesi ve ilkokula hazırlık etkinlikleri",
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkSecondary
                     )
@@ -85,12 +90,15 @@ fun CurriculumScreen(
 
         // Playable Music & Rhythm Spotlight
         item {
+            var musicFocused by remember { mutableStateOf(false) }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("curriculum_music_card")
+                    .onFocusChanged { musicFocused = it.isFocused }
                     .clip(RoundedCornerShape(26.dp))
                     .background(CoralPrimary)
+                    .border(if (musicFocused) 5.dp else 0.dp, Color.White, RoundedCornerShape(26.dp))
                     .clickable(onClick = onOpenMusic)
                     .padding(18.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -107,7 +115,7 @@ fun CurriculumScreen(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Müzik ve Ritim (Orff)",
+                        text = "Müzik ve Ritim",
                         style = MaterialTheme.typography.titleLarge,
                         color = Color.White
                     )
@@ -137,13 +145,15 @@ fun CurriculumScreen(
         }
 
         items(CurriculumTopics, key = { it.id }) { topic ->
+            var topicFocused by remember(topic.id) { mutableStateOf(false) }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("topic_card_${topic.id}")
+                    .onFocusChanged { topicFocused = it.isFocused }
                     .clip(RoundedCornerShape(24.dp))
                     .background(Color.White)
-                    .border(2.dp, topic.accentColor.copy(alpha = 0.28f), RoundedCornerShape(24.dp))
+                    .border(if (topicFocused) 5.dp else 2.dp, if (topicFocused) CoralPrimary else topic.accentColor.copy(alpha = 0.28f), RoundedCornerShape(24.dp))
                     .clickable { onOpenTopic(topic) }
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -168,6 +178,11 @@ fun CurriculumScreen(
                         text = topic.subtitle,
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkSecondary
+                    )
+                    Text(
+                        text = "${topic.questions.size} özgün soru",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = topic.accentColor
                     )
                 }
                 Box(
@@ -197,7 +212,7 @@ fun CurriculumScreen(
             )
         }
 
-        items(MebDevelopmentDomains, key = { it.id }) { domain ->
+        items(DevelopmentDomains, key = { it.id }) { domain ->
             DomainCard(
                 domain = domain,
                 onClick = {
@@ -217,12 +232,14 @@ private fun DomainCard(
     domain: DevelopmentDomain,
     onClick: () -> Unit
 ) {
+    var focused by remember(domain.id) { mutableStateOf(false) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(24.dp))
             .background(Color.White)
-            .border(2.dp, domain.accentColor.copy(alpha = 0.25f), RoundedCornerShape(24.dp))
+            .border(if (focused) 5.dp else 2.dp, if (focused) CoralPrimary else domain.accentColor.copy(alpha = 0.25f), RoundedCornerShape(24.dp))
             .clickable(onClick = onClick)
             .padding(16.dp)
     ) {

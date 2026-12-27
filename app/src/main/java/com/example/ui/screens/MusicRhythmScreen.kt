@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -158,6 +159,7 @@ fun MusicRhythmScreen(
             ) {
                 OrffBars.forEachIndexed { idx, bar ->
                     val isPressed = activeBar == idx
+                    var hasFocus by remember(idx) { mutableStateOf(false) }
                     val verticalPad by animateDpAsState(
                         targetValue = if (isPressed) 3.dp else 0.dp,
                         animationSpec = spring(stiffness = Spring.StiffnessHigh),
@@ -169,11 +171,16 @@ fun MusicRhythmScreen(
                             .height(54.dp)
                             .padding(top = verticalPad)
                             .testTag("music_bar_${bar.noteName.lowercase()}")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(18.dp))
                             .background(bar.color)
                             .border(
-                                width = if (isPressed) 4.dp else 2.dp,
-                                color = Color.White,
+                                width = when {
+                                    hasFocus -> 5.dp
+                                    isPressed -> 4.dp
+                                    else -> 2.dp
+                                },
+                                color = if (hasFocus) BerryPurple else Color.White,
                                 shape = RoundedCornerShape(18.dp)
                             )
                             .clickable { playBar(idx) },

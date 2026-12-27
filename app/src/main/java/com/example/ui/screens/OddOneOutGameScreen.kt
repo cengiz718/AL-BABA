@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -32,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -45,6 +47,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
@@ -57,33 +60,41 @@ import kotlin.random.Random
 
 private data class OddPair(
     val normalEmoji: String,
+    val normalName: String,
     val oddEmoji: String,
     val oddName: String
 )
 
 private val OddPairs = listOf(
-    OddPair("🍎", "🍌", "Muz"),
-    OddPair("🐱", "🐶", "Köpek"),
-    OddPair("🚗", "✈️", "Uçak"),
-    OddPair("⭐", "🌙", "Ay"),
-    OddPair("🌸", "🍀", "Yonca"),
-    OddPair("🎈", "🎁", "Hediye"),
-    OddPair("🐰", "🐻", "Ayı"),
-    OddPair("🍦", "🍕", "Pizza")
+    OddPair("🍎", "Elma", "🍌", "Muz"),
+    OddPair("🐱", "Kedi", "🐶", "Köpek"),
+    OddPair("🚗", "Araba", "✈️", "Uçak"),
+    OddPair("⭐", "Yıldız", "🌙", "Ay"),
+    OddPair("🌸", "Çiçek", "🍀", "Yonca"),
+    OddPair("🎈", "Balon", "🎁", "Hediye"),
+    OddPair("🐰", "Tavşan", "🐻", "Ayı"),
+    OddPair("🍦", "Dondurma", "🍕", "Pizza")
 )
 
 private data class OddRound(
     val items: List<String>,
+    val labels: List<String>,
     val oddIndex: Int,
     val oddName: String
 )
 
-private fun createOddRound(): OddRound {
+private fun createOddRound(ageLevel: com.example.data.AgeLevel): OddRound {
     val pair = OddPairs.random(Random(System.nanoTime()))
-    val count = 6
+    val count = when (ageLevel) {
+        com.example.data.AgeLevel.AGE_3_4 -> 3
+        com.example.data.AgeLevel.AGE_5_6 -> 4
+        com.example.data.AgeLevel.AGE_7_8 -> 5
+        com.example.data.AgeLevel.AGE_9_10 -> 6
+    }
     val oddIdx = Random(System.nanoTime() + 3).nextInt(count)
     val list = List(count) { i -> if (i == oddIdx) pair.oddEmoji else pair.normalEmoji }
-    return OddRound(list, oddIdx, pair.oddName)
+    val labels = List(count) { i -> if (i == oddIdx) pair.oddName else pair.normalName }
+    return OddRound(list, labels, oddIdx, pair.oddName)
 }
 
 @Composable
@@ -91,6 +102,7 @@ fun OddOneOutGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -98,12 +110,18 @@ fun OddOneOutGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var round by remember { mutableStateOf(createOddRound()) }
+    var round by remember(progress.ageLevel) { mutableStateOf(createOddRound(progress.ageLevel)) }
+    var roundStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var solved by remember { mutableStateOf(false) }
     var wrongIdx by remember { mutableIntStateOf(-1) }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
     val shake = remember { Animatable(0f) }
+
+    LaunchedEffect(progress.ageLevel) {
+        solved = false
+        wrongIdx = -1
+    }
 
     LaunchedEffect(round) {
         soundManager.speak("Hangisi diğerlerinden farklı? Dikkatlice bul!")
@@ -111,6 +129,7 @@ fun OddOneOutGameScreen(
 
     fun pick(index: Int) {
         if (solved) return
+        onAnswerAttempt("odd_one_out", index == round.oddIndex, SystemClock.elapsedRealtime() - roundStartedAt)
         if (index == round.oddIndex) {
             solved = true
             wrongIdx = -1
@@ -123,7 +142,8 @@ fun OddOneOutGameScreen(
             scope.launch {
                 delay(1200)
                 solved = false
-                round = createOddRound()
+                round = createOddRound(progress.ageLevel)
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         } else {
             wrongIdx = index
@@ -176,10 +196,18 @@ fun OddOneOutGameScreen(
                 color = InkSecondary
             )
 
-            Spacer(modifier = Modifier.height(26.dp))
+            Spacer(modifier = Modifier.height(10.dp))
+            SpeakChoicesButton(
+                choices = round.labels,
+                soundManager = soundManager,
+                accentColor = ToyOrange,
+                testTag = "odd_one_speak_choices_button"
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
 
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Adaptive(minSize = 120.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
@@ -190,16 +218,19 @@ fun OddOneOutGameScreen(
                 itemsIndexed(round.items) { idx, emoji ->
                     val isWrong = wrongIdx == idx
                     val isCorrect = solved && idx == round.oddIndex
+                    var hasFocus by remember(idx) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
                             .height(132.dp)
                             .testTag("odd_option_$idx")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(30.dp))
                             .background(Color.White)
                             .border(
-                                width = 3.5.dp,
+                                width = if (hasFocus) 6.dp else 3.5.dp,
                                 color = when {
+                                    hasFocus -> Color(0xFF1677B8)
                                     isCorrect -> MeadowGreen
                                     isWrong -> CoralPrimary
                                     else -> ToyOrange.copy(alpha = 0.30f)
@@ -209,7 +240,10 @@ fun OddOneOutGameScreen(
                             .clickable(enabled = !solved) { pick(idx) },
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = emoji, fontSize = 58.sp)
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(text = emoji, fontSize = 54.sp)
+
+                        }
                     }
                 }
             }

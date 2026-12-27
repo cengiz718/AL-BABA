@@ -1,35 +1,82 @@
-name: Kucuk Kasif APK Derle
+name: Kaşifci final verification
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [feature/offline-adaptive-core]
   workflow_dispatch:
 
+concurrency:
+  group: kasifci-final-review-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  verification:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 45
     steps:
-      - name: Depoyu Çek
+      - name: Depoyu çek
         uses: actions/checkout@v4
-
-      - name: JDK 17 Kur
+      - name: JDK 17 kur
         uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: 'temurin'
-
-      - name: Gradle Cache Etkinleştir
+          distribution: temurin
+      - name: Gradle önbelleğini etkinleştir
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Gradlew Çalıştırma İzni Ver
+      - name: Gradle çalıştırma izni ver
         run: chmod +x ./gradlew
-
-      - name: Debug APK Derle
-        run: ./gradlew assembleDebug --stacktrace
-
-      - name: Üretilen APK Dosyasını Yayınla
+      - name: Birim testlerini çalıştır
+        id: tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+      - name: KVM erişimini etkinleştir
+        if: steps.tests.outcome == 'success'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+      - name: Android emülatöründe açılış testleri
+        id: instrumentation
+        if: steps.tests.outcome == 'success'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-linux-hw-accel: false
+          disable-animations: true
+          script: ./gradlew connectedDebugAndroidTest --stacktrace
+      - name: Lint statik analizini çalıştır
+        id: lint
+        if: steps.tests.outcome == 'success' && steps.instrumentation.outcome == 'success'
+        run: ./gradlew lintDebug --stacktrace
+      - name: Test raporlarını sakla
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Kucuk-Kasif-APK
+          name: Kasifci-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/outputs/androidTest-results/connected/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Lint raporlarını sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kasifci-lint-reports
+          path: app/build/reports/lint-results-debug.*
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Debug APK derle
+        if: steps.tests.outcome == 'success' && steps.instrumentation.outcome == 'success' && steps.lint.outcome == 'success'
+        run: ./gradlew assembleDebug --stacktrace
+      - name: APK dosyasını yükle
+        if: steps.tests.outcome == 'success' && steps.instrumentation.outcome == 'success' && steps.lint.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kasifci-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

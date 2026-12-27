@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -11,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +41,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -53,12 +58,12 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.components.TactileButton
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MeadowGreen
-import com.example.ui.theme.SkyBlue
 import com.example.ui.theme.TealDark
 import com.example.ui.theme.TealSecondary
 import kotlinx.coroutines.delay
@@ -70,24 +75,39 @@ private data class LetterCard(
     val letter: String,
     val word: String,
     val emoji: String,
-    val color: Color
+    val color: Color,
+    val questionPrompt: String = "İlk harfi hangisi?",
+    val spokenPrompt: String = "$letter harfi! $word! $letter harfini bulabilir misin?"
 )
 
 private val TurkishLetters = listOf(
     LetterCard("A", "Arı", "🐝", Color(0xFFFFB820)),
     LetterCard("B", "Balık", "🐟", Color(0xFF3AA8FF)),
+    LetterCard("C", "Civciv", "🐥", Color(0xFF9B7653)),
     LetterCard("Ç", "Çiçek", "🌸", Color(0xFFFF66A3)),
     LetterCard("D", "Dondurma", "🍦", Color(0xFFFF8C42)),
     LetterCard("E", "Elma", "🍎", Color(0xFFFF595E)),
     LetterCard("F", "Fil", "🐘", Color(0xFF8E63F5)),
     LetterCard("G", "Güneş", "☀️", Color(0xFFFFC933)),
+    LetterCard("Ğ", "Dağ", "⛰️", Color(0xFF78909C), "Dağ kelimesinin içinde hangi harf var?", "Ğ harfi. Dağ kelimesinin sonunda ğ sesini duyuyor musun?"),
+    LetterCard("H", "Havuç", "🥕", Color(0xFFFF8C42)),
+    LetterCard("I", "Ihlamur", "🌳", Color(0xFF5B9A68)),
+    LetterCard("İ", "İnek", "🐄", Color(0xFF6AA6D9)),
+    LetterCard("J", "Jet", "🛩️", Color(0xFF6D83B5)),
     LetterCard("K", "Kedi", "🐱", Color(0xFFFFA94D)),
+    LetterCard("L", "Limon", "🍋", Color(0xFFFFD43B)),
     LetterCard("M", "Muz", "🍌", Color(0xFFFFD43B)),
+    LetterCard("N", "Nane", "🌿", Color(0xFF4E9A51)),
+    LetterCard("O", "Okul", "🏫", Color(0xFF4C9F70)),
     LetterCard("Ö", "Ördek", "🦆", Color(0xFF42C767)),
     LetterCard("P", "Panda", "🐼", Color(0xFF14B8A6)),
+    LetterCard("R", "Robot", "🤖", Color(0xFF7C78D4)),
+    LetterCard("S", "Su", "💧", Color(0xFF3AA8FF)),
     LetterCard("Ş", "Şemsiye", "☂️", Color(0xFF9B6DFF)),
     LetterCard("T", "Tavşan", "🐰", Color(0xFFFF66A3)),
     LetterCard("U", "Uçak", "✈️", Color(0xFF3AA8FF)),
+    LetterCard("Ü", "Üzüm", "🍇", Color(0xFF8E63F5)),
+    LetterCard("V", "Vazo", "🏺", Color(0xFFB58A61)),
     LetterCard("Y", "Yıldız", "⭐", Color(0xFFFFB820)),
     LetterCard("Z", "Zürafa", "🦒", Color(0xFFFF8C42))
 )
@@ -97,6 +117,7 @@ fun LettersGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onLetterMatched: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -104,11 +125,20 @@ fun LettersGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var targetIndex by remember { mutableIntStateOf(0) }
-    val target = TurkishLetters[targetIndex]
+    val letterSet = remember(progress.ageLevel) {
+        when (progress.ageLevel) {
+            com.example.data.AgeLevel.AGE_3_4 -> TurkishLetters.filter { it.letter in setOf("A", "E", "I", "İ", "O", "Ö", "U", "Ü") }
+            com.example.data.AgeLevel.AGE_5_6 -> TurkishLetters.filter { it.letter in setOf("A", "B", "C", "Ç", "D", "E", "G", "H", "İ", "K", "M", "O", "S", "T", "U", "Y") }
+            com.example.data.AgeLevel.AGE_7_8, com.example.data.AgeLevel.AGE_9_10 -> TurkishLetters
+        }
+    }
+    var targetIndex by remember(progress.ageLevel) { mutableIntStateOf(0) }
+    var questionStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
+    val target = letterSet[targetIndex % letterSet.size]
+    var showcaseFocused by remember(target.letter) { mutableStateOf(false) }
 
-    val choices = remember(targetIndex) {
-        val distractors = TurkishLetters.filter { it.letter != target.letter }
+    val choices = remember(targetIndex, progress.ageLevel) {
+        val distractors = letterSet.filter { it.letter != target.letter }
             .shuffled(Random(System.nanoTime()))
             .take(3)
         (listOf(target) + distractors).shuffled(Random(System.nanoTime() + 9))
@@ -122,17 +152,19 @@ fun LettersGameScreen(
     val shake = remember { Animatable(0f) }
 
     fun speakPrompt() {
-        soundManager.speak("${target.letter} harfi! ${target.word}! ${target.letter} harfini bulabilir misin?")
+        soundManager.speak(target.spokenPrompt)
     }
 
-    LaunchedEffect(targetIndex) {
+    LaunchedEffect(targetIndex, progress.ageLevel) {
         solved = false
         wrongLetter = null
+        questionStartedAt = SystemClock.elapsedRealtime()
         speakPrompt()
     }
 
     fun pick(card: LetterCard) {
         if (solved) return
+        onAnswerAttempt("letter_recognition", card.letter == target.letter, SystemClock.elapsedRealtime() - questionStartedAt)
         if (card.letter == target.letter) {
             solved = true
             wrongLetter = null
@@ -146,7 +178,7 @@ fun LettersGameScreen(
                 cardScale.animateTo(1.16f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                 cardScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                 delay(1300)
-                targetIndex = (targetIndex + 1) % TurkishLetters.size
+                targetIndex = (targetIndex + 1) % letterSet.size
             }
         } else {
             wrongLetter = card.letter
@@ -194,11 +226,19 @@ fun LettersGameScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 28.dp)
                     .scale(cardScale.value)
+                    .onFocusChanged { showcaseFocused = it.isFocused }
+                    .semantics {
+                        contentDescription = "${target.word}. ${target.questionPrompt}. Dokunarak veya OK tuşuyla yönergeyi dinle."
+                    }
                     .clip(RoundedCornerShape(34.dp))
                     .background(Color.White)
                     .border(
-                        width = 4.dp,
-                        color = if (solved) MeadowGreen else target.color.copy(alpha = 0.55f),
+                        width = if (showcaseFocused) 6.dp else 4.dp,
+                        color = when {
+                            showcaseFocused -> TealDark
+                            solved -> MeadowGreen
+                            else -> target.color.copy(alpha = 0.55f)
+                        },
                         shape = RoundedCornerShape(34.dp)
                     )
                     .clickable { speakPrompt() }
@@ -222,7 +262,7 @@ fun LettersGameScreen(
                         color = InkPrimary
                     )
                     Text(
-                        text = "İlk harfi hangisi?",
+                        text = target.questionPrompt,
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkSecondary
                     )
@@ -231,23 +271,40 @@ fun LettersGameScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            TactileButton(
-                text = "Sesi Dinle",
-                onClick = { speakPrompt() },
-                color = TealSecondary,
-                shadowColor = TealDark,
-                testTag = "letter_listen_button",
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Rounded.VolumeUp,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                TactileButton(
+                    text = "Soruyu Dinle",
+                    onClick = { speakPrompt() },
+                    modifier = Modifier.weight(1f),
+                    color = TealSecondary,
+                    shadowColor = TealDark,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                    testTag = "letter_listen_button",
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Rounded.VolumeUp,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                )
+                SpeakChoicesButton(
+                    choices = choices.map { "${it.letter}. ${it.word}" },
+                    soundManager = soundManager,
+                    accentColor = TealSecondary,
+                    testTag = "letter_speak_choices_button",
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                    modifier = Modifier.weight(1f)
+                )
+            }
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             // 2x2 Big chunky 3D letter choices
             Column(
@@ -264,17 +321,20 @@ fun LettersGameScreen(
                         rowItems.forEach { card ->
                             val isWrong = wrongLetter == card.letter
                             val isCorrect = solved && card.letter == target.letter
+                            var hasFocus by remember(card.letter) { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
                                     .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
                                     .height(110.dp)
                                     .testTag("letter_option_${card.letter}")
+                                    .onFocusChanged { hasFocus = it.isFocused }
                                     .clip(RoundedCornerShape(28.dp))
                                     .background(if (isCorrect) MeadowGreen else Color.White)
                                     .border(
-                                        width = 3.5.dp,
+                                        width = if (hasFocus) 6.dp else 3.5.dp,
                                         color = when {
+                                            hasFocus -> Color(0xFF1677B8)
                                             isCorrect -> MeadowGreen
                                             isWrong -> CoralPrimary
                                             else -> card.color.copy(alpha = 0.5f)
@@ -284,15 +344,21 @@ fun LettersGameScreen(
                                     .clickable(enabled = !solved) { pick(card) },
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = card.letter,
-                                    style = MaterialTheme.typography.displayLarge.copy(
-                                        fontSize = 48.sp,
-                                        fontWeight = FontWeight.Bold
-                                    ),
-                                    color = if (isCorrect) Color.White else card.color,
-                                    textAlign = TextAlign.Center
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center
+                                ) {
+                                    Text(
+                                        text = card.letter,
+                                        style = MaterialTheme.typography.displayLarge.copy(
+                                            fontSize = 48.sp,
+                                            fontWeight = FontWeight.Bold
+                                        ),
+                                        color = if (isCorrect) Color.White else card.color,
+                                        textAlign = TextAlign.Center
+                                    )
+
+                                }
                             }
                         }
                     }

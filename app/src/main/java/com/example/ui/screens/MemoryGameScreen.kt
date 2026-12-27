@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -34,11 +35,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,20 +58,27 @@ import com.example.ui.theme.BerryPurpleDark
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MeadowGreen
+import com.example.ui.theme.SkyBlueDark
 import com.example.ui.theme.SunnyTertiary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
-private val MemoryEmojis = listOf("🐱", "🐶", "🐰", "🍎", "⭐", "🎈", "🌸", "🚗")
+private val MemoryEmojis = listOf("🐱", "🐶", "🐰", "🍎", "⭐", "🎈", "🌸", "🚗", "🦋", "🍉", "🚀", "🐢")
+
+private val MemorySpokenLabels = mapOf(
+    "🐱" to "Kedi", "🐶" to "Köpek", "🐰" to "Tavşan", "🍎" to "Elma",
+    "⭐" to "Yıldız", "🎈" to "Balon", "🌸" to "Çiçek", "🚗" to "Araba",
+    "🦋" to "Kelebek", "🍉" to "Karpuz", "🚀" to "Roket", "🐢" to "Kaplumbağa"
+)
 
 private data class MemoryCard(
     val uid: Int,
     val emoji: String
 )
 
-private fun buildDeck(): List<MemoryCard> {
-    val chosen = MemoryEmojis.shuffled(Random(System.nanoTime())).take(4)
+private fun buildDeck(pairCount: Int): List<MemoryCard> {
+    val chosen = MemoryEmojis.shuffled(Random(System.nanoTime())).take(pairCount.coerceIn(2, MemoryEmojis.size / 2))
     return (chosen + chosen)
         .shuffled(Random(System.nanoTime() + 17))
         .mapIndexed { idx, emoji -> MemoryCard(idx, emoji) }
@@ -76,6 +89,7 @@ fun MemoryGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onWin: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -83,15 +97,23 @@ fun MemoryGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var deck by remember { mutableStateOf(buildDeck()) }
-    val flippedIndices = remember { mutableStateListOf<Int>() }
-    val matchedIndices = remember { mutableStateListOf<Int>() }
-    var busy by remember { mutableStateOf(false) }
+    val pairCount = when (progress.ageLevel) {
+        com.example.data.AgeLevel.AGE_3_4 -> 2
+        com.example.data.AgeLevel.AGE_5_6 -> 3
+        com.example.data.AgeLevel.AGE_7_8 -> 4
+        com.example.data.AgeLevel.AGE_9_10 -> 6
+    }
+    var deck by remember(progress.ageLevel) { mutableStateOf(buildDeck(pairCount)) }
+    var pairStartedAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
+    val flippedIndices = remember(progress.ageLevel) { mutableStateListOf<Int>() }
+    val matchedIndices = remember(progress.ageLevel) { mutableStateListOf<Int>() }
+    var busy by remember(progress.ageLevel) { mutableStateOf(false) }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
 
     fun resetGame() {
-        deck = buildDeck()
+        deck = buildDeck(pairCount)
+        pairStartedAt = SystemClock.elapsedRealtime()
         flippedIndices.clear()
         matchedIndices.clear()
         busy = false
@@ -105,13 +127,17 @@ fun MemoryGameScreen(
         if (busy || flippedIndices.contains(index) || matchedIndices.contains(index)) return
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         soundManager.playTap()
+        if (flippedIndices.isEmpty()) pairStartedAt = SystemClock.elapsedRealtime()
         flippedIndices.add(index)
+        soundManager.speak(MemorySpokenLabels[deck[index].emoji] ?: "Resim")
 
         if (flippedIndices.size == 2) {
             busy = true
             val a = flippedIndices[0]
             val b = flippedIndices[1]
-            if (deck[a].emoji == deck[b].emoji) {
+            val isMatch = deck[a].emoji == deck[b].emoji
+            onAnswerAttempt("memory_matching", isMatch, SystemClock.elapsedRealtime() - pairStartedAt)
+            if (isMatch) {
                 scope.launch {
                     delay(280)
                     matchedIndices.add(a)
@@ -180,7 +206,7 @@ fun MemoryGameScreen(
             Spacer(modifier = Modifier.height(22.dp))
 
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Adaptive(minSize = 110.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
@@ -191,6 +217,7 @@ fun MemoryGameScreen(
                 itemsIndexed(deck, key = { _, c -> c.uid }) { idx, card ->
                     val isMatched = matchedIndices.contains(idx)
                     val isFaceUp = isMatched || flippedIndices.contains(idx)
+                    var hasFocus by remember(card.uid) { mutableStateOf(false) }
                     val scale by animateFloatAsState(
                         targetValue = if (isFaceUp) 1.04f else 1f,
                         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
@@ -201,6 +228,15 @@ fun MemoryGameScreen(
                             .scale(scale)
                             .height(108.dp)
                             .testTag("memory_card_$idx")
+                            .semantics {
+                                contentDescription = when {
+                                    isMatched -> "${MemorySpokenLabels[card.emoji] ?: "Resim"}, eşleşti"
+                                    isFaceUp -> MemorySpokenLabels[card.emoji] ?: "Açık resim"
+                                    else -> "Kapalı hafıza kartı, açmak için seç"
+                                }
+                                role = Role.Button
+                            }
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(26.dp))
                             .background(
                                 when {
@@ -210,8 +246,9 @@ fun MemoryGameScreen(
                                 }
                             )
                             .border(
-                                width = 3.dp,
+                                width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
+                                    hasFocus -> SkyBlueDark
                                     isMatched -> MeadowGreen
                                     isFaceUp -> SunnyTertiary
                                     else -> Color.White.copy(alpha = 0.5f)

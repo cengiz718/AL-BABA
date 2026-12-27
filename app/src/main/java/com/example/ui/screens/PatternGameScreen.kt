@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -31,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -45,6 +47,7 @@ import com.example.data.AgeLevel
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
@@ -70,6 +73,25 @@ private val PatternSets = listOf(
     listOf("🚗", "✈️", "🚢")
 )
 
+private fun patternChoiceSpeech(emoji: String): String = when (emoji) {
+    "🔴" -> "Kırmızı daire"
+    "🔵" -> "Mavi daire"
+    "🟡" -> "Sarı daire"
+    "🐱" -> "Kedi"
+    "🐶" -> "Köpek"
+    "🐰" -> "Tavşan"
+    "🍎" -> "Elma"
+    "🍌" -> "Muz"
+    "🍇" -> "Üzüm"
+    "⭐" -> "Yıldız"
+    "🌙" -> "Ay"
+    "☀️" -> "Güneş"
+    "🚗" -> "Araba"
+    "✈️" -> "Uçak"
+    "🚢" -> "Gemi"
+    else -> "Seçenek"
+}
+
 private fun newPatternRound(ageLevel: AgeLevel): PatternRound {
     val set = PatternSets.random(Random(System.nanoTime()))
     val a = set[0]
@@ -77,30 +99,35 @@ private fun newPatternRound(ageLevel: AgeLevel): PatternRound {
     val c = set[2]
     return when (ageLevel) {
         AgeLevel.AGE_3_4 -> {
-            // Simple ABAB with 2 choices for 3-4 years
             PatternRound(
                 sequence = listOf(a, b, a),
                 answer = b,
                 choices = listOf(a, b).shuffled(Random(System.nanoTime() + 9)),
-                levelLabel = "3-4 Yaş • Basit ABAB"
+                levelLabel = "3-4 Yaş • Basit AB"
             )
         }
-        AgeLevel.AGE_4_5 -> {
-            // Classic ABABA with 3 choices for 4-5 years
+        AgeLevel.AGE_5_6 -> {
             PatternRound(
                 sequence = listOf(a, b, a, b, a),
                 answer = b,
                 choices = listOf(a, b, c).shuffled(Random(System.nanoTime() + 9)),
-                levelLabel = "4-5 Yaş • İkili Örüntü"
+                levelLabel = "5-6 Yaş • İkili Örüntü"
             )
         }
-        AgeLevel.AGE_5_6 -> {
-            // Triple ABCAB -> C pattern for 5-6 years school readiness
+        AgeLevel.AGE_7_8 -> {
             PatternRound(
                 sequence = listOf(a, b, c, a, b),
                 answer = c,
                 choices = listOf(a, b, c).shuffled(Random(System.nanoTime() + 9)),
-                levelLabel = "5-6 Yaş • Üçlü ABC"
+                levelLabel = "7-8 Yaş • Üçlü Örüntü"
+            )
+        }
+        AgeLevel.AGE_9_10 -> {
+            PatternRound(
+                sequence = listOf(a, b, c, a, b, c, a),
+                answer = b,
+                choices = listOf(a, b, c).shuffled(Random(System.nanoTime() + 9)),
+                levelLabel = "9-10 Yaş • İleri Örüntü"
             )
         }
     }
@@ -111,6 +138,7 @@ fun PatternGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -119,6 +147,7 @@ fun PatternGameScreen(
     val scope = rememberCoroutineScope()
 
     var round by remember(progress.ageLevel) { mutableStateOf(newPatternRound(progress.ageLevel)) }
+    var roundStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var solved by remember { mutableStateOf(false) }
     var wrongChoice by remember { mutableStateOf<String?>(null) }
     var confettiKey by remember { mutableIntStateOf(0) }
@@ -131,6 +160,7 @@ fun PatternGameScreen(
 
     fun pick(choice: String) {
         if (solved) return
+        onAnswerAttempt("pattern_logic", choice == round.answer, SystemClock.elapsedRealtime() - roundStartedAt)
         if (choice == round.answer) {
             solved = true
             wrongChoice = null
@@ -144,6 +174,7 @@ fun PatternGameScreen(
                 delay(1250)
                 solved = false
                 round = newPatternRound(progress.ageLevel)
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         } else {
             wrongChoice = choice
@@ -209,7 +240,15 @@ fun PatternGameScreen(
                 color = InkSecondary
             )
 
-            Spacer(modifier = Modifier.height(34.dp))
+            Spacer(modifier = Modifier.height(10.dp))
+            SpeakChoicesButton(
+                choices = round.choices.map(::patternChoiceSpeech),
+                soundManager = soundManager,
+                accentColor = CoralPrimary,
+                testTag = "pattern_speak_choices"
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             // Sequence Strip
             Row(
@@ -259,17 +298,20 @@ fun PatternGameScreen(
                 round.choices.forEachIndexed { idx, emoji ->
                     val isWrong = wrongChoice == emoji
                     val isCorrect = solved && emoji == round.answer
+                    var hasFocus by remember(emoji) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
                             .height(112.dp)
                             .testTag("pattern_choice_$idx")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(28.dp))
                             .background(Color.White)
                             .border(
-                                width = 3.5.dp,
+                                width = if (hasFocus) 6.dp else 3.5.dp,
                                 color = when {
+                                    hasFocus -> Color(0xFF1677B8)
                                     isCorrect -> MeadowGreen
                                     isWrong -> SunnyTertiary
                                     else -> CoralPrimary.copy(alpha = 0.30f)

@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -47,9 +49,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
@@ -90,6 +95,7 @@ fun NumbersGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onRoundComplete: (poppedCount: Int) -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -97,8 +103,17 @@ fun NumbersGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var targetCount by remember { mutableIntStateOf(3) }
-    val poppedIds = remember { mutableStateListOf<Int>() }
+    val targetRange = when (progress.ageLevel) {
+        com.example.data.AgeLevel.AGE_3_4 -> 1..4
+        com.example.data.AgeLevel.AGE_5_6 -> 2..6
+        com.example.data.AgeLevel.AGE_7_8 -> 3..8
+        com.example.data.AgeLevel.AGE_9_10 -> 4..10
+    }
+    var roundStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
+    var targetCount by remember(progress.ageLevel) {
+        mutableIntStateOf(targetRange.first.coerceAtLeast(2))
+    }
+    val poppedIds = remember(progress.ageLevel) { mutableStateListOf<Int>() }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
 
@@ -118,8 +133,9 @@ fun NumbersGameScreen(
     )
 
     fun startNewRound(nextCount: Int? = null) {
+        roundStartedAt = SystemClock.elapsedRealtime()
         poppedIds.clear()
-        targetCount = nextCount ?: (2..8).random(Random(System.nanoTime()))
+        targetCount = nextCount ?: targetRange.random(Random(System.nanoTime()))
     }
 
     LaunchedEffect(targetCount) {
@@ -138,13 +154,14 @@ fun NumbersGameScreen(
         if (countSoFar == targetCount) {
             confettiMessage = "Aferin! $targetCount balon!"
             confettiKey += 1
+            onAnswerAttempt("number_counting", true, SystemClock.elapsedRealtime() - roundStartedAt)
             onRoundComplete(targetCount)
             soundManager.playCelebrationFanfare()
             scope.launch {
                 delay(400)
                 soundManager.speak("Harika saydın! Tam $targetCount balon!")
                 delay(1400)
-                val next = if (targetCount < 8) targetCount + 1 else 2
+                val next = if (targetCount < targetRange.last) targetCount + 1 else targetRange.first
                 startNewRound(next)
             }
         }
@@ -235,12 +252,27 @@ fun NumbersGameScreen(
                         rowIds.forEach { idx ->
                             val isPopped = poppedIds.contains(idx)
                             val poppedOrder = poppedIds.indexOf(idx) + 1
+                            var hasFocus by remember(idx) { mutableStateOf(false) }
                             val bob = if (idx % 2 == 0) bobOffset else -bobOffset
                             Box(
                                 modifier = Modifier
                                     .size(96.dp, 118.dp)
                                     .offset(y = if (isPopped) 0.dp else bob.dp)
                                     .testTag("balloon_item_$idx")
+                                    .semantics {
+                                        contentDescription = if (isPopped) {
+                                            "Patlatılmış balon, sayım sırası $poppedOrder"
+                                        } else {
+                                            "Balon ${idx + 1}, patlatmak için seç"
+                                        }
+                                        role = Role.Button
+                                    }
+                                    .onFocusChanged { hasFocus = it.isFocused }
+                                    .border(
+                                        width = if (hasFocus) 5.dp else 0.dp,
+                                        color = if (hasFocus) SkyBlueDark else Color.Transparent,
+                                        shape = RoundedCornerShape(28.dp)
+                                    )
                                     .clickable(enabled = !isPopped) { popBalloon(idx) },
                                 contentAlignment = Alignment.Center
                             ) {

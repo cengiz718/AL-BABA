@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -39,6 +40,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -54,6 +57,7 @@ import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
 import com.example.ui.components.TactileButton
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MeadowGreen
@@ -139,6 +143,7 @@ fun SeasonsGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -147,6 +152,7 @@ fun SeasonsGameScreen(
     val scope = rememberCoroutineScope()
 
     var roundIndex by remember { mutableIntStateOf(0) }
+    var roundStartedAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
     val round = SeasonRounds[roundIndex]
     var dressed by remember(roundIndex) { mutableStateOf(false) }
     var wrongHint by remember(roundIndex) { mutableStateOf<String?>(null) }
@@ -161,6 +167,7 @@ fun SeasonsGameScreen(
 
     fun pickClothing(item: Pair<String, String>) {
         if (dressed) return
+        onAnswerAttempt("seasonal_clothing", item.second == round.correctClothing.second, SystemClock.elapsedRealtime() - roundStartedAt)
         if (item.second == round.correctClothing.second) {
             dressed = true
             wrongHint = null
@@ -175,6 +182,7 @@ fun SeasonsGameScreen(
                 characterScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                 delay(1500)
                 roundIndex = (roundIndex + 1) % SeasonRounds.size
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         } else {
             wrongHint = item.second
@@ -221,11 +229,19 @@ fun SeasonsGameScreen(
             ) {
                 SeasonRounds.forEachIndexed { idx, s ->
                     val selected = idx == roundIndex
+                    var tabFocused by remember(s.id) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
+                            .focusable()
+                            .onFocusChanged { tabFocused = it.isFocused }
+                            .testTag("season_tab_$idx")
                             .clip(RoundedCornerShape(50))
                             .background(if (selected) MeadowGreen else Color.White)
-                            .border(1.5.dp, MeadowGreen.copy(alpha = 0.35f), RoundedCornerShape(50))
+                            .border(
+                                width = if (tabFocused) 5.dp else 1.5.dp,
+                                color = if (tabFocused) Color(0xFF1677B8) else MeadowGreen.copy(alpha = 0.35f),
+                                shape = RoundedCornerShape(50)
+                            )
                             .clickable {
                                 soundManager.playTap()
                                 roundIndex = idx
@@ -305,7 +321,15 @@ fun SeasonsGameScreen(
                 }
             )
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            SpeakChoicesButton(
+                choices = round.choices.map { it.second },
+                soundManager = soundManager,
+                accentColor = MeadowGreen,
+                testTag = "seasons_speak_choices"
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Clothing choices row
             Row(
@@ -317,17 +341,20 @@ fun SeasonsGameScreen(
                 round.choices.forEachIndexed { idx, item ->
                     val isWrong = wrongHint == item.second
                     val isCorrect = dressed && item.second == round.correctClothing.second
+                    var hasFocus by remember(item.second) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .offset { IntOffset(if (isWrong) gentleWiggle.value.roundToInt() else 0, 0) }
                             .height(124.dp)
                             .testTag("season_choice_$idx")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(28.dp))
                             .background(if (isCorrect) MeadowGreen else Color.White)
                             .border(
-                                width = 3.dp,
+                                width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
+                                    hasFocus -> Color(0xFF1677B8)
                                     isCorrect -> MeadowGreen
                                     isWrong -> SunnyTertiary
                                     else -> SkyBlue.copy(alpha = 0.35f)

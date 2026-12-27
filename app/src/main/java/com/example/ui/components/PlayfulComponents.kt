@@ -43,8 +43,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,6 +56,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -64,7 +67,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.audio.SoundManager
 import com.example.data.StickerItem
+import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralDark
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
@@ -107,6 +112,7 @@ fun TactileButton(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    var isFocused by remember { mutableStateOf(false) }
     val lipHeight by animateDpAsState(
         targetValue = if (isPressed) 1.dp else 5.dp,
         animationSpec = spring(stiffness = Spring.StiffnessHigh),
@@ -123,6 +129,12 @@ fun TactileButton(
         modifier = modifier
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .minimumInteractiveComponentSize()
+            .onFocusChanged { isFocused = it.isFocused }
+            .border(
+                width = if (isFocused) 5.dp else 0.dp,
+                color = if (isFocused) BerryPurple else Color.Transparent,
+                shape = shape
+            )
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -170,6 +182,38 @@ fun TactileButton(
 }
 
 @Composable
+fun SpeakChoicesButton(
+    choices: List<String>,
+    soundManager: SoundManager,
+    accentColor: Color = CoralPrimary,
+    testTag: String = "speak_choices_button",
+    contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 14.dp),
+    modifier: Modifier = Modifier
+) {
+    if (choices.isEmpty()) return
+    TactileButton(
+        text = stringResource(R.string.btn_speak_choices),
+        onClick = {
+            choices.forEachIndexed { index, choice ->
+                soundManager.speak(choice, flush = index == 0)
+            }
+        },
+        modifier = modifier,
+        color = accentColor,
+        shadowColor = accentColor.copy(alpha = 0.62f),
+        testTag = testTag,
+        contentPadding = contentPadding,
+        leadingIcon = {
+            Icon(
+                imageVector = Icons.Rounded.VolumeUp,
+                contentDescription = null,
+                tint = Color.White
+            )
+        }
+    )
+}
+
+@Composable
 fun GameTopBar(
     title: String,
     stars: Int,
@@ -189,14 +233,16 @@ fun GameTopBar(
     ) {
         // Round tactile back button
         val backDesc = stringResource(R.string.cd_back)
+        var backFocused by remember { mutableStateOf(false) }
         Box(
             modifier = Modifier
                 .size(48.dp)
                 .testTag("game_back_button")
+                .onFocusChanged { backFocused = it.isFocused }
                 .semantics { contentDescription = backDesc }
                 .clip(CircleShape)
                 .background(Color.White)
-                .border(2.dp, accentColor.copy(alpha = 0.25f), CircleShape)
+                .border(if (backFocused) 4.dp else 2.dp, if (backFocused) BerryPurple else accentColor.copy(alpha = 0.25f), CircleShape)
                 .clickable(onClick = onBack),
             contentAlignment = Alignment.Center
         ) {
@@ -233,14 +279,16 @@ fun GameTopBar(
         ) {
             StarPill(stars = stars)
             val soundDesc = stringResource(R.string.cd_sound_toggle)
+            var soundFocused by remember { mutableStateOf(false) }
             Box(
                 modifier = Modifier
                     .size(48.dp)
                     .testTag("sound_toggle_button")
+                    .onFocusChanged { soundFocused = it.isFocused }
                     .semantics { contentDescription = soundDesc }
                     .clip(CircleShape)
                     .background(if (soundEnabled) accentColor.copy(alpha = 0.14f) else Color.White)
-                    .border(2.dp, accentColor.copy(alpha = 0.3f), CircleShape)
+                    .border(if (soundFocused) 4.dp else 2.dp, if (soundFocused) BerryPurple else accentColor.copy(alpha = 0.3f), CircleShape)
                     .clickable(onClick = onToggleSound),
                 contentAlignment = Alignment.Center
             ) {

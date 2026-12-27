@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -40,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -87,8 +89,9 @@ private val NumberWordsTr = mapOf(
 private fun getTargetForAge(level: AgeLevel): Int {
     return when (level) {
         AgeLevel.AGE_3_4 -> 3
-        AgeLevel.AGE_4_5 -> 5
-        AgeLevel.AGE_5_6 -> 7
+        AgeLevel.AGE_5_6 -> 5
+        AgeLevel.AGE_7_8 -> 7
+        AgeLevel.AGE_9_10 -> 8
     }
 }
 
@@ -99,6 +102,7 @@ fun MathBasketGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onRoundComplete: (poppedCount: Int) -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -106,13 +110,14 @@ fun MathBasketGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
+    var roundStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var targetCount by remember(progress.ageLevel) { mutableIntStateOf(getTargetForAge(progress.ageLevel)) }
     val fruitPair = remember(targetCount) { FruitPool.random(Random(System.nanoTime())) }
     val availableItems = remember(targetCount, fruitPair) {
         List(targetCount + 3) { idx -> BasketItem(idx, fruitPair.first, fruitPair.second) }.shuffled(Random(System.nanoTime() + 3))
     }
 
-    val collectedIds = remember { mutableStateListOf<Int>() }
+    val collectedIds = remember(progress.ageLevel) { mutableStateListOf<Int>() }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
     val basketScale = remember { Animatable(1f) }
@@ -138,6 +143,7 @@ fun MathBasketGameScreen(
         if (countSoFar == targetCount) {
             confettiMessage = "Harika! $targetCount ${fruitPair.second} toplandı!"
             confettiKey += 1
+            onAnswerAttempt("math_basket_counting", true, SystemClock.elapsedRealtime() - roundStartedAt)
             onRoundComplete(targetCount)
             soundManager.playCelebrationFanfare()
             scope.launch {
@@ -147,6 +153,7 @@ fun MathBasketGameScreen(
                 val nextTarget = if (targetCount < 7) targetCount + 1 else getTargetForAge(progress.ageLevel)
                 collectedIds.clear()
                 targetCount = nextTarget
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         }
     }
@@ -267,15 +274,17 @@ fun MathBasketGameScreen(
             ) {
                 itemsIndexed(availableItems, key = { _, item -> item.id }) { _, item ->
                     val collected = collectedIds.contains(item.id)
+                    var itemFocused by remember(item.id) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .height(96.dp)
                             .testTag("basket_item_${item.id}")
+                            .onFocusChanged { itemFocused = it.isFocused }
                             .clip(RoundedCornerShape(24.dp))
                             .background(if (collected) Color(0xFFE8E4DC) else Color.White)
                             .border(
-                                width = 2.5f.dp,
-                                color = if (collected) Color(0xFFC8BFA8) else MeadowGreen.copy(alpha = 0.5f),
+                                width = if (itemFocused) 6.dp else 2.5f.dp,
+                                color = if (itemFocused) Color(0xFF25203A) else if (collected) Color(0xFFC8BFA8) else MeadowGreen.copy(alpha = 0.5f),
                                 shape = RoundedCornerShape(24.dp)
                             )
                             .clickable(enabled = !collected) { collectItem(item) },

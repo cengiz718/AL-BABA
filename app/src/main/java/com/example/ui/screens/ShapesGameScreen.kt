@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -11,6 +12,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -49,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -66,6 +69,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.components.ToyColorType
 import com.example.ui.components.ToyShape3D
 import com.example.ui.components.ToyShapeType
@@ -102,14 +106,19 @@ private data class ShapeChallenge(
 
 private val PraiseMessages = listOf("Harika!", "Aferin Sana!", "Süpersin!", "Bravo Kâşif!")
 
-private fun generateChallenge(mode: MatchMode, roundNumber: Int): ShapeChallenge {
+private fun generateChallenge(mode: MatchMode, roundNumber: Int, ageLevel: com.example.data.AgeLevel): ShapeChallenge {
     val shapes = ToyShapeType.entries
     val colors = ToyColorType.entries
     val targetShape = shapes.random()
     val targetColor = colors.random()
     val target = ShapeOption("${targetShape.name}_${targetColor.name}", targetShape, targetColor)
 
-    val optionCount = if (roundNumber < 2) 2 else 4
+    val optionCount = when (ageLevel) {
+        com.example.data.AgeLevel.AGE_3_4 -> 2
+        com.example.data.AgeLevel.AGE_5_6 -> if (roundNumber < 2) 2 else 3
+        com.example.data.AgeLevel.AGE_7_8 -> if (roundNumber < 2) 3 else 4
+        com.example.data.AgeLevel.AGE_9_10 -> 4
+    }
     val choices = mutableListOf(target)
     var guard = 0
     while (choices.size < optionCount && guard < 40) {
@@ -151,6 +160,7 @@ fun ShapesGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onMatchSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -159,8 +169,9 @@ fun ShapesGameScreen(
     val scope = rememberCoroutineScope()
 
     var mode by remember { mutableStateOf(MatchMode.BOTH) }
-    var round by remember { mutableIntStateOf(0) }
-    var challenge by remember { mutableStateOf(generateChallenge(MatchMode.BOTH, 0)) }
+    var round by remember(progress.ageLevel) { mutableIntStateOf(0) }
+    var challenge by remember(progress.ageLevel) { mutableStateOf(generateChallenge(MatchMode.BOTH, 0, progress.ageLevel)) }
+    var challengeStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var isSolved by remember { mutableStateOf(false) }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -180,6 +191,14 @@ fun ShapesGameScreen(
         label = "float_y"
     )
 
+    LaunchedEffect(progress.ageLevel) {
+        mode = MatchMode.BOTH
+        round = 0
+        isSolved = false
+        wrongOptionId = null
+        challenge = generateChallenge(mode, round, progress.ageLevel)
+    }
+
     LaunchedEffect(challenge) {
         soundManager.speak(challenge.speechText)
     }
@@ -189,7 +208,8 @@ fun ShapesGameScreen(
         isSolved = false
         wrongOptionId = null
         round += 1
-        challenge = generateChallenge(newMode, round)
+        challenge = generateChallenge(newMode, round, progress.ageLevel)
+        challengeStartedAt = SystemClock.elapsedRealtime()
     }
 
     fun checkAnswer(option: ShapeOption) {
@@ -199,6 +219,12 @@ fun ShapesGameScreen(
             MatchMode.SHAPE -> option.shape == challenge.target.shape
             MatchMode.BOTH -> option.shape == challenge.target.shape && option.color == challenge.target.color
         }
+        val skillId = when (mode) {
+            MatchMode.COLOR -> "shape_color"
+            MatchMode.SHAPE -> "shape_form"
+            MatchMode.BOTH -> "shape_combined"
+        }
+        onAnswerAttempt(skillId, matched, SystemClock.elapsedRealtime() - challengeStartedAt)
         if (matched) {
             isSolved = true
             wrongOptionId = null
@@ -260,18 +286,21 @@ fun ShapesGameScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    .focusGroup(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
             ) {
                 MatchMode.entries.forEach { m ->
                     val selected = mode == m
+                    var modeFocused by remember(m) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
+                            .onFocusChanged { modeFocused = it.isFocused }
                             .clip(RoundedCornerShape(50))
                             .background(if (selected) TealSecondary else Color.White)
                             .border(
-                                width = 2.dp,
-                                color = if (selected) TealSecondary else TealSecondary.copy(alpha = 0.25f),
+                                width = if (modeFocused) 4.dp else 2.dp,
+                                color = if (modeFocused) Color(0xFF1677B8) else if (selected) TealSecondary else TealSecondary.copy(alpha = 0.25f),
                                 shape = RoundedCornerShape(50)
                             )
                             .clickable {
@@ -321,7 +350,21 @@ fun ShapesGameScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            SpeakChoicesButton(
+                choices = challenge.options.map { option ->
+                    when (mode) {
+                        MatchMode.COLOR -> option.color.labelTr
+                        MatchMode.SHAPE -> option.shape.labelTr
+                        MatchMode.BOTH -> "${option.color.labelTr} ${option.shape.labelTr}"
+                    }
+                },
+                soundManager = soundManager,
+                accentColor = TealSecondary,
+                testTag = "shapes_speak_choices_button"
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
 
             // 3D Target Pedestal
             Box(
@@ -372,7 +415,7 @@ fun ShapesGameScreen(
 
             // Choice Grid
             LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+                columns = GridCells.Adaptive(minSize = 140.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
@@ -385,8 +428,10 @@ fun ShapesGameScreen(
                         mutableStateOf(Offset.Zero)
                     }
                     val isWrong = wrongOptionId == option.id
+                    var hasFocus by remember(option.id) { mutableStateOf(false) }
                     val isDragging = dragOffset != Offset.Zero
                     val borderColor = when {
+                        hasFocus -> Color(0xFF1677B8)
                         isSolved && option == challenge.target -> MeadowGreen
                         isWrong -> Color(0xFFFF595E)
                         else -> option.color.color.copy(alpha = 0.35f)
@@ -402,6 +447,7 @@ fun ShapesGameScreen(
                             .scale(if (isDragging) 1.08f else 1f)
                             .height(132.dp)
                             .testTag("shape_option_${option.shape.name.lowercase()}_${option.color.name.lowercase()}")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(28.dp))
                             .background(Color.White)
                             .border(3.dp, borderColor, RoundedCornerShape(28.dp))
@@ -449,6 +495,7 @@ fun ShapesGameScreen(
                                 color = InkPrimary,
                                 maxLines = 1
                             )
+
                         }
                     }
                 }

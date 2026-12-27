@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,9 +29,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -85,6 +92,7 @@ fun HomeScreen(
     onOpenGame: (AppScreen) -> Unit,
     onToggleSound: () -> Unit,
     onOpenSettings: () -> Unit,
+    profileName: String = "Çocuk 1",
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -108,9 +116,14 @@ fun HomeScreen(
                         color = InkPrimary
                     )
                     Text(
-                        text = "Yapımcı: Mehmet Cengiz Akdağ",
+                        text = stringResource(R.string.home_tagline),
                         style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
                         color = CoralPrimary
+                    )
+                    Text(
+                        text = "Profil: $profileName",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = InkSecondary
                     )
                 }
 
@@ -120,14 +133,16 @@ fun HomeScreen(
                 ) {
                     StarPill(stars = progress.stars)
                     val soundCd = stringResource(R.string.cd_sound_toggle)
+                    var soundFocused by remember { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .size(44.dp)
                             .testTag("home_sound_toggle")
+                            .onFocusChanged { soundFocused = it.isFocused }
                             .semantics { contentDescription = soundCd }
                             .clip(CircleShape)
                             .background(Color.White)
-                            .border(2.dp, CoralPrimary.copy(alpha = 0.25f), CircleShape)
+                            .border(if (soundFocused) 4.dp else 2.dp, if (soundFocused) BerryPurple else CoralPrimary.copy(alpha = 0.25f), CircleShape)
                             .clickable(onClick = onToggleSound),
                         contentAlignment = Alignment.Center
                     ) {
@@ -139,14 +154,16 @@ fun HomeScreen(
                         )
                     }
                     val settingsCd = stringResource(R.string.cd_settings)
+                    var settingsFocused by remember { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .size(44.dp)
                             .testTag("home_settings_button")
+                            .onFocusChanged { settingsFocused = it.isFocused }
                             .semantics { contentDescription = settingsCd }
                             .clip(CircleShape)
                             .background(Color.White)
-                            .border(2.dp, TealSecondary.copy(alpha = 0.25f), CircleShape)
+                            .border(if (settingsFocused) 4.dp else 2.dp, if (settingsFocused) BerryPurple else TealSecondary.copy(alpha = 0.25f), CircleShape)
                             .clickable(onClick = onOpenSettings),
                         contentAlignment = Alignment.Center
                     ) {
@@ -161,23 +178,25 @@ fun HomeScreen(
             }
         }
 
-        // Age Group Level Selector (3-4, 4-5, 5-6)
+        // Age Group Level Selector (3-4, 5-6, 7-8, 9-10)
         item {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusGroup(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 AgeLevel.entries.forEach { level ->
                     val selected = progress.ageLevel == level
+                    var levelFocused by remember(level.id) { mutableStateOf(false) }
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .testTag("age_level_${level.id}")
+                            .onFocusChanged { levelFocused = it.isFocused }
                             .clip(RoundedCornerShape(20.dp))
                             .background(if (selected) CoralPrimary else Color.White)
                             .border(
-                                width = 2.dp,
-                                color = if (selected) CoralPrimary else CoralPrimary.copy(alpha = 0.22f),
+                                width = if (levelFocused) 4.dp else 2.dp,
+                                color = if (levelFocused) BerryPurple else if (selected) CoralPrimary else CoralPrimary.copy(alpha = 0.22f),
                                 shape = RoundedCornerShape(20.dp)
                             )
                             .clickable { onSelectAgeLevel(level) }
@@ -224,12 +243,12 @@ fun HomeScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Rehberleriniz: Süperman & Kurt",
+                        text = "Kaşifci rehberleri: Cesur Kâşif & Bilge Kurt",
                         style = MaterialTheme.typography.titleMedium,
                         color = InkPrimary
                     )
                     Text(
-                        text = "1000 Çevrimdışı Soru • Mi Box TV & Mobil Uyumlu",
+                        text = "Çevrimdışı öğrenme • Telefon, tablet ve TV",
                         style = MaterialTheme.typography.labelMedium,
                         color = InkSecondary
                     )
@@ -239,12 +258,15 @@ fun HomeScreen(
 
         // Hero Banner
         item {
+            var heroFocused by remember { mutableStateOf(false) }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(176.dp)
+                    .height(190.dp)
+                    .onFocusChanged { heroFocused = it.isFocused }
+                    .shadow(16.dp, RoundedCornerShape(30.dp))
                     .clip(RoundedCornerShape(30.dp))
-                    .border(3.dp, Color.White, RoundedCornerShape(30.dp))
+                    .border(if (heroFocused) 5.dp else 3.dp, if (heroFocused) BerryPurple else Color.White, RoundedCornerShape(30.dp))
                     .clickable { onOpenGame(AppScreen.SHAPES) }
             ) {
                 Image(
@@ -273,7 +295,7 @@ fun HomeScreen(
                         .fillMaxWidth(0.58f)
                 ) {
                     Text(
-                        text = "3-7 Yaş\nOyun Dünyası",
+                        text = "3-10 Yaş\nKeşif Dünyası",
                         style = MaterialTheme.typography.headlineMedium,
                         color = Color.White
                     )
@@ -437,7 +459,7 @@ fun HomeScreen(
                 ) {
                     MiniGameTile(
                         title = "Müzik & Ritim",
-                        subtitle = "Orff ksilofon",
+                        subtitle = "Renkli nota tuşları",
                         emoji = "🎵",
                         accent = BubblePink,
                         testTag = "card_game_music",
@@ -445,7 +467,7 @@ fun HomeScreen(
                         modifier = Modifier.weight(1f)
                     )
                     MiniGameTile(
-                        title = "MEB Konuları",
+                        title = "Öğrenme Konuları",
                         subtitle = "Zıt, fen, İngilizce",
                         emoji = "📚",
                         accent = MeadowGreen,
@@ -515,13 +537,16 @@ private fun FeaturedGameCard(
     testTag: String,
     onClick: () -> Unit
 ) {
+    var focused by remember { mutableStateOf(false) }
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(testTag)
+            .onFocusChanged { focused = it.isFocused }
+            .shadow(if (focused) 18.dp else 12.dp, RoundedCornerShape(28.dp))
             .clip(RoundedCornerShape(28.dp))
-            .background(Color.White)
-            .border(2.5.dp, accentColor.copy(alpha = 0.28f), RoundedCornerShape(28.dp))
+            .background(Brush.verticalGradient(listOf(Color.White, accentColor.copy(alpha = 0.07f))))
+            .border(if (focused) 4.dp else 2.dp, if (focused) BerryPurple else accentColor.copy(alpha = 0.32f), RoundedCornerShape(28.dp))
             .clickable(onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -532,6 +557,7 @@ private fun FeaturedGameCard(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(106.dp, 92.dp)
+                .shadow(7.dp, RoundedCornerShape(20.dp))
                 .clip(RoundedCornerShape(20.dp))
         )
         Spacer(modifier = Modifier.width(14.dp))
@@ -588,12 +614,15 @@ private fun MiniGameTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var focused by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .testTag(testTag)
+            .onFocusChanged { focused = it.isFocused }
+            .shadow(if (focused) 16.dp else 10.dp, RoundedCornerShape(26.dp))
             .clip(RoundedCornerShape(26.dp))
-            .background(Color.White)
-            .border(2.5.dp, accent.copy(alpha = 0.30f), RoundedCornerShape(26.dp))
+            .background(Brush.verticalGradient(listOf(Color.White, accent.copy(alpha = 0.10f))))
+            .border(if (focused) 4.dp else 2.dp, if (focused) BerryPurple else accent.copy(alpha = 0.34f), RoundedCornerShape(26.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 18.dp, horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -601,8 +630,9 @@ private fun MiniGameTile(
         Box(
             modifier = Modifier
                 .size(62.dp)
+                .shadow(5.dp, CircleShape)
                 .clip(CircleShape)
-                .background(accent.copy(alpha = 0.16f)),
+                .background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.30f), accent.copy(alpha = 0.10f)))),
             contentAlignment = Alignment.Center
         ) {
             Text(text = emoji, fontSize = 32.sp)

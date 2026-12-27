@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -18,6 +19,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -48,6 +50,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -59,6 +63,10 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -70,6 +78,7 @@ import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
 import com.example.ui.components.TactileButton
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
@@ -123,6 +132,7 @@ fun AnimalsGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onAnimalFed: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -132,6 +142,7 @@ fun AnimalsGameScreen(
 
     var animalIndex by remember { mutableIntStateOf(0) }
     val animal = AllAnimals[animalIndex]
+    val questionStartedAt = remember(animalIndex) { SystemClock.elapsedRealtime() }
     var isFed by remember { mutableStateOf(false) }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -175,6 +186,7 @@ fun AnimalsGameScreen(
 
     fun feedAnimal(food: FoodItem) {
         if (isFed) return
+        onAnswerAttempt("animals_food", food.id == animal.favoriteFoodId, SystemClock.elapsedRealtime() - questionStartedAt)
         if (food.id == animal.favoriteFoodId) {
             isFed = true
             wrongFoodId = null
@@ -243,14 +255,20 @@ fun AnimalsGameScreen(
             ) {
                 itemsIndexed(AllAnimals) { idx, item ->
                     val selected = idx == animalIndex
+                    var animalFocused by remember(item.id) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .size(50.dp)
+                            .semantics {
+                                contentDescription = "${item.name} hayvanını seç"
+                                role = Role.Button
+                            }
+                            .onFocusChanged { animalFocused = it.isFocused }
                             .clip(CircleShape)
                             .background(if (selected) Color.White else Color.White.copy(alpha = 0.6f))
                             .border(
-                                width = if (selected) 3.dp else 1.5.dp,
-                                color = if (selected) MeadowGreen else Color.White,
+                                width = if (animalFocused) 5.dp else if (selected) 3.dp else 1.5.dp,
+                                color = if (animalFocused) Color(0xFF1677B8) else if (selected) MeadowGreen else Color.White,
                                 shape = CircleShape
                             )
                             .clickable {
@@ -309,11 +327,19 @@ fun AnimalsGameScreen(
                 }
 
                 // Tappable 3D Plush Animal Character
+                var animalCardFocused by remember { mutableStateOf(false) }
                 Box(
                     modifier = Modifier
                         .offset(y = animalJump.value.dp)
                         .scale(breatheScale * animalScale.value)
                         .size(210.dp)
+                        .focusable()
+                        .onFocusChanged { animalCardFocused = it.isFocused }
+                        .border(
+                            width = if (animalCardFocused) 6.dp else 0.dp,
+                            color = Color(0xFF1677B8),
+                            shape = RoundedCornerShape(34.dp)
+                        )
                         .testTag("animal_character_card")
                         .clickable {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -365,8 +391,16 @@ fun AnimalsGameScreen(
                 text = "Yiyeceğe dokun veya ${animal.name}'ye doğru sürükle!",
                 style = MaterialTheme.typography.bodyMedium,
                 color = InkSecondary,
-                modifier = Modifier.padding(bottom = 10.dp)
+                modifier = Modifier.padding(bottom = 6.dp)
             )
+            SpeakChoicesButton(
+                choices = foodChoices.map { it.name },
+                soundManager = soundManager,
+                accentColor = MeadowGreen,
+                testTag = "animals_speak_food_choices_button",
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
+            )
+            Spacer(modifier = Modifier.height(6.dp))
 
             // 3D Wooden Feeding Tray
             Row(
@@ -387,6 +421,7 @@ fun AnimalsGameScreen(
                 foodChoices.forEach { food ->
                     var dragOffset by remember(animalIndex, food.id) { mutableStateOf(Offset.Zero) }
                     val isWrong = wrongFoodId == food.id
+                    var hasFocus by remember(food.id) { mutableStateOf(false) }
                     val isDragging = dragOffset != Offset.Zero
 
                     Box(
@@ -400,11 +435,13 @@ fun AnimalsGameScreen(
                             .scale(if (isDragging) 1.12f else 1f)
                             .height(104.dp)
                             .testTag("food_option_${food.id}")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(24.dp))
                             .background(Color.White)
                             .border(
-                                width = 3.dp,
+                                width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
+                                    hasFocus -> Color(0xFF1677B8)
                                     isFed && food.id == animal.favoriteFoodId -> MeadowGreen
                                     isWrong -> CoralPrimary
                                     else -> food.color.copy(alpha = 0.55f)
@@ -440,7 +477,7 @@ fun AnimalsGameScreen(
                             Text(
                                 text = food.name,
                                 style = MaterialTheme.typography.labelLarge.copy(
-                                    fontSize = 14.sp,
+                                    fontSize = 13.sp,
                                     fontWeight = FontWeight.Bold
                                 ),
                                 color = InkPrimary

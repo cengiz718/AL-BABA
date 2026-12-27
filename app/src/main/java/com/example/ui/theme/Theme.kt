@@ -9,10 +9,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 private val PlayfulColorScheme = lightColorScheme(
-    primary = CoralPrimary,
+    primary = BerryPurple,
     onPrimary = Color.White,
-    primaryContainer = SoftPeachContainer,
-    onPrimaryContainer = CoralDark,
+    primaryContainer = SoftLavenderContainer,
+    onPrimaryContainer = BerryPurpleDark,
     secondary = TealSecondary,
     onSecondary = Color.White,
     secondaryContainer = SoftMintContainer,
@@ -25,7 +25,7 @@ private val PlayfulColorScheme = lightColorScheme(
     onBackground = InkPrimary,
     surface = CreamSurface,
     onSurface = InkPrimary,
-    surfaceVariant = SoftPeachContainer,
+    surfaceVariant = SoftLavenderContainer,
     onSurfaceVariant = InkSecondary,
     outline = SoftOutline,
     error = ToyRed,

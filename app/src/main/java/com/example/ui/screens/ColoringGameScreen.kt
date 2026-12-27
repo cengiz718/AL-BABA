@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -92,6 +94,44 @@ private val CrayonPalette = listOf(
     "Pembe" to BubblePink,
     "Kahve" to Color(0xFF8D5524)
 )
+
+private data class ColoringRegion(val id: String, val label: String, val emoji: String)
+
+private fun coloringRegions(pageId: String): List<ColoringRegion> = when (pageId) {
+    "house" -> listOf(
+        ColoringRegion("grass", "Çimen", "🌱"),
+        ColoringRegion("sun", "Güneş", "☀️"),
+        ColoringRegion("wall", "Duvar", "🏠"),
+        ColoringRegion("roof", "Çatı", "🔺"),
+        ColoringRegion("door", "Kapı", "🚪"),
+        ColoringRegion("win_l", "Sol pencere", "🪟"),
+        ColoringRegion("win_r", "Sağ pencere", "🪟")
+    )
+    "flower" -> listOf(
+        ColoringRegion("stem", "Gövde", "🌿"),
+        ColoringRegion("leaf_l", "Sol yaprak", "🍃"),
+        ColoringRegion("leaf_r", "Sağ yaprak", "🍃"),
+        ColoringRegion("center", "Orta", "🌼"),
+        ColoringRegion("petal_tl", "Sol üst taç", "🌸"),
+        ColoringRegion("petal_tr", "Sağ üst taç", "🌸"),
+        ColoringRegion("petal_bl", "Sol alt taç", "🌸"),
+        ColoringRegion("petal_br", "Sağ alt taç", "🌸")
+    )
+    "butterfly" -> listOf(
+        ColoringRegion("body", "Gövde", "🦋"),
+        ColoringRegion("wing_tl", "Sol üst kanat", "🪽"),
+        ColoringRegion("wing_tr", "Sağ üst kanat", "🪽"),
+        ColoringRegion("wing_bl", "Sol alt kanat", "🪽"),
+        ColoringRegion("wing_br", "Sağ alt kanat", "🪽")
+    )
+    else -> listOf(
+        ColoringRegion("head", "Baş", "🐟"),
+        ColoringRegion("body", "Gövde", "🐠"),
+        ColoringRegion("tail", "Kuyruk", "🐟"),
+        ColoringRegion("fin_top", "Üst yüzgeç", "🫧"),
+        ColoringRegion("fin_bottom", "Alt yüzgeç", "🫧")
+    )
+}
 
 @Composable
 fun ColoringGameScreen(
@@ -153,11 +193,13 @@ fun ColoringGameScreen(
             ) {
                 ColoringPages.forEachIndexed { idx, p ->
                     val selected = idx == pageIndex
+                    var pageFocused by remember(idx) { mutableStateOf(false) }
                     Row(
                         modifier = Modifier
+                            .onFocusChanged { pageFocused = it.isFocused }
                             .clip(RoundedCornerShape(50))
                             .background(if (selected) BubblePink else Color.White)
-                            .border(2.dp, BubblePink.copy(alpha = 0.35f), RoundedCornerShape(50))
+                            .border(if (pageFocused) 4.dp else 2.dp, if (pageFocused) InkPrimary else BubblePink.copy(alpha = 0.35f), RoundedCornerShape(50))
                             .clickable {
                                 soundManager.playTap()
                                 pageIndex = idx
@@ -179,7 +221,7 @@ fun ColoringGameScreen(
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Önce renk seç, sonra resmin bir yerine dokun!",
+                text = "Renk seç; kumandayla aşağıdaki bölge adlarını seç veya ekrana dokun!",
                 style = MaterialTheme.typography.bodyMedium,
                 color = InkSecondary
             )
@@ -344,6 +386,28 @@ fun ColoringGameScreen(
                 }
             }
 
+            LazyRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                itemsIndexed(coloringRegions(page.id), key = { _, region -> region.id }) { _, region ->
+                    val regionColor = partColors[region.id] ?: Color.White
+                    val regionLuminance = regionColor.red * 0.299f + regionColor.green * 0.587f + regionColor.blue * 0.114f
+                    val regionTextColor = if (regionLuminance > 0.58f) InkPrimary else Color.White
+                    TactileButton(
+                        text = "${region.emoji} ${region.label}",
+                        onClick = { paintPart(region.id) },
+                        color = regionColor,
+                        contentColor = regionTextColor,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        cornerRadius = 16.dp,
+                        testTag = "coloring_region_${region.id}"
+                    )
+                }
+            }
+
             Spacer(modifier = Modifier.height(12.dp))
 
             // Crayon color palette
@@ -355,14 +419,24 @@ fun ColoringGameScreen(
             ) {
                 itemsIndexed(CrayonPalette) { idx, (name, color) ->
                     val selected = idx == selectedColorIndex
+                    var paletteFocused by remember(idx) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .size(if (selected) 52.dp else 44.dp)
+                            .onFocusChanged { paletteFocused = it.isFocused }
                             .clip(CircleShape)
                             .background(color)
                             .border(
-                                width = if (selected) 4.dp else 2.dp,
-                                color = if (selected) InkPrimary else Color.White,
+                                width = when {
+                                    paletteFocused -> 5.dp
+                                    selected -> 4.dp
+                                    else -> 2.dp
+                                },
+                                color = when {
+                                    paletteFocused -> InkPrimary
+                                    selected -> InkPrimary
+                                    else -> Color.White
+                                },
                                 shape = CircleShape
                             )
                             .clickable {
@@ -394,12 +468,14 @@ fun ColoringGameScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                var clearFocused by remember { mutableStateOf(false) }
                 Box(
                     modifier = Modifier
                         .size(52.dp)
+                        .onFocusChanged { clearFocused = it.isFocused }
                         .clip(CircleShape)
                         .background(Color.White)
-                        .border(2.dp, BubblePink.copy(alpha = 0.35f), CircleShape)
+                        .border(if (clearFocused) 4.dp else 2.dp, if (clearFocused) InkPrimary else BubblePink.copy(alpha = 0.35f), CircleShape)
                         .clickable {
                             partColors.clear()
                             soundManager.playTap()
