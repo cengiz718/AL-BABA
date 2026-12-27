@@ -29,7 +29,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 ## 4. Telefon, tablet ve Android TV
 - [ ] D-pad ile tüm ana menü, kart, seçenek ve düğmeler arasında gezinme
 - [ ] OK/Enter, Geri ve dokunmatik girişlerin birlikte çalışması
-- [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları
+- [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları (konu etkinliği cevap kartlarında belirgin odak çerçevesi eklendi; tüm ekranlar hâlâ test edilmeli)
 - [ ] Küçük ekranlarda kaydırma, metin taşması ve kesilme kontrolü
 - [ ] Mi Box ve düşük RAM cihazlarda akıcılık, bellek ve ses performansı
 
