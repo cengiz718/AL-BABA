@@ -179,6 +179,11 @@ fun CurriculumScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkSecondary
                     )
+                    Text(
+                        text = "${topic.questions.size} özgün soru",
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                        color = topic.accentColor
+                    )
                 }
                 Box(
                     modifier = Modifier
