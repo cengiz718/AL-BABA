@@ -190,7 +190,7 @@ fun SpeakChoicesButton(
 ) {
     if (choices.isEmpty()) return
     TactileButton(
-        text = "Seçenekleri Dinle",
+        text = stringResource(R.string.btn_speak_choices),
         onClick = {
             choices.forEachIndexed { index, choice ->
                 soundManager.speak(choice, flush = index == 0)
