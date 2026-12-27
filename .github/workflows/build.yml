@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Depoyu çek
         uses: actions/checkout@v4
@@ -28,16 +28,29 @@ jobs:
       - name: Birim testlerini çalıştır
         id: tests
         run: ./gradlew testDebugUnitTest --stacktrace
+      - name: Android emülatöründe açılış testleri
+        id: instrumentation
+        if: steps.tests.outcome == 'success'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: ./gradlew connectedDebugAndroidTest --stacktrace
       - name: Lint statik analizini çalıştır
         id: lint
-        if: steps.tests.outcome == 'success'
+        if: steps.tests.outcome == 'success' && steps.instrumentation.outcome == 'success'
         run: ./gradlew lintDebug --stacktrace
       - name: Test raporlarını sakla
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Kasifci-test-reports
-          path: app/build/test-results/testDebugUnitTest/
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/outputs/androidTest-results/connected/
           if-no-files-found: warn
           retention-days: 14
       - name: Lint raporlarını sakla
@@ -49,10 +62,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Debug APK derle
-        if: steps.tests.outcome == 'success' && steps.lint.outcome == 'success'
+        if: steps.tests.outcome == 'success' && steps.instrumentation.outcome == 'success' && steps.lint.outcome == 'success'
         run: ./gradlew assembleDebug --stacktrace
       - name: APK dosyasını yükle
-        if: steps.tests.outcome == 'success' && steps.lint.outcome == 'success'
+        if: steps.tests.outcome == 'success' && steps.instrumentation.outcome == 'success' && steps.lint.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: Kasifci-debug-apk
