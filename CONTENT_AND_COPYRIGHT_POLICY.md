@@ -12,4 +12,6 @@ Kaşifci'nin yeni içerikleri aşağıdaki kurallara uyar:
 
 ## Mevcut varlıklar hakkında
 
-Depoda önceden bulunan bazı JPG görsellerin kaynak/lisans kayıtları bu geliştirme sırasında doğrulanmış değildir. Bu nedenle bunların telifsiz olduğu iddia edilmez. Son planlı incelemede her birinin kaynağı ve lisansı doğrulanmalı; doğrulanamayan görseller özgün üretilmiş varlıklarla değiştirilmelidir. Bu inceleme tamamlanmadan uygulamanın tüm görselleri için “telif sorunu yoktur” garantisi verilmez.
+- Fredoka ve Nunito font aileleri SIL Open Font License 1.1 kapsamında belgelenmiştir; lisans metinleri `licenses/` klasöründe ve APK'ya dahil edilen `res/raw/` kaynaklarındadır. Depodaki TTF ikililerinin upstream sürüm/hash eşleşmesi henüz doğrulanmamıştır.
+- Kullanılmayan `app_icon_kucuk_kasif.jpg` dosyası kaldırıldı; eski çizgi roman kahramanı adı ve ilgili dahili konu kimliği özgün genel kahraman adıyla değiştirildi.
+- Depoda önceden bulunan bazı JPG görsellerin kaynak/lisans kayıtları bu geliştirme sırasında doğrulanmış değildir. Bu nedenle bunların telifsiz olduğu iddia edilmez. Son planlı incelemede her birinin kaynağı ve lisansı doğrulanmalı; doğrulanamayan görseller özgün üretilmiş varlıklarla değiştirilmelidir. Bu inceleme tamamlanmadan uygulamanın tüm görselleri için “telif sorunu yoktur” garantisi verilmez.
