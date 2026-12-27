@@ -47,6 +47,7 @@ import com.example.data.AgeLevel
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
@@ -71,6 +72,25 @@ private val PatternSets = listOf(
     listOf("⭐", "🌙", "☀️"),
     listOf("🚗", "✈️", "🚢")
 )
+
+private fun patternChoiceSpeech(emoji: String): String = when (emoji) {
+    "🔴" -> "Kırmızı daire"
+    "🔵" -> "Mavi daire"
+    "🟡" -> "Sarı daire"
+    "🐱" -> "Kedi"
+    "🐶" -> "Köpek"
+    "🐰" -> "Tavşan"
+    "🍎" -> "Elma"
+    "🍌" -> "Muz"
+    "🍇" -> "Üzüm"
+    "⭐" -> "Yıldız"
+    "🌙" -> "Ay"
+    "☀️" -> "Güneş"
+    "🚗" -> "Araba"
+    "✈️" -> "Uçak"
+    "🚢" -> "Gemi"
+    else -> "Seçenek"
+}
 
 private fun newPatternRound(ageLevel: AgeLevel): PatternRound {
     val set = PatternSets.random(Random(System.nanoTime()))
@@ -220,7 +240,15 @@ fun PatternGameScreen(
                 color = InkSecondary
             )
 
-            Spacer(modifier = Modifier.height(34.dp))
+            Spacer(modifier = Modifier.height(10.dp))
+            SpeakChoicesButton(
+                choices = round.choices.map(::patternChoiceSpeech),
+                soundManager = soundManager,
+                accentColor = CoralPrimary,
+                testTag = "pattern_speak_choices"
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             // Sequence Strip
             Row(
