@@ -28,6 +28,10 @@ jobs:
       - name: Birim testlerini çalıştır
         id: tests
         run: ./gradlew testDebugUnitTest --stacktrace
+      - name: Lint statik analizini çalıştır
+        id: lint
+        if: steps.tests.outcome == 'success'
+        run: ./gradlew lintDebug --stacktrace
       - name: Test raporlarını sakla
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,11 +40,19 @@ jobs:
           path: app/build/test-results/testDebugUnitTest/
           if-no-files-found: warn
           retention-days: 14
+      - name: Lint raporlarını sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kasifci-lint-reports
+          path: app/build/reports/lint-results-debug.*
+          if-no-files-found: warn
+          retention-days: 14
       - name: Debug APK derle
-        if: steps.tests.outcome == 'success'
+        if: steps.tests.outcome == 'success' && steps.lint.outcome == 'success'
         run: ./gradlew assembleDebug --stacktrace
       - name: APK dosyasını yükle
-        if: steps.tests.outcome == 'success'
+        if: steps.tests.outcome == 'success' && steps.lint.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: Kasifci-debug-apk
