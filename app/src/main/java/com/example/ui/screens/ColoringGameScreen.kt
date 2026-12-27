@@ -418,14 +418,24 @@ fun ColoringGameScreen(
             ) {
                 itemsIndexed(CrayonPalette) { idx, (name, color) ->
                     val selected = idx == selectedColorIndex
+                    var paletteFocused by remember(idx) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .size(if (selected) 52.dp else 44.dp)
+                            .onFocusChanged { paletteFocused = it.isFocused }
                             .clip(CircleShape)
                             .background(color)
                             .border(
-                                width = if (selected) 4.dp else 2.dp,
-                                color = if (selected) InkPrimary else Color.White,
+                                width = when {
+                                    paletteFocused -> 5.dp
+                                    selected -> 4.dp
+                                    else -> 2.dp
+                                },
+                                color = when {
+                                    paletteFocused -> InkPrimary
+                                    selected -> InkPrimary
+                                    else -> Color.White
+                                },
                                 shape = CircleShape
                             )
                             .clickable {
