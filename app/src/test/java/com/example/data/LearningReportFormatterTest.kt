@@ -27,7 +27,7 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("hayvan besleme oyunundaki yiyecek seçimleri"))
     }
 
-    @Test fun emptyReportDoesNotInventSkillResults() {
+    @Test fun animalFoodAttemptsAppearWithReadableSkillTitle() {\n        val plan = OfflineLearningEngine.analyze(\n            listOf(\n                LearningAttempt("animals_food", true, 8_000L, 1L),\n                LearningAttempt("animals_food", false, 10_000L, 2L)\n            )\n        )\n        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, plan)\n        assertTrue(report.contains("Hayvanları Tanıma ve Beslenme"))\n        assertTrue(report.contains("hayvan besleme oyunundaki yiyecek seçimleri"))\n    }\n\n    @Test fun emptyReportDoesNotInventSkillResults() {
         val report = LearningReportFormatter.format(
             childName = " ",
             ageLabel = "3–4 yaş",
