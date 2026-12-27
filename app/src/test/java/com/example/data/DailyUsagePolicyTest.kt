@@ -18,6 +18,12 @@ class DailyUsagePolicyTest {
         assertTrue(DailyUsagePolicy.isLimitReached(900, 15))
     }
 
+    @Test fun usageIncrementNeverExceedsConfiguredLimit() {
+        assertEquals(900, DailyUsagePolicy.addSeconds(899, 15, 900))
+        assertEquals(900, DailyUsagePolicy.addSeconds(900, 15, 900))
+        assertEquals(895, DailyUsagePolicy.addSeconds(880, 15, 895))
+    }
+
     @Test fun invalidNegativeUsageIsClamped() {
         assertEquals(0, DailyUsagePolicy.usedMinutes(-90))
         assertEquals(15, DailyUsagePolicy.addSeconds(-20, 15))
