@@ -51,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -409,8 +410,10 @@ fun ShapesGameScreen(
                         mutableStateOf(Offset.Zero)
                     }
                     val isWrong = wrongOptionId == option.id
+                    var hasFocus by remember(option.id) { mutableStateOf(false) }
                     val isDragging = dragOffset != Offset.Zero
                     val borderColor = when {
+                        hasFocus -> Color(0xFF1677B8)
                         isSolved && option == challenge.target -> MeadowGreen
                         isWrong -> Color(0xFFFF595E)
                         else -> option.color.color.copy(alpha = 0.35f)
@@ -426,6 +429,7 @@ fun ShapesGameScreen(
                             .scale(if (isDragging) 1.08f else 1f)
                             .height(132.dp)
                             .testTag("shape_option_${option.shape.name.lowercase()}_${option.color.name.lowercase()}")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(28.dp))
                             .background(Color.White)
                             .border(3.dp, borderColor, RoundedCornerShape(28.dp))
