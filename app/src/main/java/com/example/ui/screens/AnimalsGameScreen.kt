@@ -326,11 +326,18 @@ fun AnimalsGameScreen(
                 }
 
                 // Tappable 3D Plush Animal Character
+                var animalCardFocused by remember { mutableStateOf(false) }
                 Box(
                     modifier = Modifier
                         .offset(y = animalJump.value.dp)
                         .scale(breatheScale * animalScale.value)
                         .size(210.dp)
+                        .onFocusChanged { animalCardFocused = it.isFocused }
+                        .border(
+                            width = if (animalCardFocused) 6.dp else 0.dp,
+                            color = Color(0xFF1677B8),
+                            shape = RoundedCornerShape(34.dp)
+                        )
                         .testTag("animal_character_card")
                         .clickable {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
