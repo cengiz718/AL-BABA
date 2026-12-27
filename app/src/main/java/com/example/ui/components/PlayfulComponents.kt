@@ -186,7 +186,8 @@ fun SpeakChoicesButton(
     choices: List<String>,
     soundManager: SoundManager,
     accentColor: Color = CoralPrimary,
-    testTag: String = "speak_choices_button"
+    testTag: String = "speak_choices_button",
+    contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 14.dp)
 ) {
     if (choices.isEmpty()) return
     TactileButton(
@@ -199,6 +200,7 @@ fun SpeakChoicesButton(
         color = accentColor,
         shadowColor = accentColor.copy(alpha = 0.62f),
         testTag = testTag,
+        contentPadding = contentPadding,
         leadingIcon = {
             Icon(
                 imageVector = Icons.Rounded.VolumeUp,
