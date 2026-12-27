@@ -72,6 +72,7 @@ fun ParentPanelDialog(
     var wrongGate by remember { mutableStateOf(false) }
     var newProfileName by remember { mutableStateOf("") }
     var profileMessage by remember { mutableStateOf<String?>(null) }
+    var confirmReset by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -365,14 +366,49 @@ fun ParentPanelDialog(
                     }
 
                     Spacer(modifier = Modifier.height(2.dp))
-                    TactileButton(
-                        text = "Tüm İlerlemeyi Sıfırla",
-                        onClick = onResetProgress,
-                        color = CoralPrimary,
-                        shadowColor = CoralPrimary.copy(alpha = 0.72f),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 9.dp),
-                        testTag = "parent_reset_progress_button"
-                    )
+                    if (confirmReset) {
+                        Text(
+                            "Bu işlem seçili çocuğun kayıtlı ilerlemesini siler. Devam etmek istiyor musun?",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = CoralPrimary,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            TactileButton(
+                                text = "Vazgeç",
+                                onClick = { confirmReset = false },
+                                modifier = Modifier.weight(1f),
+                                color = TealSecondary,
+                                shadowColor = TealSecondary.copy(alpha = 0.72f),
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                                testTag = "parent_reset_cancel_button"
+                            )
+                            TactileButton(
+                                text = "Evet, sıfırla",
+                                onClick = {
+                                    confirmReset = false
+                                    onResetProgress()
+                                },
+                                modifier = Modifier.weight(1f),
+                                color = CoralPrimary,
+                                shadowColor = CoralPrimary.copy(alpha = 0.72f),
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                                testTag = "parent_reset_confirm_button"
+                            )
+                        }
+                    } else {
+                        TactileButton(
+                            text = "Tüm İlerlemeyi Sıfırla",
+                            onClick = { confirmReset = true },
+                            color = CoralPrimary,
+                            shadowColor = CoralPrimary.copy(alpha = 0.72f),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 9.dp),
+                            testTag = "parent_reset_progress_button"
+                        )
+                    }
                 }
             }
         },
