@@ -467,7 +467,7 @@ fun HomeScreen(
                         modifier = Modifier.weight(1f)
                     )
                     MiniGameTile(
-                        title = "MEB Konuları",
+                        title = "Öğrenme Konuları",
                         subtitle = "Zıt, fen, İngilizce",
                         emoji = "📚",
                         accent = MeadowGreen,
