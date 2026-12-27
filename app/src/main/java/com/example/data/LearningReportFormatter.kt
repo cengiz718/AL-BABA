@@ -36,7 +36,7 @@ object LearningReportFormatter {
         }
         appendLine()
         appendLine("Veri miktarı göstergesi, kayıt sayısına dayalı uygulama içi bir göstergedir; istatistiksel güven aralığı değildir.")
-        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinliklerindeki soru yanıtlarından hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
+        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinliklerindeki soru yanıtları ile hayvan besleme oyunundaki yiyecek seçimlerinden hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
         appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
     }.trim()
 }
