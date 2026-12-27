@@ -54,7 +54,7 @@ object LearningReportFormatter {
         }
         appendLine()
         appendLine("Veri miktarı göstergesi, kayıt sayısına dayalı uygulama içi bir göstergedir; istatistiksel güven aralığı değildir.")
-        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma, harf tanıma, mevsim/giysi seçimi ve gölge/şekil tanıma ve dört bilim deneyi sonrasındaki bilgi sorularından hesaplanır; boyama ve ritim gibi serbest keşif etkinlikleri doğru/yanlış ölçümü sayılmaz.")
+        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma, harf tanıma, mevsim/giysi seçimi, gölge/şekil tanıma ve dört bilim deneyi sonrasındaki bilgi sorularından hesaplanır; boyama ve ritim gibi serbest keşif etkinlikleri doğru/yanlış ölçümü sayılmaz.")
         appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
     }.trim()
 }
