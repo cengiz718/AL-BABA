@@ -43,6 +43,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 
 ## Şu an açık kalan yayın kapıları
 - Dokuz dil için oyun/soru içeriklerinin tamamı henüz çevrilmiş değildir.
+- Bilim deneyi bilgi soruları şu an Türkçe sabit içeriktir; diğer dillerde yerelleştirilmelidir.
 - Depodaki mevcut bazı görsel ve font dosyalarının lisans/kaynakları henüz doğrulanmamıştır.
 - Android TV tüm ekranlarında D-pad uçtan uca test edilmemiştir.
 - Gerçek cihaz performans ve çökme testleri henüz yapılmamıştır.
