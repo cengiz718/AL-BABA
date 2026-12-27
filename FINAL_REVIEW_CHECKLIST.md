@@ -23,7 +23,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Veri miktarı göstergesinin istatistiksel güven aralığı olmadığı kullanıcıya açıklanır
 - [ ] Her cevap seçeneğinin tek tek ve sırayla sesli okunması
 - [ ] Hafıza kartı açıldığında resmin Türkçe adının sesli söylenmesi ve ses kuyruğunun kontrolü
-- [ ] Hafıza kartları ve sayı balonlarında Android TV D-pad odak sırası, odak görünümü ve OK/Enter testi
+- [ ] Hafıza kartları, sayı balonları, harf, mevsim/giysi ve gölge seçeneklerinde Android TV D-pad odak sırası, odak görünümü ve OK/Enter testi
 - [ ] Türkçe TTS yüklü/yüklü değil durumlarının kontrolü
 - [ ] Ses kapatma, konuşma kuyruğu ve ekran değişimlerinde sesin kesilmesi
 - [ ] Yaş grubuna göre zorluk seviyelerinin kontrolü
@@ -31,7 +31,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 ## 4. Telefon, tablet ve Android TV
 - [ ] D-pad ile tüm ana menü, kart, seçenek ve düğmeler arasında gezinme
 - [ ] OK/Enter, Geri ve dokunmatik girişlerin birlikte çalışması
-- [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları (konu etkinliği cevap kartları, hafıza kartları ve sayı balonlarında belirgin odak çerçevesi eklendi; tüm ekranlar hâlâ test edilmeli)
+- [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları (konu etkinliği cevap kartları, hafıza kartları, sayı balonları, harf seçenekleri, mevsim/giysi seçenekleri ve gölge seçeneklerinde belirgin odak çerçevesi eklendi; tüm ekranlar hâlâ test edilmeli)
 - [ ] Küçük ekranlarda kaydırma, metin taşması ve kesilme kontrolü
 - [ ] Mi Box ve düşük RAM cihazlarda akıcılık, bellek ve ses performansı
 
