@@ -22,7 +22,7 @@ object LearningReportFormatter {
         appendLine()
         appendLine("GENEL DEĞERLENDİRME")
         appendLine(plan.parentSummary)
-        appendLine("Önerilen tekrar soru sayısı: ${plan.suggestedQuestionCount}")
+        appendLine("Önerilen soru hedefi: ${plan.suggestedQuestionCount}")
         appendLine()
         appendLine("BECERİ GÖZLEMLERİ")
         if (plan.insights.isEmpty()) {
