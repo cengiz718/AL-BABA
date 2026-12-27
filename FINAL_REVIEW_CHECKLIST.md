@@ -22,6 +22,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Beceri analizi konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma, harf tanıma, mevsim/giysi seçimi ve gölge/şekil tanıma etkinliklerinde doğru/yanlış kaydı üretir; diğer oyunların ölçüm kapsamı genişletilir
 - [ ] Veri miktarı göstergesinin istatistiksel güven aralığı olmadığı kullanıcıya açıklanır
 - [ ] Her cevap seçeneğinin tek tek ve sırayla sesli okunması
+- [ ] Hafıza kartı açıldığında resmin Türkçe adının sesli söylenmesi ve ses kuyruğunun kontrolü
 - [ ] Türkçe TTS yüklü/yüklü değil durumlarının kontrolü
 - [ ] Ses kapatma, konuşma kuyruğu ve ekran değişimlerinde sesin kesilmesi
 - [ ] Yaş grubuna göre zorluk seviyelerinin kontrolü
