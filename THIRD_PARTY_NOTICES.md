@@ -7,20 +7,25 @@
 - Kısa oyun efektleri uygulama kodunda sayısal örneklerden üretilir.
 - Yeni eğitim soruları, açıklamalar ve oyun yönergeleri proje için özgün yazılır.
 
-## Kaynağı henüz doğrulanmamış mevcut depo varlıkları
+## Font lisansları
 
-Aşağıdaki varlıklar geliştirme dalında önceden bulunuyordu. Kaynak dosyalarının lisans kanıtı ve ticari dağıtım izni bu çalışma sırasında doğrulanmadı:
+- **Fredoka**: SIL Open Font License 1.1. Lisans metni `licenses/Fredoka-OFL.txt` dosyasındadır. Kaynak aile metaverisi: https://github.com/google/fonts/tree/main/ofl/fredoka
+- **Nunito**: SIL Open Font License 1.1. Lisans metni `licenses/Nunito-OFL.txt` dosyasındadır. Kaynak lisans metni: https://github.com/googlefonts/nunito/blob/main/OFL.txt
+
+Bu lisanslar fontların uygulama içinde dağıtımına izin verir; font dosyaları tek başına satılamaz ve lisans/atıf bildirimi korunmalıdır. Depodaki mevcut TTF ikililerinin upstream sürüm hash'i ayrıca eşleştirilmemiştir.
+
+## Kaynağı henüz doğrulanmamış mevcut görseller
+
+Aşağıdaki görseller geliştirme dalında önceden bulunuyordu. Kaynak dosyalarının lisans kanıtı ve ticari dağıtım izni bu çalışma sırasında doğrulanmadı:
 
 - `app/src/main/res/drawable/app_icon_kucuk_kasif.jpg`
 - `app/src/main/res/drawable/img_game_animals.jpg`
 - `app/src/main/res/drawable/img_game_numbers.jpg`
 - `app/src/main/res/drawable/img_game_shapes.jpg`
 - `app/src/main/res/drawable/img_hero_world.jpg`
-- `app/src/main/res/font/fredoka.ttf`
-- `app/src/main/res/font/nunito.ttf`
 - `app/src/main/res/mipmap-*/ic_launcher*.png`
 
-Bu dosyalar için telifsiz veya ticari kullanıma uygun oldukları iddia edilmez. Yayın öncesi kaynak/lisans kanıtları eklenmeli; doğrulanamayan varlıklar özgün üretim veya Android sistem varlıklarıyla değiştirilmelidir.
+Bu görseller için telifsiz veya ticari kullanıma uygun oldukları iddia edilmez. Yayın öncesi kaynak/lisans kanıtları eklenmeli; doğrulanamayan varlıklar özgün üretim veya Android sistem varlıklarıyla değiştirilmelidir.
 
 ## Yayın kapısı
 
