@@ -155,11 +155,16 @@ class ProgressStore(context: Context) {
 
     fun recordSkillAttempt(skillId: String, isCorrect: Boolean, durationMs: Long) {
         if (skillId.isBlank()) return
-        val updated = (loadAttempts() + LearningAttempt(
+        val previousAttempts = loadAttempts()
+        // SharedPreferences stores attempts in a Set; guarantee unique keys even when
+        // two answers are recorded within the same millisecond.
+        val lastTimestamp = previousAttempts.maxOfOrNull { it.occurredAtEpochMs } ?: 0L
+        val recordedAt = System.currentTimeMillis().coerceAtLeast(lastTimestamp + 1L)
+        val updated = (previousAttempts + LearningAttempt(
             skillId = skillId,
             isCorrect = isCorrect,
             durationMs = durationMs.coerceAtLeast(0),
-            occurredAtEpochMs = System.currentTimeMillis()
+            occurredAtEpochMs = recordedAt
         )).takeLast(MAX_STORED_ATTEMPTS)
         prefs.edit().putStringSet(
             KEY_LEARNING_ATTEMPTS,
