@@ -25,7 +25,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Hafıza kartı açıldığında resmin Türkçe adının sesli söylenmesi ve ses kuyruğunun kontrolü
 - [ ] Hafıza kartları, sayı balonları, harf, mevsim/giysi, gölge, hayvan besleme, şekil, örüntü, farklı olanı bul ve bilim cevaplarında Android TV D-pad odak sırası, odak görünümü ve OK/Enter testi
 - [ ] Türkçe TTS yüklü/yüklü değil durumlarının kontrolü
-- [ ] Ses kapatma, konuşma kuyruğu ve ekran değişimlerinde sesin kesilmesi; sesli yönerge kapatıldığında aktif konuşma ve bekleyen TTS kuyruğu temizlenir; kısa efektlerin eşzamanlı AudioTrack açmadan sıralı çalması ve kesintide kaynakların bırakılması (kaynak kodunda koruma eklendi, cihazda doğrulanmadı)
+- [ ] Ses kapatma, konuşma kuyruğu ve ekran değişimlerinde sesin kesilmesi; sesli yönerge kapatıldığında aktif konuşma ve bekleyen TTS kuyruğu temizlenir; ses kapatıldığında etkin AudioTrack durdurulur; kısa efektlerin eşzamanlı AudioTrack açmadan sıralı çalması ve kesintide kaynakların bırakılması (kaynak kodunda koruma eklendi, cihazda doğrulanmadı)
 - [ ] Yaş grubuna göre zorluk seviyelerinin kontrolü; çevrimdışı beceri önerisi konu açılışında yaş düzeyinin en fazla bir alt/üst bandındaki soruları seçer, oturum içinde yanlış cevapta soru değiştirmez (politika testi eklendi, henüz çalıştırılmadı)
 
 ## 4. Telefon, tablet ve Android TV
