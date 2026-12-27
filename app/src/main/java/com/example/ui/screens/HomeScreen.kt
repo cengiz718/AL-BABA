@@ -133,14 +133,16 @@ fun HomeScreen(
                 ) {
                     StarPill(stars = progress.stars)
                     val soundCd = stringResource(R.string.cd_sound_toggle)
+                    var soundFocused by remember { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .size(44.dp)
                             .testTag("home_sound_toggle")
+                            .onFocusChanged { soundFocused = it.isFocused }
                             .semantics { contentDescription = soundCd }
                             .clip(CircleShape)
                             .background(Color.White)
-                            .border(2.dp, CoralPrimary.copy(alpha = 0.25f), CircleShape)
+                            .border(if (soundFocused) 4.dp else 2.dp, if (soundFocused) BerryPurple else CoralPrimary.copy(alpha = 0.25f), CircleShape)
                             .clickable(onClick = onToggleSound),
                         contentAlignment = Alignment.Center
                     ) {
@@ -152,14 +154,16 @@ fun HomeScreen(
                         )
                     }
                     val settingsCd = stringResource(R.string.cd_settings)
+                    var settingsFocused by remember { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .size(44.dp)
                             .testTag("home_settings_button")
+                            .onFocusChanged { settingsFocused = it.isFocused }
                             .semantics { contentDescription = settingsCd }
                             .clip(CircleShape)
                             .background(Color.White)
-                            .border(2.dp, TealSecondary.copy(alpha = 0.25f), CircleShape)
+                            .border(if (settingsFocused) 4.dp else 2.dp, if (settingsFocused) BerryPurple else TealSecondary.copy(alpha = 0.25f), CircleShape)
                             .clickable(onClick = onOpenSettings),
                         contentAlignment = Alignment.Center
                     ) {
@@ -182,15 +186,17 @@ fun HomeScreen(
             ) {
                 AgeLevel.entries.forEach { level ->
                     val selected = progress.ageLevel == level
+                    var levelFocused by remember(level.id) { mutableStateOf(false) }
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .testTag("age_level_${level.id}")
+                            .onFocusChanged { levelFocused = it.isFocused }
                             .clip(RoundedCornerShape(20.dp))
                             .background(if (selected) CoralPrimary else Color.White)
                             .border(
-                                width = 2.dp,
-                                color = if (selected) CoralPrimary else CoralPrimary.copy(alpha = 0.22f),
+                                width = if (levelFocused) 4.dp else 2.dp,
+                                color = if (levelFocused) BerryPurple else if (selected) CoralPrimary else CoralPrimary.copy(alpha = 0.22f),
                                 shape = RoundedCornerShape(20.dp)
                             )
                             .clickable { onSelectAgeLevel(level) }
@@ -252,13 +258,15 @@ fun HomeScreen(
 
         // Hero Banner
         item {
+            var heroFocused by remember { mutableStateOf(false) }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(190.dp)
+                    .onFocusChanged { heroFocused = it.isFocused }
                     .shadow(16.dp, RoundedCornerShape(30.dp))
                     .clip(RoundedCornerShape(30.dp))
-                    .border(3.dp, Color.White, RoundedCornerShape(30.dp))
+                    .border(if (heroFocused) 5.dp else 3.dp, if (heroFocused) BerryPurple else Color.White, RoundedCornerShape(30.dp))
                     .clickable { onOpenGame(AppScreen.SHAPES) }
             ) {
                 Image(
