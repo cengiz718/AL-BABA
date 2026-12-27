@@ -49,6 +49,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -256,6 +260,14 @@ fun NumbersGameScreen(
                                     .size(96.dp, 118.dp)
                                     .offset(y = if (isPopped) 0.dp else bob.dp)
                                     .testTag("balloon_item_$idx")
+                                    .semantics {
+                                        contentDescription = if (isPopped) {
+                                            "Patlatılmış balon, sayım sırası $poppedOrder"
+                                        } else {
+                                            "Balon ${idx + 1}, patlatmak için seç"
+                                        }
+                                        role = Role.Button
+                                    }
                                     .onFocusChanged { hasFocus = it.isFocused }
                                     .border(
                                         width = if (hasFocus) 5.dp else 0.dp,
