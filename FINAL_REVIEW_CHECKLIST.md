@@ -19,8 +19,8 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Çocuk verilerinin cihazda kalması; gereksiz izin/ağ bağımlılığı bulunmaması
 
 ## 3. Öğrenme ve ses
-- [ ] 25 başlıktaki özgün soru içeriklerinin yaş uygunluğu ve doğruluğu
-- [ ] Beceri analizi konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma, harf tanıma, mevsim/giysi seçimi ve gölge/şekil tanıma etkinliklerinde doğru/yanlış kaydı üretir; diğer oyunların ölçüm kapsamı genişletilir
+- [ ] 25 başlıktaki 200 özgün sorunun yaş uygunluğu ve doğruluğu; her başlıkta dört zorluk bandının her biri için iki soru (müfredat testi eklendi, henüz çalıştırılmadı)
+- [ ] Beceri analizi konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma, harf tanıma, mevsim/giysi seçimi, gölge/şekil tanıma ve dört bilim deneyi sonrası bilgi sorularında doğru/yanlış kaydı üretir; diğer oyunların ölçüm kapsamı genişletilir
 - [ ] Veri miktarı göstergesinin istatistiksel güven aralığı olmadığı kullanıcıya açıklanır
 - [ ] Her cevap seçeneğinin tek tek ve sırayla sesli okunması (konu ve bilim soruları için mevcut kontrollerin yanında mevsim/giysi, örüntü ve gölge oyunlarına ortak seçenekleri sesli oku düğmesi eklendi; hayvan, harf, şekil ve farklı olanı bul oyunlarında seçenek başına sesli okuma mevcut)
 - [ ] Hafıza kartı açıldığında resmin Türkçe adının sesli söylenmesi ve ses kuyruğunun kontrolü
@@ -57,7 +57,7 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 
 
 ## Sonraki Android TV odak iyileştirmeleri
-- [x] Orff ksilofonundaki yedi nota tuşuna görünür odak çerçevesi eklendi.
+- [x] Renkli ksilofondaki yedi nota tuşuna görünür odak çerçevesi eklendi.
 - [x] Ortak `TactileButton` bileşeninin odak çerçevesi yüksek kontrastlı mor renge ve 5 dp kalınlığa çıkarıldı.
 - [ ] Gerçek Android TV / Mi Box kumandasıyla D-pad gezinme, OK/Enter etkinleştirme ve odak sırası cihaz üzerinde doğrulanacak.
 
