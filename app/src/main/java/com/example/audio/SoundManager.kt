@@ -176,10 +176,12 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     private fun playMelody(notes: List<Double>, noteDurationMs: Int, gapMs: Long, volume: Double) {
-        notes.forEachIndexed { index, freq ->
-            playTone(startFreq = freq, endFreq = freq, durationMs = noteDurationMs, volume = volume)
-            if (index < notes.lastIndex && gapMs > 0) {
-                runCatching { Thread.sleep(gapMs) }
+        synchronized(audioPlaybackLock) {
+            notes.forEachIndexed { index, freq ->
+                playTone(startFreq = freq, endFreq = freq, durationMs = noteDurationMs, volume = volume)
+                if (index < notes.lastIndex && gapMs > 0) {
+                    runCatching { Thread.sleep(gapMs) }
+                }
             }
         }
     }
