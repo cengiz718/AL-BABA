@@ -67,3 +67,5 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Ana sayfadaki mini oyun kartlarında yinelenen iç içe odak hedefi kaldırıldı; kartın tıklanabilir alanı tek odak hedefi olarak bırakıldı.
 - [x] Ebeveyn doğrulama ekranına Android TV kumandasıyla kullanılabilen sayısal tuş takımı eklendi; dokunmatik klavye girişi de korundu. Gerçek kumanda testi son incelemede yapılacak.
 - [x] Ebeveyn doğrulamasındaki sayısal tuşların her biri görünür D-pad odak çerçevesi aldı; ebeveyn panelindeki ses ve TTS anahtarlarının bulunduğu satırlara da odak çerçevesi eklendi.
+
+- [x] Ebeveyn panelindeki profil ekleme, rapor paylaşma, ilerlemeyi sıfırlama ve doğrulama/kapama eylemleri ortak yüksek kontrastlı `TactileButton` odak görünümüne taşındı; gerçek kumanda testi son incelemede yapılacak.
