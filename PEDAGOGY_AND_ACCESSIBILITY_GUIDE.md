@@ -53,3 +53,16 @@ Bu belge, Kaşifci'nin 3–10 yaş aralığı için içerik ve etkileşim kararl
 4. Rosmiati, R., et al. (2023). *The Development of Android-Based Learning Mobile App to Practice Critical Thinking Skills for Elementary School Students*. Pegem Journal of Education and Instruction. DOI: [10.47750/pegegog.13.02.20](https://doi.org/10.47750/pegegog.13.02.20).
 
 *Bu belge tasarım ilkelerini özetler; uygulamanın öğrenme etkililiği, cihaz uyumluluğu veya çocuklar üzerindeki etkisi hakkında yapılmış bir saha çalışmasının yerine geçmez.*
+
+
+## 2026 kanıt taramasından eklenen uygulama kararları
+
+Aşağıdaki çalışmalar, önceki ilkeleri destekler; ancak uygulamanın kendisinin etkililiğini kanıtlamaz:
+
+- **Sesli anlatım yetişkin desteğinin yerine geçmez.** Mobil uygulama anlatımı tek başına okumaya göre hikâye anlama ve kelime öğrenimini destekleyebilir; yetişkinle paylaşımlı okumaya üstün olduğu gösterilmemiştir (Booton, Hodgkiss & Murphy, 2021; DOI: [10.1080/09588221.2021.1930057](https://doi.org/10.1080/09588221.2021.1930057)). Bu nedenle Kaşifci'de sesli seçenekler, ebeveyn/öğretmen rehberliğini tamamlar.
+- **Fonolojik farkındalık ayrı hedef olmalı.** 14 randomize kontrollü çalışmanın ve 1.138 çocuğun verisini inceleyen e-kitap derlemesi, fonolojik farkındalık ve kelime öğreniminde ek fayda bildirmiştir (López-Escribano et al., 2021; DOI: [10.3390/ijerph18126510](https://doi.org/10.3390/ijerph18126510)). Harf ve okuma etkinliklerinde harf-ses eşleştirme, ilk ses, hece fark etme ve kafiye gibi beceriler kademeli içerik olarak ele alınmalıdır.
+- **Etkileşim, öğrenme hedefini gölgelememeli.** 50 çalışmayı kapsayan çocukların etkileşimli okuma uygulamaları derlemesi, sözlük ve açıklayıcı multimedyanın yarar sağlayabildiğini; oyun/hotspot gibi etkileşimlerin ise dikkati dağıtabildiğini bildirmiştir (Chen & Jamiat, 2023; DOI: [10.30935/cedtech/12941](https://doi.org/10.30935/cedtech/12941)). Bu nedenle ek animasyon ve ödül, yönerge/cevap alanının önüne geçmemelidir.
+- **Uyarlama çocuğun hızına ve ön bilgisine dayanmalı.** Okul öncesi ve erken ilkokul için uyarlanabilir oyunlaştırma derlemesi, faydanın öğrenme hızı, ön bilgi ve görev zorluğuna uyumda daha görünür olduğunu; bazı çalışmalarda öğrenme kazanımından çok verimlilik artışı görüldüğünü belirtir (Zourmpakis, 2026; DOI: [10.3390/computers15070464](https://doi.org/10.3390/computers15070464)). Kaşifci'nin yerel kural tabanlı önerileri tanı veya zekâ ölçümü olarak sunulmamalıdır.
+- **Etkiyi abartma.** İlkokulda mobil cihaz müdahalelerine ilişkin sistematik derleme küçük bir birleşik etki (d=0,24) bildirmiş, ancak bazı çalışmaların yanlılık riski yüksek bulunmuştur (Dorris et al., 2024; DOI: [10.1002/cl2.1417](https://doi.org/10.1002/cl2.1417)). Bu bulgu, tek bir uygulama veya özellik için garanti vermez.
+
+Kanıtın çoğu 3–8 yaşa odaklıdır; 9–10 yaş için doğrudan kanıt daha sınırlıdır. Bu yaşlarda zorluk, gerçek kullanıcı gözlemi ve öğretmen/ebeveyn geri bildirimiyle ayarlanmalıdır.
