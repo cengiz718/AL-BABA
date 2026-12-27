@@ -274,61 +274,6 @@ fun SpaceScienceGameScreen(
                         }
                     }
 
-                    if (expRunState) {
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Text(activeExp.question, style = MaterialTheme.typography.titleMedium, color = InkPrimary, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
-                        Spacer(modifier = Modifier.height(6.dp))
-                        activeExp.choices.forEachIndexed { index, choice ->
-                            val isSelected = selectedQuizAnswer == index
-                            val isCorrectChoice = index == activeExp.correctChoice
-                            val optionColor = when {
-                                quizSolved && isCorrectChoice -> MeadowGreen
-                                isSelected && !isCorrectChoice -> CoralPrimary
-                                else -> SkyBlue.copy(alpha = 0.18f)
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 3.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .background(optionColor)
-                                    .border(1.5.dp, optionColor.copy(alpha = 0.9f), RoundedCornerShape(14.dp))
-                                    .clickable(enabled = !quizSolved) {
-                                        val correct = index == activeExp.correctChoice
-                                        selectedQuizAnswer = index
-                                        onAnswerAttempt("science_" + activeExp.id, correct, SystemClock.elapsedRealtime() - quizStartedAt)
-                                        if (correct) {
-                                            quizSolved = true
-                                            soundManager.playSuccessChime()
-                                            soundManager.speak("Aferin! Doğru cevap.")
-                                        } else {
-                                            soundManager.playTap()
-                                            soundManager.speak("Bir daha düşün ve tekrar dene.")
-                                        }
-                                    }
-                                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        text = choice,
-                                        color = InkPrimary,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    Text(
-                                        text = "🔊",
-                                        modifier = Modifier
-                                            .padding(start = 8.dp)
-                                            .clickable { soundManager.speak(choice) }
-                                    )
-                                }
-                            }
-                        }
-                        if (quizSolved) Text("Harika! Bilgini doğru kullandın.", color = MeadowGreen, fontWeight = FontWeight.Bold)
-                    }
-
                     Spacer(modifier = Modifier.height(14.dp))
 
                     LazyVerticalGrid(
@@ -403,6 +348,61 @@ fun SpaceScienceGameScreen(
                                 fontWeight = if (expRunState) FontWeight.Bold else FontWeight.Normal
                             )
                         }
+                    }
+
+                    if (expRunState) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(activeExp.question, style = MaterialTheme.typography.titleMedium, color = InkPrimary, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        activeExp.choices.forEachIndexed { index, choice ->
+                            val isSelected = selectedQuizAnswer == index
+                            val isCorrectChoice = index == activeExp.correctChoice
+                            val optionColor = when {
+                                quizSolved && isCorrectChoice -> MeadowGreen
+                                isSelected && !isCorrectChoice -> CoralPrimary
+                                else -> SkyBlue.copy(alpha = 0.18f)
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 3.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(optionColor)
+                                    .border(1.5.dp, optionColor.copy(alpha = 0.9f), RoundedCornerShape(14.dp))
+                                    .clickable(enabled = !quizSolved) {
+                                        val correct = index == activeExp.correctChoice
+                                        selectedQuizAnswer = index
+                                        onAnswerAttempt("science_" + activeExp.id, correct, SystemClock.elapsedRealtime() - quizStartedAt)
+                                        if (correct) {
+                                            quizSolved = true
+                                            soundManager.playSuccessChime()
+                                            soundManager.speak("Aferin! Doğru cevap.")
+                                        } else {
+                                            soundManager.playTap()
+                                            soundManager.speak("Bir daha düşün ve tekrar dene.")
+                                        }
+                                    }
+                                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = choice,
+                                        color = InkPrimary,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Text(
+                                        text = "🔊",
+                                        modifier = Modifier
+                                            .padding(start = 8.dp)
+                                            .clickable { soundManager.speak(choice) }
+                                    )
+                                }
+                            }
+                        }
+                        if (quizSolved) Text("Harika! Bilgini doğru kullandın.", color = MeadowGreen, fontWeight = FontWeight.Bold)
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
