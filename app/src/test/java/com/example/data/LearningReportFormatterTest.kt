@@ -85,6 +85,17 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("sepetle sayma ve harf tanıma etkinliklerinden"))
     }
 
+    @Test fun seasonalAndShadowSkillsUseReadableTitles() {
+        val attempts = listOf(
+            LearningAttempt("seasonal_clothing", true, 10_000L, 1L),
+            LearningAttempt("shadow_shape_recognition", false, 12_000L, 2L)
+        )
+        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, OfflineLearningEngine.analyze(attempts))
+        assertTrue(report.contains("Mevsim ve Giysi Seçimi"))
+        assertTrue(report.contains("Gölge ve Şekil Tanıma"))
+        assertTrue(report.contains("mevsim/giysi seçimi ve gölge/şekil tanıma etkinliklerinden"))
+    }
+
     @Test fun emptyReportDoesNotInventSkillResults() {
         val report = LearningReportFormatter.format(
             childName = " ",
