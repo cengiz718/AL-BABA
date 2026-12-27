@@ -119,6 +119,19 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("Yıldız Kahraman ve Bilge Kurt"))
     }
 
+    @Test fun reportIncludesRecommendedPracticeCount() {
+        val report = LearningReportFormatter.format(
+            childName = "Ada",
+            ageLabel = "5–6 yaş",
+            stars = 0,
+            score = 0,
+            usedMinutes = 0,
+            dailyLimitMinutes = 15,
+            plan = OfflineLearningEngine.analyze(emptyList())
+        )
+        assertTrue(report.contains("Önerilen tekrar soru sayısı: 5"))
+    }
+
     @Test fun reportProfileNameCannotInjectAdditionalLines() {
         val report = LearningReportFormatter.format(
             childName = "Ada\\nSahte",
