@@ -37,6 +37,7 @@ class CurriculumContentTest {
                 assertTrue(question.correctIndex in question.options.indices)
                 assertEquals(3, question.options.size)
                 assertEquals(question.options.size, question.options.map { it.second }.toSet().size)
+                assertTrue(question.options.all { it.second.isNotBlank() })
                 assertTrue(question.prompt.isNotBlank())
                 assertTrue(question.speechPrompt.isNotBlank())
                 assertTrue(question.praiseSpeech.isNotBlank())
