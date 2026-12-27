@@ -24,7 +24,7 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("14 / 30 dakika"))
         assertTrue(report.contains("Matematik & 1-20"))
         assertTrue(report.contains("klinik"))
-        assertTrue(report.contains("diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez"))
+        assertTrue(report.contains("hayvan besleme oyunundaki yiyecek seçimleri"))
     }
 
     @Test fun emptyReportDoesNotInventSkillResults() {
