@@ -36,7 +36,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,6 +69,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.components.ToyColorType
 import com.example.ui.components.ToyShape3D
 import com.example.ui.components.ToyShapeType
@@ -350,7 +350,21 @@ fun ShapesGameScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            SpeakChoicesButton(
+                choices = challenge.options.map { option ->
+                    when (mode) {
+                        MatchMode.COLOR -> option.color.labelTr
+                        MatchMode.SHAPE -> option.shape.labelTr
+                        MatchMode.BOTH -> "${option.color.labelTr} ${option.shape.labelTr}"
+                    }
+                },
+                soundManager = soundManager,
+                accentColor = TealSecondary,
+                testTag = "shapes_speak_choices_button"
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
 
             // 3D Target Pedestal
             Box(
@@ -481,24 +495,7 @@ fun ShapesGameScreen(
                                 color = InkPrimary,
                                 maxLines = 1
                             )
-                            IconButton(
-                                onClick = {
-                                    val label = when (mode) {
-                                        MatchMode.COLOR -> option.color.labelTr
-                                        MatchMode.SHAPE -> option.shape.labelTr
-                                        MatchMode.BOTH -> "${option.color.labelTr} ${option.shape.labelTr}"
-                                    }
-                                    soundManager.speak(label)
-                                },
-                                modifier = Modifier.size(34.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.VolumeUp,
-                                    contentDescription = "Seçeneği sesli oku",
-                                    tint = option.color.color,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                            }
+
                         }
                     }
                 }
