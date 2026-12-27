@@ -215,7 +215,7 @@ qs("🔴 🔵 🔴 🔵 __ sırada ne gelir?","🧩","🔴","🟢","🟡","Kırm
 qs("2, 4, 6, 8, __ dizisini tamamla.","🔢","10","9","12","Her adımda iki ekleniyor."),
 qs("⭐ ⭐ 🌙 ⭐ ⭐ 🌙 __ sıradaki şekil?","🌟","⭐","🌙","☀️","İki yıldızdan sonra ay geliyor."),
 qs("Pazartesi, Salı, Çarşamba, __ hangi gün gelir?","📆","Perşembe","Pazar","Cuma","Haftanın günleri sırayla ilerler.")),
-"superman_wolf" to listOf(
+"hero_wolf" to listOf(
 qs("Kahraman, arkadaşı zorlanınca ne yapar?","🦸","Yardım eder","Küçümser","Uzaklaşır","Gerçek cesaret iyilikle birlikte olur."),
 qs("Bilge kurt tehlike görünce ne yapmalı?","🐺","Güvenli yere geçip yetişkine haber vermeli","Tek başına yaklaşmalı","Saklamalı","Güvenlik için yardım istemek önemlidir."),
 qs("Takım bir görevi nasıl başarır?","🤜🤛","İş birliği yaparak","Birbirini dinlemeyerek","Kuralları bozarak","İş birliği ortak başarı sağlar."),
@@ -265,5 +265,5 @@ val CurriculumTopics = listOf(
     CurriculumTopic("letters_abc", "Harf Bilgisi", "Çevrimdışı öğrenme etkinlikleri", "Erken Okuryazarlık", "🔤", TealSecondary, generateQuestionsForTopic("letters_abc")),
     CurriculumTopic("memory_cards", "Hafıza Eğitimi", "Çevrimdışı öğrenme etkinlikleri", "Zeka Oyunları", "🧠", BerryPurple, generateQuestionsForTopic("memory_cards")),
     CurriculumTopic("pattern_logic", "Örüntü Kurma", "Çevrimdışı öğrenme etkinlikleri", "Mantık ve Sıralama", "🧩", CoralPrimary, generateQuestionsForTopic("pattern_logic")),
-    CurriculumTopic("superman_wolf", "Yıldız Kahraman & Bilge Kurt", "Çevrimdışı öğrenme etkinlikleri", "Kahraman Macerası", "🦸‍♂️", SkyBlue, generateQuestionsForTopic("superman_wolf"))
+    CurriculumTopic("hero_wolf", "Yıldız Kahraman & Bilge Kurt", "Çevrimdışı öğrenme etkinlikleri", "Kahraman Macerası", "🦸‍♂️", SkyBlue, generateQuestionsForTopic("hero_wolf"))
 )
