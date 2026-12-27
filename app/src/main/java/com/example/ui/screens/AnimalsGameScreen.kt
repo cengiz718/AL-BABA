@@ -465,20 +465,14 @@ fun AnimalsGameScreen(
                         ) {
                             Text(text = food.emoji, fontSize = 40.sp)
                             Spacer(modifier = Modifier.height(2.dp))
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.Center
-                            ) {
-                                Text(
-                                    text = food.name,
-                                    style = MaterialTheme.typography.labelLarge.copy(
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold
-                                    ),
-                                    color = InkPrimary
-                                )
-
-                            }
+                            Text(
+                                text = food.name,
+                                style = MaterialTheme.typography.labelLarge.copy(
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                color = InkPrimary
+                            )
                         }
                     }
                 }
