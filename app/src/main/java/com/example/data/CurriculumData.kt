@@ -265,5 +265,5 @@ val CurriculumTopics = listOf(
     CurriculumTopic("letters_abc", "Harf Bilgisi", "Çevrimdışı öğrenme etkinlikleri", "Erken Okuryazarlık", "🔤", TealSecondary, generateQuestionsForTopic("letters_abc")),
     CurriculumTopic("memory_cards", "Hafıza Eğitimi", "Çevrimdışı öğrenme etkinlikleri", "Zeka Oyunları", "🧠", BerryPurple, generateQuestionsForTopic("memory_cards")),
     CurriculumTopic("pattern_logic", "Örüntü Kurma", "Çevrimdışı öğrenme etkinlikleri", "Mantık ve Sıralama", "🧩", CoralPrimary, generateQuestionsForTopic("pattern_logic")),
-    CurriculumTopic("superman_wolf", "Süpermen & Kurt", "Çevrimdışı öğrenme etkinlikleri", "Kahraman Macerası", "🦸‍♂️", SkyBlue, generateQuestionsForTopic("superman_wolf"))
+    CurriculumTopic("superman_wolf", "Yıldız Kahraman & Bilge Kurt", "Çevrimdışı öğrenme etkinlikleri", "Kahraman Macerası", "🦸‍♂️", SkyBlue, generateQuestionsForTopic("superman_wolf"))
 )
