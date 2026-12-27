@@ -199,14 +199,16 @@ fun GameTopBar(
     ) {
         // Round tactile back button
         val backDesc = stringResource(R.string.cd_back)
+        var backFocused by remember { mutableStateOf(false) }
         Box(
             modifier = Modifier
                 .size(48.dp)
                 .testTag("game_back_button")
+                .onFocusChanged { backFocused = it.isFocused }
                 .semantics { contentDescription = backDesc }
                 .clip(CircleShape)
                 .background(Color.White)
-                .border(2.dp, accentColor.copy(alpha = 0.25f), CircleShape)
+                .border(if (backFocused) 4.dp else 2.dp, if (backFocused) BerryPurple else accentColor.copy(alpha = 0.25f), CircleShape)
                 .clickable(onClick = onBack),
             contentAlignment = Alignment.Center
         ) {
@@ -243,14 +245,16 @@ fun GameTopBar(
         ) {
             StarPill(stars = stars)
             val soundDesc = stringResource(R.string.cd_sound_toggle)
+            var soundFocused by remember { mutableStateOf(false) }
             Box(
                 modifier = Modifier
                     .size(48.dp)
                     .testTag("sound_toggle_button")
+                    .onFocusChanged { soundFocused = it.isFocused }
                     .semantics { contentDescription = soundDesc }
                     .clip(CircleShape)
                     .background(if (soundEnabled) accentColor.copy(alpha = 0.14f) else Color.White)
-                    .border(2.dp, accentColor.copy(alpha = 0.3f), CircleShape)
+                    .border(if (soundFocused) 4.dp else 2.dp, if (soundFocused) BerryPurple else accentColor.copy(alpha = 0.3f), CircleShape)
                     .clickable(onClick = onToggleSound),
                 contentAlignment = Alignment.Center
             ) {
