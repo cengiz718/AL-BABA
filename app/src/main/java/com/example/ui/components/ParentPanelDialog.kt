@@ -64,8 +64,8 @@ fun ParentPanelDialog(
     onShareReport: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val a = remember { Random.nextInt(3, 8) }
-    val b = remember { Random.nextInt(2, 6) }
+    val a = remember { Random.nextInt(12, 29) }
+    val b = remember { Random.nextInt(14, 38) }
     var answerInput by remember { mutableStateOf("") }
     var unlocked by remember { mutableStateOf(false) }
     var wrongGate by remember { mutableStateOf(false) }
