@@ -161,8 +161,6 @@ fun SpaceScienceGameScreen(
         scope.launch {
             cardScale.animateTo(1.16f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
             cardScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
-            delay(1500)
-            expRunState = false
         }
     }
 
