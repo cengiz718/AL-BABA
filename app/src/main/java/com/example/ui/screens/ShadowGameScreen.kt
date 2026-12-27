@@ -55,6 +55,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.components.ToyColorType
 import com.example.ui.components.ToyShape3D
 import com.example.ui.components.ToyShapeType
@@ -181,7 +182,14 @@ fun ShadowGameScreen(
                 color = InkSecondary
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            SpeakChoicesButton(
+                choices = options.map { "${it.color.labelTr} ${it.shape.labelTr}" },
+                soundManager = soundManager,
+                accentColor = BerryPurple,
+                testTag = "shadow_speak_choices"
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Shadow Mystery Card
             Box(
