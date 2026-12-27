@@ -156,12 +156,20 @@ private fun KucukKasifApp(context: ComponentActivity) {
         }
     }
 
-    LaunchedEffect(currentScreen, progress.dailyUsedMinutes, progress.dailyLimitMinutes) {
+    LaunchedEffect(
+        currentScreen,
+        showSettingsDialog,
+        showResetConfirm,
+        progress.dailyUsedMinutes,
+        progress.dailyLimitMinutes
+    ) {
         if (progress.dailyUsedMinutes < progress.dailyLimitMinutes) {
             showDailyLimitDialog = false
         } else {
             if (currentScreen != AppScreen.HOME) currentScreen = AppScreen.HOME
-            showDailyLimitDialog = true
+            // The limit dialog is temporarily replaced by parent settings/confirmation.
+            // Re-open it when those dialogs close unless the parent raises the limit.
+            showDailyLimitDialog = !showSettingsDialog && !showResetConfirm
         }
     }
 
