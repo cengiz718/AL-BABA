@@ -33,7 +33,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] D-pad ile tüm ana menü, kart, seçenek ve düğmeler arasında gezinme (ana sayfa kontrolleri, müfredat kartları, ortak oyun geri/ses kontrolleri, boyama paleti/sayfa/temizle, ritim çubukları ve sepet nesnelerine görünür odak durumları eklendi; cihazda doğrulanmadı)
 - [ ] OK/Enter, Geri ve dokunmatik girişlerin birlikte çalışması
 - [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları (konu etkinliği cevap kartları, hafıza kartları, sayı balonları, harf, mevsim/giysi, gölge, hayvan besleme, şekil eşleştirme, örüntü, farklı olanı bul, bilim, ana sayfa/müfredat, ortak oyun üst çubuğu, boyama bölge seçimi, ritim ve sepet kontrolleri kapsama alındı; tüm ekranlar hâlâ test edilmeli)
-- [ ] Küçük ekranlarda kaydırma, metin taşması ve kesilme kontrolü
+- [ ] Küçük ekranlarda kaydırma, metin taşması ve kesilme kontrolü (konu cevap kartları uzun seçenek metinlerinde sabit yükseklik yerine en az yükseklik kullanacak şekilde düzeltildi; cihazda doğrulanmalı)
 - [ ] Mi Box ve düşük RAM cihazlarda akıcılık, bellek ve ses performansı
 
 ## 5. Telif ve yayın
