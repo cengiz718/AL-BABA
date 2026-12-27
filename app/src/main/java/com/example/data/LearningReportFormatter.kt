@@ -28,7 +28,9 @@ object LearningReportFormatter {
             appendLine("Henüz raporlanacak etkinlik verisi yok.")
         } else {
             plan.insights.forEach { insight ->
-                val skillTitle = when (insight.skillId) {\n                    "animals_food" -> "Hayvanları Tanıma ve Beslenme"\n                    else -> CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId\n                }
+                val skillTitle = when (insight.skillId) {\n                    "animals_food" -> "Hayvanları Tanıma ve Beslenme"
+                    "number_counting" -> "Sayı Sayma ve Dikkat"
+                    "memory_matching" -> "Görsel Hafıza ve Eşleştirme"\n                    else -> CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId\n                }
                 appendLine("- $skillTitle: %${insight.accuracyPercent} genel başarı, %${insight.recentAccuracyPercent} son yanıt başarısı, ${insight.attempts} deneme.")
                 appendLine("  Veri miktarı göstergesi: %${insight.confidencePercent}; ortalama yanıt: ${insight.averageDurationSeconds} sn; önerilen zorluk: ${insight.suggestedDifficulty}/4.")
                 appendLine("  Öneri: ${insight.recommendation}")
@@ -36,7 +38,7 @@ object LearningReportFormatter {
         }
         appendLine()
         appendLine("Veri miktarı göstergesi, kayıt sayısına dayalı uygulama içi bir göstergedir; istatistiksel güven aralığı değildir.")
-        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinliklerindeki soru yanıtları ile hayvan besleme oyunundaki yiyecek seçimlerinden hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
+        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları ve hafıza kartı eşleştirmelerinden hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
         appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
     }.trim()
 }
