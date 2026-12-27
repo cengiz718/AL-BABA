@@ -50,6 +50,17 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("tamamlanan sayı balonu turları ve hafıza kartı eşleştirmelerinden"))
     }
 
+    @Test fun attentionAndPatternSkillsUseReadableTitles() {
+        val attempts = listOf(
+            LearningAttempt("odd_one_out", true, 11_000L, 1L),
+            LearningAttempt("pattern_logic", false, 13_000L, 2L)
+        )
+        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, OfflineLearningEngine.analyze(attempts))
+        assertTrue(report.contains("Görsel Dikkat ve Farkı Bulma"))
+        assertTrue(report.contains("Örüntü ve Mantık"))
+        assertTrue(report.contains("farklı olanı bul ve örüntü sorularından"))
+    }
+
     @Test fun emptyReportDoesNotInventSkillResults() {
         val report = LearningReportFormatter.format(
             childName = " ",
