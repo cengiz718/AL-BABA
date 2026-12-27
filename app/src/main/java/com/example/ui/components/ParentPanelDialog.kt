@@ -64,8 +64,8 @@ fun ParentPanelDialog(
     onShareReport: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val a = remember { Random.nextInt(12, 29) }
-    val b = remember { Random.nextInt(14, 38) }
+    val a = remember { Random.nextInt(11, 19) }
+    val b = remember { Random.nextInt(6, 10) }
     var answerInput by remember { mutableStateOf("") }
     var unlocked by remember { mutableStateOf(false) }
     var wrongGate by remember { mutableStateOf(false) }
@@ -92,7 +92,7 @@ fun ParentPanelDialog(
                         color = InkSecondary
                     )
                     Text(
-                        text = "$a + $b = ?",
+                        text = "$a × $b = ?",
                         style = MaterialTheme.typography.displayLarge.copy(fontSize = 32.sp),
                         color = CoralPrimary
                     )
@@ -310,7 +310,7 @@ fun ParentPanelDialog(
         confirmButton = {
             if (!unlocked) {
                 TextButton(onClick = {
-                    if (answerInput.toIntOrNull() == a + b) {
+                    if (answerInput.toIntOrNull() == a * b) {
                         unlocked = true
                     } else {
                         wrongGate = true
