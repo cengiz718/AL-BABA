@@ -5,7 +5,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 ## 1. Kod ve derleme
 - [ ] Tüm Kotlin/Compose kaynaklarında statik inceleme
 - [ ] Debug derlemesi ve kaynak derleme hatalarının giderilmesi
-- [ ] Birim testleri: öğrenme motoru, müfredat, günlük süre politikası
+- [ ] Birim testleri: öğrenme motoru, müfredat, günlük süre politikası ve aynı milisaniyede yinelenen öğrenme kayıtlarının korunması (yeni politika testi eklendi; henüz çalıştırılmadı)
 - [ ] UI/regresyon testleri ve çökme kontrolü
 - [ ] Paket adı, sürüm numarası ve uygulama etiketi kontrolü
 
@@ -29,9 +29,9 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Yaş grubuna göre zorluk seviyelerinin kontrolü
 
 ## 4. Telefon, tablet ve Android TV
-- [ ] D-pad ile tüm ana menü, kart, seçenek ve düğmeler arasında gezinme
+- [ ] D-pad ile tüm ana menü, kart, seçenek ve düğmeler arasında gezinme (ana sayfa ses/ayar/yaş seçimi/hero kartı ile müfredat müzik/konu/gelişim alanı kartlarına görünür odak durumları eklendi; cihazda doğrulanmadı)
 - [ ] OK/Enter, Geri ve dokunmatik girişlerin birlikte çalışması
-- [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları (konu etkinliği cevap kartları, hafıza kartları, sayı balonları, harf, mevsim/giysi, gölge, hayvan besleme, şekil eşleştirme, örüntü, farklı olanı bul ve bilim cevaplarında belirgin odak çerçevesi eklendi; tüm ekranlar hâlâ test edilmeli)
+- [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları (konu etkinliği cevap kartları, hafıza kartları, sayı balonları, harf, mevsim/giysi, gölge, hayvan besleme, şekil eşleştirme, örüntü, farklı olanı bul ve bilim cevaplarında belirgin odak çerçevesi eklendi; ana sayfa ve müfredat kartları da kapsama alındı; tüm ekranlar hâlâ test edilmeli)
 - [ ] Küçük ekranlarda kaydırma, metin taşması ve kesilme kontrolü
 - [ ] Mi Box ve düşük RAM cihazlarda akıcılık, bellek ve ses performansı
 
