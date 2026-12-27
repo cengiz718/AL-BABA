@@ -71,3 +71,5 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Ebeveyn panelindeki profil ekleme, rapor paylaşma, ilerlemeyi sıfırlama ve doğrulama/kapama eylemleri ortak yüksek kontrastlı `TactileButton` odak görünümüne taşındı; gerçek kumanda testi son incelemede yapılacak.
 
 - [x] Ebeveyn panelinde ilerlemeyi silme işlemi doğrudan çalıştırılmıyor; önce seçili çocuğun kayıtlarının silineceği açıklanıyor ve ayrı onay/vazgeç düğmeleri sunuluyor. Kumanda odak testi son incelemede yapılacak.
+- [x] Şekil oyunundaki renk/şekil mod seçicilerine görünür D-pad odak çerçevesi eklendi.
+- [x] Uzay/Bilim ekranında sekmeler, gezegen seçim kartları ve deney kartları için görünür D-pad odak çerçeveleri eklendi; gerçek kumanda ile gezinme/odak geri yükleme son incelemede doğrulanacak.
