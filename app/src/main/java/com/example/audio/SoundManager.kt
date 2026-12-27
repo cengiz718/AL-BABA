@@ -32,6 +32,8 @@ class SoundManager(
     private var activeAudioTrack: AudioTrack? = null
     @Volatile
     private var ttsReady = false
+    @Volatile
+    private var released = false
     private val pendingSpeech = ArrayDeque<Pair<String, Boolean>>()
     private val _voiceAvailable = MutableStateFlow(false)
     val voiceAvailable: StateFlow<Boolean> = _voiceAvailable.asStateFlow()
@@ -60,6 +62,11 @@ class SoundManager(
     }
 
     override fun onInit(status: Int) {
+        if (released) {
+            runCatching { tts?.shutdown() }
+            tts = null
+            return
+        }
         if (status == TextToSpeech.SUCCESS) {
             val trLocale = Locale.Builder().setLanguage("tr").setRegion("TR").build()
             val result = tts?.setLanguage(trLocale) ?: TextToSpeech.LANG_NOT_SUPPORTED
@@ -89,7 +96,7 @@ class SoundManager(
     }
 
     fun speak(text: String, flush: Boolean = true) {
-        if (!voiceEnabled || text.isBlank()) return
+        if (released || !voiceEnabled || text.isBlank()) return
         synchronized(pendingSpeech) {
             if (!ttsReady) {
                 // Keep early screen prompts until Android finishes initializing TTS.
@@ -272,6 +279,8 @@ class SoundManager(
     }
 
     fun release() {
+        if (released) return
+        released = true
         soundEnabled = false
         voiceEnabled = false
         scope.cancel()
