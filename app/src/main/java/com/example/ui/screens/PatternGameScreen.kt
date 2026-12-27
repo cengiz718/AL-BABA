@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -116,6 +117,7 @@ fun PatternGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -124,6 +126,7 @@ fun PatternGameScreen(
     val scope = rememberCoroutineScope()
 
     var round by remember(progress.ageLevel) { mutableStateOf(newPatternRound(progress.ageLevel)) }
+    var roundStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var solved by remember { mutableStateOf(false) }
     var wrongChoice by remember { mutableStateOf<String?>(null) }
     var confettiKey by remember { mutableIntStateOf(0) }
@@ -136,6 +139,7 @@ fun PatternGameScreen(
 
     fun pick(choice: String) {
         if (solved) return
+        onAnswerAttempt("pattern_logic", choice == round.answer, SystemClock.elapsedRealtime() - roundStartedAt)
         if (choice == round.answer) {
             solved = true
             wrongChoice = null
@@ -149,6 +153,7 @@ fun PatternGameScreen(
                 delay(1250)
                 solved = false
                 round = newPatternRound(progress.ageLevel)
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         } else {
             wrongChoice = choice
