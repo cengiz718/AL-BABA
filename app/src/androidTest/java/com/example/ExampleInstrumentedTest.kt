@@ -8,6 +8,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.espresso.Espresso.pressBack
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -33,11 +35,13 @@ class ExampleInstrumentedTest {
         animalCard.performSemanticsAction(SemanticsActions.RequestFocus)
         animalCard.assertIsFocused()
         animalCard.performKeyInput { pressKey(Key.Enter) }
+        pressBack()
+        composeRule.onNodeWithTag("nav_animals").assertIsDisplayed()
     }
 
     @Test
     fun seasonTabsAreFocusableAndDpadCanMoveBetweenThem() {
-        composeRule.onNodeWithTag("card_game_seasons").performClick()
+        composeRule.onNodeWithTag("card_game_seasons").performScrollTo().performClick()
         val winterTab = composeRule.onNodeWithTag("season_tab_0")
         val summerTab = composeRule.onNodeWithTag("season_tab_1")
         winterTab.assertIsDisplayed()
