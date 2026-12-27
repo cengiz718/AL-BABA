@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -211,6 +212,7 @@ fun MemoryGameScreen(
                 itemsIndexed(deck, key = { _, c -> c.uid }) { idx, card ->
                     val isMatched = matchedIndices.contains(idx)
                     val isFaceUp = isMatched || flippedIndices.contains(idx)
+                    var hasFocus by remember(card.uid) { mutableStateOf(false) }
                     val scale by animateFloatAsState(
                         targetValue = if (isFaceUp) 1.04f else 1f,
                         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
@@ -221,6 +223,7 @@ fun MemoryGameScreen(
                             .scale(scale)
                             .height(108.dp)
                             .testTag("memory_card_$idx")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(26.dp))
                             .background(
                                 when {
@@ -230,8 +233,9 @@ fun MemoryGameScreen(
                                 }
                             )
                             .border(
-                                width = 3.dp,
+                                width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
+                                    hasFocus -> SkyBlueDark
                                     isMatched -> MeadowGreen
                                     isFaceUp -> SunnyTertiary
                                     else -> Color.White.copy(alpha = 0.5f)
