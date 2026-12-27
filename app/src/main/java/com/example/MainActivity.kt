@@ -164,11 +164,12 @@ private fun KucukKasifApp(context: ComponentActivity) {
         if (isAppForeground) {
             progressStore.refreshDailyUsage()
             val latestProgress = progressStore.progress.value
-            val limitSeconds = latestProgress.dailyLimitMinutes.coerceAtLeast(1) * 60
-            val remainingSeconds = (limitSeconds - latestProgress.dailyUsedSeconds).coerceAtLeast(0)
-            if (remainingSeconds > 0) {
+            val tickSeconds = DailyUsagePolicy.nextUsageTickSeconds(
+                usedSeconds = latestProgress.dailyUsedSeconds,
+                limitMinutes = latestProgress.dailyLimitMinutes
+            )
+            if (tickSeconds > 0) {
                 // Use 15-second batches normally, then stop exactly at the configured limit.
-                val tickSeconds = remainingSeconds.coerceAtMost(15)
                 delay(tickSeconds * 1_000L)
                 if (isAppForeground) progressStore.recordUsageSeconds(tickSeconds)
             }
