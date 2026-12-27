@@ -63,7 +63,6 @@ import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MeadowGreen
 import com.example.ui.theme.SkyBlue
 import com.example.ui.theme.SunnyTertiary
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private data class SpaceItem(
@@ -122,7 +121,7 @@ fun SpaceScienceGameScreen(
     var expRunState by remember { mutableStateOf(false) }
     var selectedQuizAnswer by remember { mutableIntStateOf(-1) }
     var quizSolved by remember { mutableStateOf(false) }
-    val quizStartedAt = remember(activeExp.id) { SystemClock.elapsedRealtime() }
+    var lastQuizAttemptAt by remember(activeExp.id) { mutableStateOf(SystemClock.elapsedRealtime()) }
 
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -380,7 +379,9 @@ fun SpaceScienceGameScreen(
                                     .clickable(enabled = !quizSolved) {
                                         val correct = index == activeExp.correctChoice
                                         selectedQuizAnswer = index
-                                        onAnswerAttempt("science_" + activeExp.id, correct, SystemClock.elapsedRealtime() - quizStartedAt)
+                                        val now = SystemClock.elapsedRealtime()
+                                        onAnswerAttempt("science_" + activeExp.id, correct, now - lastQuizAttemptAt)
+                                        lastQuizAttemptAt = now
                                         if (correct) {
                                             quizSolved = true
                                             soundManager.playSuccessChime()
