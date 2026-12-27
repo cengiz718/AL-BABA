@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -139,6 +140,7 @@ fun SeasonsGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -147,6 +149,7 @@ fun SeasonsGameScreen(
     val scope = rememberCoroutineScope()
 
     var roundIndex by remember { mutableIntStateOf(0) }
+    var roundStartedAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
     val round = SeasonRounds[roundIndex]
     var dressed by remember(roundIndex) { mutableStateOf(false) }
     var wrongHint by remember(roundIndex) { mutableStateOf<String?>(null) }
@@ -161,6 +164,7 @@ fun SeasonsGameScreen(
 
     fun pickClothing(item: Pair<String, String>) {
         if (dressed) return
+        onAnswerAttempt("seasonal_clothing", item.second == round.correctClothing.second, SystemClock.elapsedRealtime() - roundStartedAt)
         if (item.second == round.correctClothing.second) {
             dressed = true
             wrongHint = null
@@ -175,6 +179,7 @@ fun SeasonsGameScreen(
                 characterScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                 delay(1500)
                 roundIndex = (roundIndex + 1) % SeasonRounds.size
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         } else {
             wrongHint = item.second
