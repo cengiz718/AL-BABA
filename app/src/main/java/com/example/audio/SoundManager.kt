@@ -22,6 +22,7 @@ import kotlin.math.sin
 class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val audioPlaybackLock = Any()
     private var tts: TextToSpeech? = null
     @Volatile
     private var ttsReady = false
@@ -208,29 +209,37 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
                 .coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
         }
 
-        runCatching {
-            val audioTrack = AudioTrack.Builder()
-                .setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_GAME)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build()
-                )
-                .setAudioFormat(
-                    AudioFormat.Builder()
-                        .setSampleRate(sampleRate)
-                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                        .build()
-                )
-                .setBufferSizeInBytes(buffer.size * 2)
-                .setTransferMode(AudioTrack.MODE_STATIC)
-                .build()
-            audioTrack.write(buffer, 0, buffer.size)
-            audioTrack.play()
-            Thread.sleep(durationMs.toLong() + 30L)
-            audioTrack.stop()
-            audioTrack.release()
+        synchronized(audioPlaybackLock) {
+            var audioTrack: AudioTrack? = null
+            try {
+                audioTrack = AudioTrack.Builder()
+                    .setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_GAME)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    .setAudioFormat(
+                        AudioFormat.Builder()
+                            .setSampleRate(sampleRate)
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                            .build()
+                    )
+                    .setBufferSizeInBytes(buffer.size * 2)
+                    .setTransferMode(AudioTrack.MODE_STATIC)
+                    .build()
+                audioTrack.write(buffer, 0, buffer.size)
+                audioTrack.play()
+                Thread.sleep(durationMs.toLong() + 30L)
+            } catch (_: InterruptedException) {
+                Thread.currentThread().interrupt()
+            } catch (_: Exception) {
+                // Audio effects are optional; a device audio failure must not crash a game.
+            } finally {
+                runCatching { audioTrack?.stop() }
+                runCatching { audioTrack?.release() }
+            }
         }
     }
 
