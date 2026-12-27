@@ -35,6 +35,7 @@ class CurriculumContentTest {
             assertEquals("Repeated prompts in ${topic.id}", topic.questions.size, topic.questions.map { it.prompt }.toSet().size)
             topic.questions.forEach { question ->
                 assertTrue(question.correctIndex in question.options.indices)
+                assertEquals(3, question.options.size)
                 assertEquals(question.options.size, question.options.map { it.second }.toSet().size)
                 assertTrue(question.minAge in 3..9)
                 assertEquals(question.minAge + 1, question.maxAge)
