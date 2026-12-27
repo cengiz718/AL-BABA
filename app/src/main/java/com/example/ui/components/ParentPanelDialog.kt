@@ -100,7 +100,7 @@ fun ParentPanelDialog(
                     OutlinedTextField(
                         value = answerInput,
                         onValueChange = {
-                            answerInput = it.filter { ch -> ch.isDigit() }
+                            answerInput = it.filter { ch -> ch.isDigit() }.take(3)
                             wrongGate = false
                         },
                         singleLine = true,
@@ -108,6 +108,29 @@ fun ParentPanelDialog(
                         isError = wrongGate,
                         modifier = Modifier.fillMaxWidth()
                     )
+                    // Physical TV remotes can enter the parent-gate answer without opening an on-screen keyboard.
+                    listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf("Sil", "0", "Temizle")).forEach { row ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            row.forEach { key ->
+                                TextButton(
+                                    modifier = Modifier.weight(1f),
+                                    onClick = {
+                                        answerInput = when (key) {
+                                            "Sil" -> answerInput.dropLast(1)
+                                            "Temizle" -> ""
+                                            else -> (answerInput + key).take(3)
+                                        }
+                                        wrongGate = false
+                                    }
+                                ) {
+                                    Text(key, color = TealSecondary, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
                     if (wrongGate) {
                         Text(
                             text = "Lütfen tekrar deneyin.",
