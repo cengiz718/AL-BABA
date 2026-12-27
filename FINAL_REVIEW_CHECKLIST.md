@@ -6,6 +6,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [x] Konu etkinliği cevap kartlarındaki ayrı ses simgeleri kaldırıldı; tüm seçenekler tek düğmeden sırayla dinlenebilir. Soru kartındaki ikinci tıklama eylemi de kaldırılarak yinelenen odak hedefi önlendi.
 - [x] Sayı balonları ve hafıza kartlarına TalkBack içerik açıklamaları eklendi; kapalı hafıza kartı açıklaması resmi açığa çıkarmaz.
 - [x] Hayvan besleme oyununda hayvan şeridi için görünür D-pad odağı ve TalkBack adlandırması eklendi; yiyecek seçenekleri tek düğmeden sırayla sesli dinlenebilir.
+- [x] Konu etkinliği cevap kartları tek odak hedefi olarak sadeleştirildi; sayı balonları, hafıza kartları ve hayvan seçicisi için TalkBack açıklamaları eklendi. Fiziksel cihaz doğrulaması bekliyor.
 - [x] Pedagoji rehberine 2021–2026 araştırma bulguları ve kanıt sınırlılıkları eklendi; sesli anlatımın yetişkinle paylaşımlı okumanın yerine geçmediği açıklandı.
 
 ## 1. Kod ve derleme
