@@ -66,3 +66,4 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Ebeveyn panelinde çocuk profili satırları ve günlük süre seçeneklerine yüksek kontrastlı Android TV D-pad odak çerçeveleri eklendi.
 - [x] Ana sayfadaki mini oyun kartlarında yinelenen iç içe odak hedefi kaldırıldı; kartın tıklanabilir alanı tek odak hedefi olarak bırakıldı.
 - [x] Ebeveyn doğrulama ekranına Android TV kumandasıyla kullanılabilen sayısal tuş takımı eklendi; dokunmatik klavye girişi de korundu. Gerçek kumanda testi son incelemede yapılacak.
+- [x] Ebeveyn doğrulamasındaki sayısal tuşların her biri görünür D-pad odak çerçevesi aldı; ebeveyn panelindeki ses ve TTS anahtarlarının bulunduğu satırlara da odak çerçevesi eklendi.
