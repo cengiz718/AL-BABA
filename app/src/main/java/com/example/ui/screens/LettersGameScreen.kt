@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -98,6 +99,7 @@ fun LettersGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onLetterMatched: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -106,6 +108,7 @@ fun LettersGameScreen(
     val scope = rememberCoroutineScope()
 
     var targetIndex by remember { mutableIntStateOf(0) }
+    var questionStartedAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
     val target = TurkishLetters[targetIndex]
 
     val choices = remember(targetIndex) {
@@ -129,11 +132,13 @@ fun LettersGameScreen(
     LaunchedEffect(targetIndex) {
         solved = false
         wrongLetter = null
+        questionStartedAt = SystemClock.elapsedRealtime()
         speakPrompt()
     }
 
     fun pick(card: LetterCard) {
         if (solved) return
+        onAnswerAttempt("letter_recognition", card.letter == target.letter, SystemClock.elapsedRealtime() - questionStartedAt)
         if (card.letter == target.letter) {
             solved = true
             wrongLetter = null
