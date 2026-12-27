@@ -76,3 +76,4 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Şekil oyunundaki renk/şekil mod seçicilerine görünür D-pad odak çerçevesi eklendi.
 - [x] Bilim deneylerinde yanlış cevap sonrası deneyle ilişkili kısa ipucu ekranda gösterilir ve sesli okunur; genel 'tekrar dene' mesajı yerine çocuğa düşünme yönü verir.
 - [x] Uzay/Bilim ekranında sekmeler, gezegen seçim kartları ve deney kartları için görünür D-pad odak çerçeveleri eklendi; gerçek kumanda ile gezinme/odak geri yükleme son incelemede doğrulanacak.
+- [x] Ana sayfa yaş grubu seçicisi, şekil oyun modu seçicisi ve uzay/bilim sekmeleri `focusGroup` ile gruplanarak D-pad odak dolaşımı düzenlendi; cihaz doğrulaması bekliyor.
