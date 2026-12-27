@@ -19,7 +19,8 @@ data class TopicQuestion(
     val correctIndex: Int,
     val praiseSpeech: String,
     val minAge: Int = 3,
-    val maxAge: Int = 10
+    val maxAge: Int = 10,
+    val difficulty: Int = 1
 )
 
 data class CurriculumTopic(
@@ -222,6 +223,20 @@ qs("Takım bir görevi nasıl başarır?","🤜🤛","İş birliği yaparak","Bi
 qs("Bir kahramanın önemli gücü hangisidir?","❤️","Cesaret ve merhamet","Başkalarını korkutmak","Kuralları çiğnemek","Güç başkalarına zarar vermek için kullanılmaz."))
 )
 
+internal fun adaptiveDifficultyLevels(ageLevel: AgeLevel, recommendedDifficulty: Int?): Set<Int> {
+    val ageDifficulty = when (ageLevel) {
+        AgeLevel.AGE_3_4 -> 1
+        AgeLevel.AGE_5_6 -> 2
+        AgeLevel.AGE_7_8 -> 3
+        AgeLevel.AGE_9_10 -> 4
+    }
+    val targetDifficulty = (recommendedDifficulty ?: ageDifficulty).coerceIn(
+        (ageDifficulty - 1).coerceAtLeast(1),
+        (ageDifficulty + 1).coerceAtMost(4)
+    )
+    return setOf(ageDifficulty, targetDifficulty)
+}
+
 private fun generateQuestionsForTopic(topicId:String):List<TopicQuestion> {
     val seeds=questionBank[topicId].orEmpty()
     return seeds.mapIndexed { index,item ->
@@ -235,7 +250,8 @@ private fun generateQuestionsForTopic(topicId:String):List<TopicQuestion> {
             correctIndex=options.indexOfFirst { it.second==item.answer },
             praiseSpeech="Aferin! " + item.explain,
             minAge = 3 + (index * 2),
-            maxAge = 4 + (index * 2)
+            maxAge = 4 + (index * 2),
+            difficulty = index + 1
         )
     }
 }
