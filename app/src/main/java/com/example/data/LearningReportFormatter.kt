@@ -41,6 +41,10 @@ object LearningReportFormatter {
                     "letter_recognition" -> "Harf Tanıma"
                     "seasonal_clothing" -> "Mevsim ve Giysi Seçimi"
                     "shadow_shape_recognition" -> "Gölge ve Şekil Tanıma"
+                    "science_ice" -> "Bilim: Buzun Erimesi"
+                    "science_magnet" -> "Bilim: Mıknatıslar"
+                    "science_plant" -> "Bilim: Bitki Çimlenmesi"
+                    "science_float" -> "Bilim: Yüzen ve Batan"
                     else -> CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
                 }
                 appendLine("- $skillTitle: %${insight.accuracyPercent} genel başarı, %${insight.recentAccuracyPercent} son yanıt başarısı, ${insight.attempts} deneme.")
@@ -50,7 +54,7 @@ object LearningReportFormatter {
         }
         appendLine()
         appendLine("Veri miktarı göstergesi, kayıt sayısına dayalı uygulama içi bir göstergedir; istatistiksel güven aralığı değildir.")
-        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma, harf tanıma, mevsim/giysi seçimi ve gölge/şekil tanıma etkinliklerinden hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
+        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma, harf tanıma, mevsim/giysi seçimi ve gölge/şekil tanıma ve dört bilim deneyi sonrasındaki bilgi sorularından hesaplanır; boyama ve ritim gibi serbest keşif etkinlikleri doğru/yanlış ölçümü sayılmaz.")
         appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
     }.trim()
 }
