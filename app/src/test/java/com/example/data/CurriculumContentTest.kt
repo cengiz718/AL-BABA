@@ -5,6 +5,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CurriculumContentTest {
+    @Test fun adaptiveDifficultyStaysWithinOneAgeBand() {
+        assertEquals(setOf(2), adaptiveDifficultyLevels(AgeLevel.AGE_5_6, null))
+        assertEquals(setOf(1, 2), adaptiveDifficultyLevels(AgeLevel.AGE_5_6, 1))
+        assertEquals(setOf(2, 3), adaptiveDifficultyLevels(AgeLevel.AGE_5_6, 4))
+        assertEquals(setOf(1, 2), adaptiveDifficultyLevels(AgeLevel.AGE_3_4, 4))
+        assertEquals(setOf(3, 4), adaptiveDifficultyLevels(AgeLevel.AGE_9_10, 1))
+    }
+
     @Test fun everyTopicHasUniqueQuestionsAndValidAnswers() {
         assertEquals(25, CurriculumTopics.size)
         CurriculumTopics.forEach { topic ->
@@ -15,6 +23,8 @@ class CurriculumContentTest {
                 assertEquals(question.options.size, question.options.map { it.second }.toSet().size)
                 assertTrue(question.minAge in 3..9)
                 assertEquals(question.minAge + 1, question.maxAge)
+                assertTrue(question.difficulty in 1..4)
+                assertEquals((question.minAge - 3) / 2 + 1, question.difficulty)
             }
             assertEquals(setOf(3, 5, 7, 9), topic.questions.map { it.minAge }.toSet())
         }
