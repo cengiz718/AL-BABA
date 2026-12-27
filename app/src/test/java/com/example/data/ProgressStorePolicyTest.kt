@@ -24,6 +24,12 @@ class ProgressStorePolicyTest {
         assertEquals("math_plus", normalizeSkillId("math_plus"))
     }
 
+    @Test fun profileNamesCannotInjectReportLinesOrStorageDelimiter() {
+        assertEquals("Ada Lin", sanitizeProfileName(" Ada\\n|Lin "))
+        assertEquals(24, sanitizeProfileName("abcdefghijklmnopqrstuvwxyz").length)
+        assertEquals("", sanitizeProfileName(" \\n "))
+    }
+
     @Test fun emptyHistoryUsesCurrentClock() {
         assertEquals(5_000L, nextUniqueAttemptTimestamp(5_000L, emptyList()))
     }
