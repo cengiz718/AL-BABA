@@ -231,7 +231,7 @@ private val additionalQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("İki arkadaş anlaşamazsa önce ne yapmalıdır?","💬","Sakin konuşup birbirini dinlemeli","Bağırmalı","Birbirini suçlamalı","Dinlemek anlaşmayı kolaylaştırır.")
     ),
     "time_country" to listOf(
-        qs("Bir haftada kaç gün vardır?","📅","7","5","10","Bir hafta yedi gündür."),
+        qs("Bir yılın ilk ayı hangisidir?","🗓️","Ocak","Aralık","Haziran","Takvimde yıl Ocak ayıyla başlar."),
         qs("Bir yılda kaç ay bulunur?","🗓️","12","10","7","Bir yıl on iki aydan oluşur."),
         qs("Türkiye'nin başkenti hangi şehirdir?","🇹🇷","Ankara","İstanbul","İzmir","Türkiye'nin başkenti Ankara'dır."),
         qs("Bir gün kaç saattir?","🕒","24","12","60","Bir gün yirmi dört saattir.")
@@ -410,7 +410,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
     "space_astronomy" to listOf(
         qs("Dünya'ya en yakın yıldız hangisidir?","☀️","Güneş","Kutup Yıldızı","Sirius","Güneş Dünya'ya en yakın yıldızdır."),
         qs("Astronotlar uzayda hangi aracı kullanabilir?","🚀","Uzay aracı","Denizaltı","Tren","Uzay araçları astronotları uzaya taşır."),
-        qs("Dünya'nın doğal uydusu hangisidir?","🌙","Ay","Mars","Güneş","Ay, Dünya'nın doğal uydusudur."),
+        qs("Ay, Dünya'nın çevresinde ne yapar?","🌙","Dolanır","Kendi ışığını üretir","Bir yıldız olur","Ay, Dünya'nın çevresinde dolanır."),
         qs("Gezegenler hangi gök cisminin çevresinde dolanır?","☀️","Bir yıldızın","Bir dağın","Bir bulutun","Güneş Sistemi'ndeki gezegenler Güneş'in çevresinde dolanır.")
     ),
     "science_experiments" to listOf(
@@ -438,7 +438,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("Bir hikâyede olayların geçtiği yere ne denir?","🏡","Mekân","Başlık","Nokta","Hikâyenin geçtiği yer mekândır.")
     ),
     "nature" to listOf(
-        qs("Arılar çiçeklerden ne toplar?","🐝","Nektar","Kum","Kar","Arılar çiçeklerden nektar ve polen toplar."),
+        qs("Arılar birçok bitkinin çoğalmasına hangi yolla yardım eder?","🌼","Tozlaşma","Gölgeleme","Toprağı dondurma","Arılar çiçekler arasında polen taşıyarak tozlaşmaya yardım eder."),
         qs("Bir ağacın gövdesi neye yardım eder?","🌳","Dallarını ve yapraklarını taşımaya","Bulutları hareket ettirmeye","Denizi ısıtmaya","Gövde ağacın dallarını taşır ve destek sağlar."),
         qs("Geri dönüşüm için kâğıt nereye atılmalıdır?","♻️","Kâğıt geri dönüşüm kutusuna","Yere","Suya","Kâğıt uygun geri dönüşüm kutusunda toplanmalıdır."),
         qs("Bir yaşam alanındaki canlı ve cansız çevre birlikte neyi oluşturur?","🌿","Ekosistemi","Takvimi","Müzik notasını","Canlılar ve çevreleri birlikte ekosistemi oluşturur.")
