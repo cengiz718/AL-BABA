@@ -37,6 +37,11 @@ data class StickerItem(
     val accentHex: Long
 )
 
+internal fun nextUniqueAttemptTimestamp(nowEpochMs: Long, previousAttempts: List<LearningAttempt>): Long {
+    val lastTimestamp = previousAttempts.maxOfOrNull { it.occurredAtEpochMs } ?: 0L
+    return nowEpochMs.coerceAtLeast(lastTimestamp + 1L)
+}
+
 data class PlayerProgress(
     val stars: Int = 0,
     val score: Int = 0,
@@ -158,8 +163,7 @@ class ProgressStore(context: Context) {
         val previousAttempts = loadAttempts()
         // SharedPreferences stores attempts in a Set; guarantee unique keys even when
         // two answers are recorded within the same millisecond.
-        val lastTimestamp = previousAttempts.maxOfOrNull { it.occurredAtEpochMs } ?: 0L
-        val recordedAt = System.currentTimeMillis().coerceAtLeast(lastTimestamp + 1L)
+        val recordedAt = nextUniqueAttemptTimestamp(System.currentTimeMillis(), previousAttempts)
         val updated = (previousAttempts + LearningAttempt(
             skillId = skillId,
             isCorrect = isCorrect,
