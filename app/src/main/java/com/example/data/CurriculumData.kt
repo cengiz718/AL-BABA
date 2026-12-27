@@ -112,7 +112,7 @@ qs("Oyuna katılmak isteyen arkadaşına ne dersin?","🧒","Birlikte oynayalım
 qs("Yaşlı biri yardım isterse ne yaparsın?","🧓","Güvenli biçimde yardım çağırırım","Görmezden gelirim","Uzaklaşırım","Yardım ederken güvenli davranırız."),
 qs("Arkadaşın başarılı olduğunda ne yaparsın?","🎉","Onu tebrik ederim","Alay ederim","Başarısını küçümserim","Başkalarının sevincini paylaşırız.")),
 "math_plus" to listOf(
-qs("8 + 5 işleminin sonucu kaçtır?","➕","13","12","14","Sekiz ile beşin toplamı on üçtür."),
+qs("2 + 1 kaç eder?","➕","3","2","4","İki nesneye bir nesne eklersek üç olur."),
 qs("17 sayısından 9 çıkarırsak kaç kalır?","➖","8","7","9","On yediden dokuz çıkarınca sekiz kalır."),
 qs("3, 6, 9, __ örüntüsünde sıradaki sayı nedir?","🔢","12","10","11","Her adımda üç ekleniyor."),
 qs("Sepette 4 elma, diğerinde 6 elma var. Toplam kaç elma?","🍎","10","9","11","Dört ile altının toplamı ondur.")),
@@ -231,7 +231,7 @@ private val additionalQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("İki arkadaş anlaşamazsa önce ne yapmalıdır?","💬","Sakin konuşup birbirini dinlemeli","Bağırmalı","Birbirini suçlamalı","Dinlemek anlaşmayı kolaylaştırır.")
     ),
     "time_country" to listOf(
-        qs("Bir yılın ilk ayı hangisidir?","🗓️","Ocak","Aralık","Haziran","Takvimde yıl Ocak ayıyla başlar."),
+        qs("Güneş battıktan sonra günün hangi bölümü gelir?","🌇","Akşam","Sabah","Öğle","Güneş battıktan sonra akşam olur."),
         qs("Bir yılda kaç ay bulunur?","🗓️","12","10","7","Bir yıl on iki aydan oluşur."),
         qs("Türkiye'nin başkenti hangi şehirdir?","🇹🇷","Ankara","İstanbul","İzmir","Türkiye'nin başkenti Ankara'dır."),
         qs("Bir gün kaç saattir?","🕒","24","12","60","Bir gün yirmi dört saattir.")
@@ -384,7 +384,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("Bir grup karar verirken nasıl davranmak gerekir?","👥","Herkesin fikrine sırayla kulak vermek","Sadece en yüksek sesle konuşanı seçmek","Kimseyi dinlememek","Sırayla konuşmak adil karar vermeye yardım eder.")
     ),
     "time_country" to listOf(
-        qs("Bir yılda hangi mevsimler sırayla yaşanır?","🌍","İlkbahar, yaz, sonbahar, kış","Pazartesi, salı, çarşamba","Sabah, öğle, gece","Bir yılda dört mevsim sırayla yaşanır."),
+        qs("Hava çok soğuk olduğunda hangi mevsim olabilir?","❄️","Kış","Yaz","İlkbahar","Kış mevsiminde hava genellikle soğur."),
         qs("Saat 3'ten bir saat sonra saat kaç olur?","🕒","4","2","5","Üçe bir saat ekleyince dört olur."),
         qs("Bir ayın gün sayısını öğrenmek için neye bakabiliriz?","📅","Takvime","Termometreye","Cetvele","Takvim ayların günlerini gösterir."),
         qs("Türkiye hangi kıtalar arasında yer alır?","🌉","Asya ve Avrupa","Afrika ve Amerika","Avustralya ve Antarktika","Türkiye topraklarının bir bölümü Asya'da, bir bölümü Avrupa'dadır.")
@@ -432,7 +432,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("Cömert kelimesinin zıttı hangisidir?","🎁","Cimri","Yardımsever","Paylaşımcı","Cömert ve cimri zıt anlamlıdır.")
     ),
     "language_story" to listOf(
-        qs("'Arı' kelimesi kaç hecedir?","🐝","2","1","3","A-rı iki hecedir."),
+        qs("Bir hikâyede neler olduğunu anlamak için ne yaparız?","📖","Dikkatle dinleriz","Bağırırız","Sayfaları koparırız","Hikâyeyi dinlemek olayları anlamamıza yardım eder."),
         qs("Bir sorunun sonuna hangi noktalama işareti konur?","❓","Soru işareti","Nokta","Virgül","Soru cümlelerinin sonuna soru işareti konur."),
         qs("'Kitaplık' kelimesi hangi sesle başlar?","📚","K sesiyle","M sesiyle","S sesiyle","Kitaplık kelimesinin ilk harfi K'dir."),
         qs("Bir hikâyede olayların geçtiği yere ne denir?","🏡","Mekân","Başlık","Nokta","Hikâyenin geçtiği yer mekândır.")
