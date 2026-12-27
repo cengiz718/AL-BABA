@@ -83,6 +83,7 @@ private data class ScienceExperiment(
     val result: String,
     val speech: String,
     val question: String,
+    val hint: String,
     val choices: List<String>,
     val correctChoice: Int
 )
@@ -97,10 +98,10 @@ private val SpaceList = listOf(
 )
 
 private val ExperimentList = listOf(
-    ScienceExperiment("ice", "Buzun Erimesi", "🧊", "Buz ısı aldığında eriyerek sıvı suya dönüşür.", "Buz ısı alıp eriyerek sıvı suya dönüştü!", "Buz ısı aldığında erir ve sıvı su olur!", "Buz ısı aldığında neye dönüşür?", listOf("Sıvı suya", "Kuma", "Taşa", "Havaya"), 0),
-    ScienceExperiment("magnet", "Mıknatıs", "🧲", "Mıknatıs demir ve çelik gibi bazı metalleri çeker.", "Mıknatıs demir çivileri ve ataçları çekti!", "Mıknatıs demir ve çelik gibi bazı metalleri çeker!", "Mıknatıs aşağıdakilerden hangisini çekebilir?", listOf("Tahta kaşık", "Demir çivi", "Kâğıt", "Plastik top"), 1),
-    ScienceExperiment("plant", "Bitki Çimlenmesi", "🌱", "Tohum uygun su, hava ve sıcaklık koşullarında filizlenir; bitki büyümek için ışığa da ihtiyaç duyar.", "Tohum uygun koşullarda filizlenmeye başladı!", "Tohum uygun su, hava ve sıcaklıkla filizlenir; bitki büyürken ışığa da ihtiyaç duyar!", "Bir tohumun filizlenmesine hangisi yardımcı olur?", listOf("Yeterli su", "Plastik boya", "Kum saati", "Oyuncak araba"), 0),
-    ScienceExperiment("float", "Yüzen ve Batan", "⛵", "Bir cismin suda yüzmesi veya batması; yoğunluğu ve cismin şekli gibi etkenlere bağlıdır.", "Tahta parça suyun üstünde yüzdü!", "Tahta parçası, sudan daha düşük ortalama yoğunluğa sahip olduğu için yüzer!", "Verilen deneyde hangisi suyun üstünde kaldı?", listOf("Demir bilye", "Tahta parçası", "Taş", "Metal anahtar"), 1)
+    ScienceExperiment("ice", "Buzun Erimesi", "🧊", "Buz ısı aldığında eriyerek sıvı suya dönüşür.", "Buz ısı alıp eriyerek sıvı suya dönüştü!", "Buz ısı aldığında erir ve sıvı su olur!", "Buz ısı aldığında neye dönüşür?", "Buzun ısı aldığını düşün. Katı hâlden sıvı hâle geçişi hatırla.", listOf("Sıvı suya", "Kuma", "Taşa", "Havaya"), 0),
+    ScienceExperiment("magnet", "Mıknatıs", "🧲", "Mıknatıs demir ve çelik gibi bazı metalleri çeker.", "Mıknatıs demir çivileri ve ataçları çekti!", "Mıknatıs demir ve çelik gibi bazı metalleri çeker!", "Mıknatıs aşağıdakilerden hangisini çekebilir?", "Demirden yapılmış küçük bir nesneyi düşün.", listOf("Tahta kaşık", "Demir çivi", "Kâğıt", "Plastik top"), 1),
+    ScienceExperiment("plant", "Bitki Çimlenmesi", "🌱", "Tohum uygun su, hava ve sıcaklık koşullarında filizlenir; bitki büyümek için ışığa da ihtiyaç duyar.", "Tohum uygun koşullarda filizlenmeye başladı!", "Tohum uygun su, hava ve sıcaklıkla filizlenir; bitki büyürken ışığa da ihtiyaç duyar!", "Bir tohumun filizlenmesine hangisi yardımcı olur?", "Tohumun filizlenmesi için su, hava ve uygun sıcaklığı hatırla.", listOf("Yeterli su", "Plastik boya", "Kum saati", "Oyuncak araba"), 0),
+    ScienceExperiment("float", "Yüzen ve Batan", "⛵", "Bir cismin suda yüzmesi veya batması; yoğunluğu ve cismin şekli gibi etkenlere bağlıdır.", "Tahta parça suyun üstünde yüzdü!", "Tahta parçası, sudan daha düşük ortalama yoğunluğa sahip olduğu için yüzer!", "Verilen deneyde hangisi suyun üstünde kaldı?", "Deneyde suyun üzerinde kalan tahta parçasını hatırla.", listOf("Demir bilye", "Tahta parçası", "Taş", "Metal anahtar"), 1)
 )
 
 @Composable
@@ -399,7 +400,7 @@ fun SpaceScienceGameScreen(
                                             soundManager.speak("Aferin! Doğru cevap.")
                                         } else {
                                             soundManager.playTap()
-                                            soundManager.speak("Bir daha düşün ve tekrar dene.")
+                                            soundManager.speak(activeExp.hint)
                                         }
                                     }
                                     .padding(horizontal = 12.dp, vertical = 7.dp),
@@ -421,6 +422,15 @@ fun SpaceScienceGameScreen(
                                     )
                                 }
                             }
+                        }
+                        if (selectedQuizAnswer >= 0 && !quizSolved) {
+                            Text(
+                                text = "İpucu: ${activeExp.hint}",
+                                color = CoralPrimary,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center
+                            )
                         }
                         if (quizSolved) Text("Harika! Bilgini doğru kullandın.", color = MeadowGreen, fontWeight = FontWeight.Bold)
                     }
