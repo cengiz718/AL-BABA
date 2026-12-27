@@ -50,7 +50,6 @@ import com.example.ui.theme.MeadowGreen
 import com.example.ui.theme.SkyBlue
 import com.example.ui.theme.SunnyTertiary
 import com.example.ui.theme.TealSecondary
-import kotlin.random.Random
 
 @Composable
 fun ParentPanelDialog(
@@ -68,8 +67,7 @@ fun ParentPanelDialog(
     onShareReport: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val a = remember { Random.nextInt(11, 19) }
-    val b = remember { Random.nextInt(6, 10) }
+    var gateQuestion by remember { mutableStateOf(ParentGateChallenge.create()) }
     var answerInput by remember { mutableStateOf("") }
     var unlocked by remember { mutableStateOf(false) }
     var wrongGate by remember { mutableStateOf(false) }
@@ -97,7 +95,7 @@ fun ParentPanelDialog(
                         color = InkSecondary
                     )
                     Text(
-                        text = "$a × $b = ?",
+                        text = "${gateQuestion.firstFactor} × ${gateQuestion.secondFactor} = ?",
                         style = MaterialTheme.typography.displayLarge.copy(fontSize = 32.sp),
                         color = CoralPrimary
                     )
@@ -427,10 +425,13 @@ fun ParentPanelDialog(
                 TactileButton(
                     text = "Giriş",
                     onClick = {
-                        if (answerInput.toIntOrNull() == a * b) {
+                        if (ParentGateChallenge.isCorrect(gateQuestion, answerInput.toIntOrNull())) {
                             unlocked = true
                         } else {
                             wrongGate = true
+                            // Yanlış yanıtta yeni soru üret ve önceki cevabı temizle.
+                            gateQuestion = ParentGateChallenge.create()
+                            answerInput = ""
                         }
                     },
                     color = TealSecondary,
