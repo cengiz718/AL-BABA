@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.CurriculumTopic
 import com.example.data.CurriculumTopics
 import com.example.data.DevelopmentDomain
-import com.example.data.MebDevelopmentDomains
+import com.example.data.DevelopmentDomains
 import com.example.data.PlayerProgress
 import com.example.ui.components.StarPill
 import com.example.ui.theme.CoralPrimary
@@ -207,7 +207,7 @@ fun CurriculumScreen(
             )
         }
 
-        items(MebDevelopmentDomains, key = { it.id }) { domain ->
+        items(DevelopmentDomains, key = { it.id }) { domain ->
             DomainCard(
                 domain = domain,
                 onClick = {
