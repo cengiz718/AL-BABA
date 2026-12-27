@@ -178,7 +178,7 @@ fun HomeScreen(
             }
         }
 
-        // Age Group Level Selector (3-4, 4-5, 5-6)
+        // Age Group Level Selector (3-4, 5-6, 7-8, 9-10)
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
