@@ -376,6 +376,159 @@ private val additionalQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
     )
 )
 
+private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
+    "kelile_dimme" to listOf(
+        qs("Arkadaşın oyuna katılamadığında ne yapabilirsin?","🤝","Ona uygun bir rol önerebilirim","Onu küçümserim","Oyunu bozmasını isterim","Herkesin katılabileceği bir yol aramak arkadaşlığı güçlendirir."),
+        qs("Bir işi başaramadığında en iyi sonraki adım nedir?","🧩","Yeniden deneyip yardım istemek","Her şeyi bırakmak","Başkalarını suçlamak","Denemek ve gerektiğinde yardım istemek öğrenmeyi destekler."),
+        qs("Bir arkadaşının fikri senden farklıysa ne yapmalısın?","💬","Neden böyle düşündüğünü dinlemeliyim","Sözünü kesmeliyim","Onunla alay etmeliyim","Farklı fikirleri dinlemek birlikte düşünmeyi sağlar."),
+        qs("Bir grup karar verirken nasıl davranmak gerekir?","👥","Herkesin fikrine sırayla kulak vermek","Sadece en yüksek sesle konuşanı seçmek","Kimseyi dinlememek","Sırayla konuşmak adil karar vermeye yardım eder.")
+    ),
+    "time_country" to listOf(
+        qs("Dört mevsimden sonra yıl içinde hangi döngü yeniden başlar?","🌍","Mevsimler yeniden başlar","Hafta biter ve kaybolur","Saat durur","Mevsimler yıl boyunca sırayla tekrar eder."),
+        qs("Saat 3'ten bir saat sonra saat kaç olur?","🕒","4","2","5","Üçe bir saat ekleyince dört olur."),
+        qs("Bir ayın gün sayısını öğrenmek için neye bakabiliriz?","📅","Takvime","Termometreye","Cetvele","Takvim ayların günlerini gösterir."),
+        qs("Türkiye hangi kıtalar arasında yer alır?","🌉","Asya ve Avrupa","Afrika ve Amerika","Avustralya ve Antarktika","Türkiye topraklarının bir bölümü Asya'da, bir bölümü Avrupa'dadır.")
+    ),
+    "values_education" to listOf(
+        qs("Sıranı beklemek hangi davranışı gösterir?","⏳","Sabır ve saygı","Kızgınlık","İsraf","Sıraya uymak başkalarının hakkına saygı göstermektir."),
+        qs("Ortak kullanılan oyuncağı bitirince ne yapmalısın?","🧸","Yerine bırakmalıyım","Saklamalıyım","Kırmalıyım","Ortak eşyaları düzenli bırakmak sorumluluktur."),
+        qs("Bir arkadaşın konuşurken hangi davranış uygundur?","👂","Onu dikkatle dinlemek","Başka yere bağırmak","Sözünü sürekli kesmek","Dikkatle dinlemek saygı gösterir."),
+        qs("Bir grup çalışmasında görevini tamamlayınca ne yapmalısın?","✅","Grubun ihtiyacını sorup destek olmalıyım","Herkesi bırakıp gitmeliyim","Başkalarının işini bozmalıyım","İş birliği ortak hedefe ulaşmayı kolaylaştırır.")
+    ),
+    "math_plus" to listOf(
+        qs("1 + 2 kaç eder?","➕","3","2","4","Bir ile iki toplam üç eder."),
+        qs("9 - 4 kaç eder?","➖","5","4","6","Dokuzdan dört çıkarınca beş kalır."),
+        qs("12 + 15 kaç eder?","🧮","27","26","28","On iki ile on beşin toplamı yirmi yedidir."),
+        qs("6 × 4 işleminin sonucu kaçtır?","✖️","24","20","18","Altı kere dört yirmi dört eder.")
+    ),
+    "seasons_weather" to listOf(
+        qs("Güneşli havada gözlerimizi parlak ışıktan korumak için ne kullanabiliriz?","🕶️","Güneş gözlüğü","Kalın eldiven","Atkı","Güneş gözlüğü parlak ışığı azaltmaya yardımcı olur."),
+        qs("Rüzgârlı havada uçurtma uçururken neye dikkat etmeliyiz?","🪁","Güvenli ve açık bir alan seçmeliyiz","Elektrik tellerine yaklaşmalıyız","Yola çıkmalıyız","Uçurtma elektrik tellerinden ve trafikten uzakta uçurulmalıdır."),
+        qs("Yağmurdan sonra gökyüzünde bazen ne görülebilir?","🌈","Gökkuşağı","Kutup ışığı her zaman","Kar tanesi","Güneş ışığı su damlalarında kırılıp gökkuşağı oluşturabilir."),
+        qs("Hava tahminini öğrenmek için hangi kaynağa bakabiliriz?","🌦️","Güvenilir hava durumu raporuna","Yemek tarifine","Müzik listesine","Hava durumu raporları beklenen koşulları bildirir.")
+    ),
+    "space_astronomy" to listOf(
+        qs("Dünya'ya en yakın yıldız hangisidir?","☀️","Güneş","Kutup Yıldızı","Sirius","Güneş Dünya'ya en yakın yıldızdır."),
+        qs("Astronotlar uzayda hangi aracı kullanabilir?","🚀","Uzay aracı","Denizaltı","Tren","Uzay araçları astronotları uzaya taşır."),
+        qs("Dünya'nın doğal uydusu hangisidir?","🌙","Ay","Mars","Güneş","Ay, Dünya'nın doğal uydusudur."),
+        qs("Gezegenler hangi gök cisminin çevresinde dolanır?","☀️","Bir yıldızın","Bir dağın","Bir bulutun","Güneş Sistemi'ndeki gezegenler Güneş'in çevresinde dolanır.")
+    ),
+    "science_experiments" to listOf(
+        qs("Buz ısındığında önce ne olur?","🧊","Erimeye başlar","Taşa dönüşür","Metal olur","Buz ısı aldığında erir."),
+        qs("Mıknatıs hangi nesneyi çekebilir?","🧲","Demir ataç","Tahta blok","Plastik bardak","Mıknatıs demir gibi bazı metalleri çeker."),
+        qs("Bir bitkinin yaprakları çoğunlukla hangi işi yapar?","🍃","Işıkla besin üretmeye yardım eder","Toprağı kazar","Suyu taş gibi dondurur","Yapraklar fotosentezde görev alır."),
+        qs("Bir cismin suda yüzmesini etkileyen önemli özellik hangisidir?","⛵","Yoğunluğu","Rengi","Kokusu","Yüzme ve batma cismin yoğunluğu ve şekli gibi özelliklerle ilişkilidir.")
+    ),
+    "islamic_values" to listOf(
+        qs("Bir iyilik yaptığında nasıl davranmak güzeldir?","🤲","Karşılık beklemeden yardım etmek","Övünmek için anlatmak","Başkalarını küçümsemek","İyilik ve samimiyet güzel davranışlardır."),
+        qs("Yemekten önce ve sonra hangi alışkanlık önemlidir?","🧼","Ellerini temizlemek","Ellerini boyamak","Yiyecekleri yere atmak","Temizlik sağlığımızı korumaya yardımcı olur."),
+        qs("Bir canlıya zarar vermeden davranmak hangi değeri gösterir?","🐦","Merhamet","Kibir","İsraf","Canlılara şefkatle yaklaşmak merhametli davranıştır."),
+        qs("Bir hata yaptığında doğru davranış hangisidir?","💛","Hatasını kabul edip telafi etmek","Hatasını başkasına yüklemek","Gerçeği saklamak","Sorumluluk almak ve telafi etmek güveni güçlendirir.")
+    ),
+    "opposites" to listOf(
+        qs("Islak kelimesinin zıttı hangisidir?","💧","Kuru","Nemli","Serin","Islak ve kuru zıt anlamlıdır."),
+        qs("Erken kelimesinin zıttı nedir?","⏰","Geç","Önce","Çabuk","Erken ve geç zıt anlamlıdır."),
+        qs("Ağır bir çantanın karşıtı nasıl bir çantadır?","🎒","Hafif","Büyük","Uzun","Ağır ve hafif zıt anlamlıdır."),
+        qs("Cömert kelimesinin zıttı hangisidir?","🎁","Cimri","Yardımsever","Paylaşımcı","Cömert ve cimri zıt anlamlıdır.")
+    ),
+    "language_story" to listOf(
+        qs("'Arı' kelimesi kaç hecedir?","🐝","2","1","3","A-rı iki hecedir."),
+        qs("Bir sorunun sonuna hangi noktalama işareti konur?","❓","Soru işareti","Nokta","Virgül","Soru cümlelerinin sonuna soru işareti konur."),
+        qs("'Kitaplık' kelimesi hangi sesle başlar?","📚","K sesiyle","M sesiyle","S sesiyle","Kitaplık kelimesinin ilk harfi K'dir."),
+        qs("Bir hikâyede olayların geçtiği yere ne denir?","🏡","Mekân","Başlık","Nokta","Hikâyenin geçtiği yer mekândır.")
+    ),
+    "nature" to listOf(
+        qs("Arılar çiçeklerden ne toplar?","🐝","Nektar","Kum","Kar","Arılar çiçeklerden nektar ve polen toplar."),
+        qs("Bir ağacın gövdesi neye yardım eder?","🌳","Dallarını ve yapraklarını taşımaya","Bulutları hareket ettirmeye","Denizi ısıtmaya","Gövde ağacın dallarını taşır ve destek sağlar."),
+        qs("Geri dönüşüm için kâğıt nereye atılmalıdır?","♻️","Kâğıt geri dönüşüm kutusuna","Yere","Suya","Kâğıt uygun geri dönüşüm kutusunda toplanmalıdır."),
+        qs("Bir yaşam alanındaki canlı ve cansız çevre birlikte neyi oluşturur?","🌿","Ekosistemi","Takvimi","Müzik notasını","Canlılar ve çevreleri birlikte ekosistemi oluşturur.")
+    ),
+    "emotions" to listOf(
+        qs("Yeni bir şey denemeden önce heyecan hissetmek normal midir?","🌟","Evet, farklı duygular yaşayabiliriz","Hayır, hiç duygu olmamalı","Sadece kızmalıyız","Yeni durumlarda heyecan veya kaygı hissetmek doğaldır."),
+        qs("Arkadaşın seninle oyuncağını paylaşmadığında ne yapabilirsin?","🗣️","Duygumu sakin sözlerle anlatabilirim","Oyuncağını zorla alırım","Ona bağırırım","Duyguları sakin biçimde ifade etmek iletişimi güçlendirir."),
+        qs("Çok öfkelendiğinde güvenli bir sakinleşme yolu hangisidir?","🌬️","Biraz durup yavaş nefes almak","Eşya fırlatmak","Birini itmek","Durmak ve nefes almak sakinleşmeye yardım edebilir."),
+        qs("Bir arkadaşının başarısını görünce ne hissedip ne yapabilirsin?","🎉","Sevinip onu tebrik edebilirim","Başarısını küçümserim","Oyunu bozarım","Başkalarının sevincini paylaşmak empatiyi destekler.")
+    ),
+    "self_care" to listOf(
+        qs("Dişlerini fırçalarken hangi araç kullanılır?","🪥","Diş fırçası","Saç tarağı","Ayakkabı fırçası","Diş fırçası ağız bakımında kullanılır."),
+        qs("Yabancı biri seni bir yere çağırırsa ne yapmalısın?","🛡️","Gitmeden önce güvendiğim yetişkine haber vermeliyim","Tek başıma gitmeliyim","Kimseye söylememeliyim","Çocuklar tanımadıkları kişilerle bir yere gitmemeli ve güvendikleri yetişkine haber vermelidir."),
+        qs("Öksürürken ağzımızı nasıl kapatmalıyız?","🤧","Dirseğimizin iç kısmıyla","Elimizi başkasına uzatarak","Hiç kapatmadan","Dirseğin iç kısmı damlacıkların yayılmasını azaltmaya yardımcı olur."),
+        qs("Yeterince uyumak hangi konuda yardımcı olur?","😴","Dinlenme ve öğrenmeye","Ayakkabı büyümesine","Havanın değişmesine","Uyku bedenin dinlenmesine ve öğrenmenin desteklenmesine yardım eder.")
+    ),
+    "values" to listOf(
+        qs("Yaya ışığı kırmızıysa ne yapmalıyız?","🚦","Durup yeşil ışığı beklemeliyiz","Hemen koşmalıyız","Gözümüzü kapatmalıyız","Yaya ışığında kırmızı durmayı belirtir."),
+        qs("Doğada gördüğümüz çöpleri ne yapmalıyız?","🌳","Uygun çöp kutusuna atmalıyız","Dere yatağına bırakmalıyız","Bitkilerin arasına saklamalıyız","Çevreyi temiz tutmak ortak sorumluluğumuzdur."),
+        qs("Bir kitabı ödünç aldığında nasıl korursun?","📖","Temiz tutup zamanında geri veririm","Sayfalarını koparırım","Üzerine su dökerim","Ödünç eşyaları özenli kullanıp geri vermeliyiz."),
+        qs("Elektrik kullanmadığımız odadan çıkarken ne yapabiliriz?","💡","Işığı kapatabiliriz","Bütün ışıkları açabiliriz","Pencereyi kapatmalıyız","Gereksiz ışıkları kapatmak enerji tasarrufu sağlar.")
+    ),
+    "art_craft" to listOf(
+        qs("Bir resimde açık mavi elde etmek için hangi rengi beyazla karıştırabiliriz?","🎨","Mavi","Kırmızı","Siyah","Maviye beyaz eklemek daha açık bir mavi tonu oluşturur."),
+        qs("Kilden küçük parçaları birleştirmek hangi hareketi çalıştırır?","👐","Parmaklarla şekillendirmeyi","Sadece koşmayı","Sadece dinlemeyi","Küçük parçaları birleştirmek el ve parmak kontrolünü çalıştırır."),
+        qs("Bir ritimde sesler düzenli aralıklarla tekrarlanıyorsa buna ne denir?","🥁","Ritim","Gölge","Koku","Ritim seslerin düzenli tekrarına dayanır."),
+        qs("Bir hikâyeyi beden hareketleriyle canlandırmak hangi etkinliktir?","🎭","Drama","Uyku","Ölçme","Drama bir olayı veya karakteri canlandırarak anlatmayı içerir.")
+    ),
+    "english" to listOf(
+        qs("'One' sayısı Türkçede kaçtır?","1️⃣","Bir","İki","Üç","One, bir demektir."),
+        qs("'Red' hangi renktir?","🔴","Kırmızı","Mavi","Yeşil","Red, kırmızı demektir."),
+        qs("'Bird' kelimesi hangi hayvandır?","🐦","Kuş","Balık","Kedi","Bird, kuş demektir."),
+        qs("'Please' kelimesi hangi nazik ifadeyi anlatır?","🙏","Lütfen","Hoşça kal","Günaydın","Please, lütfen demektir.")
+    ),
+    "shapes_3d" to listOf(
+        qs("Dört eşit kenarı olan düz şekil hangisidir?","🟦","Kare","Üçgen","Daire","Karenin dört eşit kenarı vardır."),
+        qs("Bir dikdörtgenin kaç köşesi vardır?","▭","4","3","5","Dikdörtgenin dört köşesi vardır."),
+        qs("Bir küpün ayrıtları hangi şekildedir?","🎲","Doğru parçaları","Daireler","Eğri çizgiler","Küpün ayrıtları doğru parçalarıdır."),
+        qs("Bir piramidin yüzleri hangi şekillerden oluşabilir?","🔺","Üçgen ve taban çokgeni","Sadece daire","Sadece küre","Piramidin üçgen yan yüzleri ve çokgen tabanı vardır.")
+    ),
+    "animals_feed" to listOf(
+        qs("Kelebekler hangi canlı grubundadır?","🦋","Böcekler","Balıklar","Memeliler","Kelebekler böcekler grubundadır."),
+        qs("Tavşanlar hangi besini sever?","🥕","Havuç ve çeşitli bitkiler","Taş","Plastik","Tavşanlar otçul beslenir; sebze ve ot yerler."),
+        qs("Yarasalar hangi özelliğiyle bilinir?","🦇","Uçabilen memelilerdir","Balıktırlar","Bitkidirler","Yarasalar uçabilen memelilerdir."),
+        qs("Bir hayvana yaklaşmadan önce ne yapmak güvenlidir?","🐾","Sahibinden izin alıp sakin yaklaşmak","Aniden bağırmak","Kuyruğunu çekmek","Hayvanlara sakin ve saygılı yaklaşmak güvenlidir.")
+    ),
+    "number_balloons" to listOf(
+        qs("2 + 2 kaç eder?","🎈","4","3","5","İki ile ikinin toplamı dörttür."),
+        qs("10 sayısından hemen önce hangi sayı gelir?","🔢","9","8","11","Ondan önce dokuz gelir."),
+        qs("25 sayısında kaç onluk vardır?","🔟","2","5","25","Yirmi beş sayısında iki onluk ve beş birlik vardır."),
+        qs("7 × 3 işlemi kaç eder?","✖️","21","18","24","Yedi kere üç yirmi bir eder.")
+    ),
+    "shadow_game" to listOf(
+        qs("Gölgenin oluşması için hangileri gerekir?","🔦","Işık ve ışığı engelleyen cisim","Sadece ses","Sadece rüzgâr","Gölge ışık bir cisim tarafından engellendiğinde oluşur."),
+        qs("Güneş gölgesi gün içinde neden yer değiştirir?","☀️","Dünya'nın dönmesi nedeniyle Güneş'in gökyüzündeki görünür konumu değişir","Ağaçların yürümesi nedeniyle","Bulutların rengi nedeniyle","Dünya'nın dönüşü Güneş'in görünür konumunu değiştirir."),
+        qs("Saydam bir nesne ışığın çoğunu nasıl geçirir?","🪟","İçinden geçirir","Tamamen durdurur","Sese dönüştürür","Saydam nesneler ışığın çoğunu geçirir."),
+        qs("Bir cismin gölgesi hangi durumda daha keskin olabilir?","🔦","Işık kaynağı küçük ve belirgin olduğunda","Ortam tamamen karanlıkken","Işık her yönden dağınık geldiğinde","Küçük ve belirgin ışık kaynakları daha keskin gölge oluşturabilir.")
+    ),
+    "odd_one" to listOf(
+        qs("Kare, dikdörtgen, üçgen, elma: farklı olan hangisi?","🍎","Elma","Kare","Üçgen","Elma bir meyvedir; diğerleri geometrik şekildir."),
+        qs("Mart, Nisan, Mayıs, cuma: farklı olan hangisi?","📅","Cuma","Mart","Mayıs","Cuma haftanın günüdür; diğerleri aylardır."),
+        qs("Kaşık, tabak, bardak, bisiklet: farklı olan hangisi?","🚲","Bisiklet","Kaşık","Bardak","Bisiklet taşıttır; diğerleri sofra eşyasıdır."),
+        qs("Balina, yunus, köpek, fok: farklı olan hangisi?","🐶","Köpek","Balina","Yunus","Köpek karada yaşayan bir memelidir; diğerleri suyla ilişkilidir.")
+    ),
+    "letters_abc" to listOf(
+        qs("'Ceviz' kelimesi hangi harfle başlar?","🥜","C","Ç","S","Ceviz kelimesinin ilk harfi C'dir."),
+        qs("'Üzüm' kelimesi hangi harfle başlar?","🍇","Ü","U","Ö","Üzüm kelimesinin ilk harfi Ü'dür."),
+        qs("'Dağ' kelimesinin sonunda hangi harf vardır?","⛰️","Ğ","G","D","Dağ kelimesi ğ harfiyle biter."),
+        qs("'Muz' kelimesi kaç hecedir?","🍌","1","2","3","Muz tek hecelidir.")
+    ),
+    "memory_cards" to listOf(
+        qs("Bir resmi kısa süre gördükten sonra hatırlamaya ne denir?","🧠","Hafıza","Gölge","Ritim","Hafıza gördüklerimizi ve öğrendiklerimizi hatırlamamıza yardım eder."),
+        qs("Bir dizide ilk ve son öğeyi hatırlamak hangi beceriyi çalıştırır?","🔢","Sıralı hatırlama","Boyama","Denge","Sıralı hatırlama bilgileri düzen içinde tutmayı gerektirir."),
+        qs("Aynı iki resmi bulduğunda hangi işlem yapılır?","🃏","Eşleştirme","Çıkarma","Ölçme","Aynı resimleri bulmak eşleştirme becerisidir."),
+        qs("Bir kartı çevirmeden önce nerede olduğunu aklında tutmak neye örnektir?","🧠","Görsel hafıza","Tat alma","Koku alma","Görsel hafıza gördüğümüz konumları hatırlamaya yardım eder.")
+    ),
+    "pattern_logic" to listOf(
+        qs("2, 4, 6, 8, __ dizisinde sıradaki sayı nedir?","🔢","10","9","12","Sayılar ikişer artar."),
+        qs("▲ ● ▲ ● __ örüntüsünde sırada ne gelir?","🔺","Üçgen","Daire","Kare","Üçgen ve daire sırayla tekrar eder."),
+        qs("1, 2, 4, 7, __ dizisinde artışlar 1, 2, 3 şeklindedir. Sıradaki sayı nedir?","🧩","11","10","12","Sıradaki adımda dört eklenir ve on bir olur."),
+        qs("3, 6, 12, 24, __ örüntüsünü tamamla.","🔢","48","36","30","Her sayı bir öncekinin iki katıdır.")
+    ),
+    "hero_wolf" to listOf(
+        qs("Bir arkadaşın kaybolduğunu söylerse ne yapmalısın?","🧭","Güvenli bir yetişkinden yardım istemeliyim","Onu tek başına göndermeliyim","Saklanmalıyım","Kaybolma durumunda güvenilir yetişkinden yardım istemek önemlidir."),
+        qs("Bir ekipte herkesin fikri neden dinlenmelidir?","👥","Daha iyi çözümler bulmak için","Kimse konuşmasın diye","Sadece yarışmak için","Farklı fikirler çözüm bulmaya yardımcı olabilir."),
+        qs("Cesaret, tehlikeli bir şeyi denemek midir?","🛡️","Hayır, güvenli ve doğru olanı yapmaktır","Evet, her riski almak demektir","Kuralları unutmak demektir","Cesaret güvenli ve sorumlu davranmayı da içerir."),
+        qs("Bir arkadaşın hata yaptığında kahramanca davranış hangisidir?","❤️","Onu incitmeden doğruyu bulmasına yardım etmek","Onunla alay etmek","Hatasını herkese duyurmak","Nazik destek arkadaşlığın parçasıdır.")
+    )
+)
+
 internal fun adaptiveDifficultyLevels(ageLevel: AgeLevel, recommendedDifficulty: Int?): Set<Int> {
     val ageDifficulty = when (ageLevel) {
         AgeLevel.AGE_3_4 -> 1
@@ -400,7 +553,7 @@ internal fun selectAdaptiveQuestions(
 }
 
 private fun generateQuestionsForTopic(topicId:String):List<TopicQuestion> {
-    val seeds=questionBank[topicId].orEmpty() + additionalQuestionBank[topicId].orEmpty()
+    val seeds=questionBank[topicId].orEmpty() + additionalQuestionBank[topicId].orEmpty() + extendedQuestionBank[topicId].orEmpty()
     return seeds.mapIndexed { index,item ->
         val options=(listOf(item.answer)+item.wrong).map { label -> (if(label==item.answer) "⭐" else "🔎") to label }
             .shuffled(Random(topicId.hashCode().toLong()+index))
