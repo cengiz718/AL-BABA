@@ -9,8 +9,8 @@
 
 ## Font lisansları
 
-- **Fredoka**: SIL Open Font License 1.1. Lisans metni `licenses/Fredoka-OFL.txt` dosyasındadır. Kaynak aile metaverisi: https://github.com/google/fonts/tree/main/ofl/fredoka
-- **Nunito**: SIL Open Font License 1.1. Lisans metni `licenses/Nunito-OFL.txt` dosyasındadır. Kaynak lisans metni: https://github.com/googlefonts/nunito/blob/main/OFL.txt
+- **Fredoka**: SIL Open Font License 1.1. Lisans metni `licenses/Fredoka-OFL.txt` dosyasındadır ve APK'ya `res/raw/fredoka_ofl.txt` olarak paketlenir. Kaynak aile metaverisi: https://github.com/google/fonts/tree/main/ofl/fredoka
+- **Nunito**: SIL Open Font License 1.1. Lisans metni `licenses/Nunito-OFL.txt` dosyasındadır ve APK'ya `res/raw/nunito_ofl.txt` olarak paketlenir. Kaynak lisans metni: https://github.com/googlefonts/nunito/blob/main/OFL.txt
 
 Bu lisanslar fontların uygulama içinde dağıtımına izin verir; font dosyaları tek başına satılamaz ve lisans/atıf bildirimi korunmalıdır. Depodaki mevcut TTF ikililerinin upstream sürüm hash'i ayrıca eşleştirilmemiştir.
 
