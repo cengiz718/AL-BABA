@@ -169,7 +169,12 @@ private fun KucukKasifApp(context: ComponentActivity) {
             if (currentScreen != AppScreen.HOME) currentScreen = AppScreen.HOME
             // The limit dialog is temporarily replaced by parent settings/confirmation.
             // Re-open it when those dialogs close unless the parent raises the limit.
-            showDailyLimitDialog = !showSettingsDialog && !showResetConfirm
+            showDailyLimitDialog = DailyUsagePolicy.shouldShowLimitDialog(
+                usedMinutes = progress.dailyUsedMinutes,
+                limitMinutes = progress.dailyLimitMinutes,
+                parentSettingsOpen = showSettingsDialog,
+                resetConfirmationOpen = showResetConfirm
+            )
         }
     }
 
