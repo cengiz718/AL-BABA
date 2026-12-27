@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,6 +45,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -213,7 +215,15 @@ private fun KucukKasifApp(context: ComponentActivity) {
                 ) {
                     navItems.forEach { item ->
                         val selected = currentScreen == item.screen
+                        var navFocused by remember(item.screen) { mutableStateOf(false) }
                         NavigationBarItem(
+                            modifier = Modifier
+                                .onFocusChanged { navFocused = it.isFocused }
+                                .border(
+                                    width = if (navFocused) 4.dp else 0.dp,
+                                    color = BerryPurple,
+                                    shape = RoundedCornerShape(14.dp)
+                                ),
                             selected = selected,
                             onClick = {
                                 soundManager.playTap()
