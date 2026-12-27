@@ -283,6 +283,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordAnimalFed()
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
