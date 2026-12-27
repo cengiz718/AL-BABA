@@ -212,7 +212,7 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
         synchronized(audioPlaybackLock) {
             var audioTrack: AudioTrack? = null
             try {
-                audioTrack = AudioTrack.Builder()
+                val createdAudioTrack = AudioTrack.Builder()
                     .setAudioAttributes(
                         AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_GAME)
@@ -229,8 +229,9 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
                     .setBufferSizeInBytes(buffer.size * 2)
                     .setTransferMode(AudioTrack.MODE_STATIC)
                     .build()
-                audioTrack.write(buffer, 0, buffer.size)
-                audioTrack.play()
+                audioTrack = createdAudioTrack
+                createdAudioTrack.write(buffer, 0, buffer.size)
+                createdAudioTrack.play()
                 Thread.sleep(durationMs.toLong() + 30L)
             } catch (_: InterruptedException) {
                 Thread.currentThread().interrupt()
