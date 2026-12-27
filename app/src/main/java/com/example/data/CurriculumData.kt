@@ -384,7 +384,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("Bir grup karar verirken nasıl davranmak gerekir?","👥","Herkesin fikrine sırayla kulak vermek","Sadece en yüksek sesle konuşanı seçmek","Kimseyi dinlememek","Sırayla konuşmak adil karar vermeye yardım eder.")
     ),
     "time_country" to listOf(
-        qs("Dört mevsimden sonra yıl içinde hangi döngü yeniden başlar?","🌍","Mevsimler yeniden başlar","Hafta biter ve kaybolur","Saat durur","Mevsimler yıl boyunca sırayla tekrar eder."),
+        qs("Bir yılda hangi mevsimler sırayla yaşanır?","🌍","İlkbahar, yaz, sonbahar, kış","Pazartesi, salı, çarşamba","Sabah, öğle, gece","Bir yılda dört mevsim sırayla yaşanır."),
         qs("Saat 3'ten bir saat sonra saat kaç olur?","🕒","4","2","5","Üçe bir saat ekleyince dört olur."),
         qs("Bir ayın gün sayısını öğrenmek için neye bakabiliriz?","📅","Takvime","Termometreye","Cetvele","Takvim ayların günlerini gösterir."),
         qs("Türkiye hangi kıtalar arasında yer alır?","🌉","Asya ve Avrupa","Afrika ve Amerika","Avustralya ve Antarktika","Türkiye topraklarının bir bölümü Asya'da, bir bölümü Avrupa'dadır.")
@@ -408,7 +408,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("Hava tahminini öğrenmek için hangi kaynağa bakabiliriz?","🌦️","Güvenilir hava durumu raporuna","Yemek tarifine","Müzik listesine","Hava durumu raporları beklenen koşulları bildirir.")
     ),
     "space_astronomy" to listOf(
-        qs("Dünya'ya en yakın yıldız hangisidir?","☀️","Güneş","Kutup Yıldızı","Sirius","Güneş Dünya'ya en yakın yıldızdır."),
+        qs("Gündüz gökyüzünü aydınlatan yıldız hangisidir?","☀️","Güneş","Ay","Mars","Güneş gündüz çevremizi aydınlatır."),
         qs("Astronotlar uzayda hangi aracı kullanabilir?","🚀","Uzay aracı","Denizaltı","Tren","Uzay araçları astronotları uzaya taşır."),
         qs("Ay, Dünya'nın çevresinde ne yapar?","🌙","Dolanır","Kendi ışığını üretir","Bir yıldız olur","Ay, Dünya'nın çevresinde dolanır."),
         qs("Gezegenler hangi gök cisminin çevresinde dolanır?","☀️","Bir yıldızın","Bir dağın","Bir bulutun","Güneş Sistemi'ndeki gezegenler Güneş'in çevresinde dolanır.")
@@ -438,7 +438,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("Bir hikâyede olayların geçtiği yere ne denir?","🏡","Mekân","Başlık","Nokta","Hikâyenin geçtiği yer mekândır.")
     ),
     "nature" to listOf(
-        qs("Arılar birçok bitkinin çoğalmasına hangi yolla yardım eder?","🌼","Tozlaşma","Gölgeleme","Toprağı dondurma","Arılar çiçekler arasında polen taşıyarak tozlaşmaya yardım eder."),
+        qs("Ağaçların yaprakları çoğunlukla hangi renktir?","🌳","Yeşil","Mavi","Mor","Birçok ağacın yaprakları yeşildir."),
         qs("Bir ağacın gövdesi neye yardım eder?","🌳","Dallarını ve yapraklarını taşımaya","Bulutları hareket ettirmeye","Denizi ısıtmaya","Gövde ağacın dallarını taşır ve destek sağlar."),
         qs("Geri dönüşüm için kâğıt nereye atılmalıdır?","♻️","Kâğıt geri dönüşüm kutusuna","Yere","Suya","Kâğıt uygun geri dönüşüm kutusunda toplanmalıdır."),
         qs("Bir yaşam alanındaki canlı ve cansız çevre birlikte neyi oluşturur?","🌿","Ekosistemi","Takvimi","Müzik notasını","Canlılar ve çevreleri birlikte ekosistemi oluşturur.")
@@ -480,7 +480,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("Bir piramidin yüzleri hangi şekillerden oluşabilir?","🔺","Üçgen ve taban çokgeni","Sadece daire","Sadece küre","Piramidin üçgen yan yüzleri ve çokgen tabanı vardır.")
     ),
     "animals_feed" to listOf(
-        qs("Kelebekler hangi canlı grubundadır?","🦋","Böcekler","Balıklar","Memeliler","Kelebekler böcekler grubundadır."),
+        qs("Kelebek hangi organını kullanarak uçar?","🦋","Kanatlarını","Yüzgeçlerini","Tekerleklerini","Kelebekler kanatlarıyla uçar."),
         qs("Tavşanlar hangi besini sever?","🥕","Havuç ve çeşitli bitkiler","Taş","Plastik","Tavşanlar otçul beslenir; sebze ve ot yerler."),
         qs("Yarasalar hangi özelliğiyle bilinir?","🦇","Uçabilen memelilerdir","Balıktırlar","Bitkidirler","Yarasalar uçabilen memelilerdir."),
         qs("Bir hayvana yaklaşmadan önce ne yapmak güvenlidir?","🐾","Sahibinden izin alıp sakin yaklaşmak","Aniden bağırmak","Kuyruğunu çekmek","Hayvanlara sakin ve saygılı yaklaşmak güvenlidir.")
@@ -492,7 +492,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("7 × 3 işlemi kaç eder?","✖️","21","18","24","Yedi kere üç yirmi bir eder.")
     ),
     "shadow_game" to listOf(
-        qs("Gölgenin oluşması için hangileri gerekir?","🔦","Işık ve ışığı engelleyen cisim","Sadece ses","Sadece rüzgâr","Gölge ışık bir cisim tarafından engellendiğinde oluşur."),
+        qs("Gölgeyi görebilmek için hangisi gerekir?","🔦","Işık","Müzik","Koku","Gölge, ışık bir cisim tarafından engellendiğinde oluşur."),
         qs("Güneş gölgesi gün içinde neden yer değiştirir?","☀️","Dünya'nın dönmesi nedeniyle Güneş'in gökyüzündeki görünür konumu değişir","Ağaçların yürümesi nedeniyle","Bulutların rengi nedeniyle","Dünya'nın dönüşü Güneş'in görünür konumunu değiştirir."),
         qs("Saydam bir nesne ışığın çoğunu nasıl geçirir?","🪟","İçinden geçirir","Tamamen durdurur","Sese dönüştürür","Saydam nesneler ışığın çoğunu geçirir."),
         qs("Bir cismin gölgesi hangi durumda daha keskin olabilir?","🔦","Işık kaynağı küçük ve belirgin olduğunda","Ortam tamamen karanlıkken","Işık her yönden dağınık geldiğinde","Küçük ve belirgin ışık kaynakları daha keskin gölge oluşturabilir.")
@@ -510,13 +510,13 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("'Muz' kelimesi kaç hecedir?","🍌","1","2","3","Muz tek hecelidir.")
     ),
     "memory_cards" to listOf(
-        qs("Bir resmi kısa süre gördükten sonra hatırlamaya ne denir?","🧠","Hafıza","Gölge","Ritim","Hafıza gördüklerimizi ve öğrendiklerimizi hatırlamamıza yardım eder."),
+        qs("İki aynı resmi bulduğunda ne yaparsın?","🃏","Eşleştiririm","Saklarım","Karalarım","Aynı resimleri bulunca eşleştiririz."),
         qs("Bir dizide ilk ve son öğeyi hatırlamak hangi beceriyi çalıştırır?","🔢","Sıralı hatırlama","Boyama","Denge","Sıralı hatırlama bilgileri düzen içinde tutmayı gerektirir."),
         qs("Aynı iki resmi bulduğunda hangi işlem yapılır?","🃏","Eşleştirme","Çıkarma","Ölçme","Aynı resimleri bulmak eşleştirme becerisidir."),
         qs("Bir kartı çevirmeden önce nerede olduğunu aklında tutmak neye örnektir?","🧠","Görsel hafıza","Tat alma","Koku alma","Görsel hafıza gördüğümüz konumları hatırlamaya yardım eder.")
     ),
     "pattern_logic" to listOf(
-        qs("2, 4, 6, 8, __ dizisinde sıradaki sayı nedir?","🔢","10","9","12","Sayılar ikişer artar."),
+        qs("⭐ 🌙 ⭐ 🌙 __ örüntüsünde sırada ne gelir?","🧩","⭐","🌙","🔺","Yıldız ve ay sırayla tekrar eder; sırada yıldız vardır."),
         qs("▲ ● ▲ ● __ örüntüsünde sırada ne gelir?","🔺","Üçgen","Daire","Kare","Üçgen ve daire sırayla tekrar eder."),
         qs("1, 2, 4, 7, __ dizisinde artışlar 1, 2, 3 şeklindedir. Sıradaki sayı nedir?","🧩","11","10","12","Sıradaki adımda dört eklenir ve on bir olur."),
         qs("3, 6, 12, 24, __ örüntüsünü tamamla.","🔢","48","36","30","Her sayı bir öncekinin iki katıdır.")
