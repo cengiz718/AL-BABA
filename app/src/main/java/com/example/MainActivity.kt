@@ -138,6 +138,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showResetConfirm by remember { mutableStateOf(false) }
     var showDailyLimitDialog by remember { mutableStateOf(false) }
+    var limitSettingsButtonFocused by remember { mutableStateOf(false) }
     var isAppForeground by remember { mutableStateOf(true) }
     val lifecycleOwner = LocalLifecycleOwner.current
 
@@ -592,10 +593,19 @@ private fun KucukKasifApp(context: ComponentActivity) {
                 Text("Bugün için belirlenen ${progress.dailyLimitMinutes} dakikalık öğrenme süresi doldu. Yeni süre belirlemek için ebeveyn kontrolünü açın.")
             },
             confirmButton = {
-                TextButton(onClick = {
-                    showDailyLimitDialog = false
-                    showSettingsDialog = true
-                }) {
+                TextButton(
+                    modifier = Modifier
+                        .onFocusChanged { limitSettingsButtonFocused = it.isFocused }
+                        .border(
+                            width = if (limitSettingsButtonFocused) 4.dp else 0.dp,
+                            color = BerryPurple,
+                            shape = RoundedCornerShape(12.dp)
+                        ),
+                    onClick = {
+                        showDailyLimitDialog = false
+                        showSettingsDialog = true
+                    }
+                ) {
                     Text("Ebeveyn Ayarları", color = CoralPrimary)
                 }
             }
