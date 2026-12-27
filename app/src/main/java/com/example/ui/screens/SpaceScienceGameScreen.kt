@@ -352,7 +352,17 @@ fun SpaceScienceGameScreen(
 
                     if (expRunState) {
                         Spacer(modifier = Modifier.height(10.dp))
-                        Text(activeExp.question, style = MaterialTheme.typography.titleMedium, color = InkPrimary, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = activeExp.question,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = InkPrimary,
+                                textAlign = TextAlign.Center,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text("🔊", modifier = Modifier.clickable { soundManager.speak(activeExp.question) })
+                        }
                         Spacer(modifier = Modifier.height(6.dp))
                         activeExp.choices.forEachIndexed { index, choice ->
                             val isSelected = selectedQuizAnswer == index
