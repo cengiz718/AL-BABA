@@ -37,6 +37,8 @@ object LearningReportFormatter {
                     "shape_color" -> "Renkleri Tanıma"
                     "shape_form" -> "Şekilleri Tanıma"
                     "shape_combined" -> "Şekil ve Renk Eşleştirme"
+                    "math_basket_counting" -> "Sepetle Sayma"
+                    "letter_recognition" -> "Harf Tanıma"
                     else -> CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
                 }
                 appendLine("- $skillTitle: %${insight.accuracyPercent} genel başarı, %${insight.recentAccuracyPercent} son yanıt başarısı, ${insight.attempts} deneme.")
@@ -46,7 +48,7 @@ object LearningReportFormatter {
         }
         appendLine()
         appendLine("Veri miktarı göstergesi, kayıt sayısına dayalı uygulama içi bir göstergedir; istatistiksel güven aralığı değildir.")
-        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü ve şekil/renk eşleştirme sorularından hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
+        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul, örüntü, şekil/renk eşleştirme, sepetle sayma ve harf tanıma etkinliklerinden hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
         appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
     }.trim()
 }
