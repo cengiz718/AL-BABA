@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -224,16 +225,19 @@ fun ShadowGameScreen(
             ) {
                 items(options, key = { it.shape.name }) { item ->
                     val isWrong = wrongShape == item.shape
+                    var hasFocus by remember(item.shape) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
                             .height(132.dp)
                             .testTag("shadow_option_${item.shape.name.lowercase()}")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(28.dp))
                             .background(Color.White)
                             .border(
-                                width = 3.dp,
+                                width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
+                                    hasFocus -> SkyBlueDark
                                     solved && item.shape == target.shape -> MeadowGreen
                                     isWrong -> Color(0xFFFF595E)
                                     else -> BerryPurple.copy(alpha = 0.28f)
