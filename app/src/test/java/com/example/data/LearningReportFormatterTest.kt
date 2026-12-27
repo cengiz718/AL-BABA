@@ -47,7 +47,7 @@ class LearningReportFormatterTest {
         val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, OfflineLearningEngine.analyze(attempts))
         assertTrue(report.contains("Sayı Sayma ve Dikkat"))
         assertTrue(report.contains("Görsel Hafıza ve Eşleştirme"))
-        assertTrue(report.contains("tamamlanan sayı balonu turları ve hafıza kartı eşleştirmelerinden"))
+        assertTrue(report.contains("tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri"))
     }
 
     @Test fun attentionAndPatternSkillsUseReadableTitles() {
