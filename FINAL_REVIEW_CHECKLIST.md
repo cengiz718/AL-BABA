@@ -64,3 +64,4 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Boyama etkinliğinin renk paletindeki her renk Android TV kumandasıyla odaklanabilir; odaklanan renk daha kalın ve koyu çerçeveyle ayırt edilir.
 
 - [x] Ebeveyn panelinde çocuk profili satırları ve günlük süre seçeneklerine yüksek kontrastlı Android TV D-pad odak çerçeveleri eklendi.
+- [x] Ana sayfadaki mini oyun kartlarında yinelenen iç içe odak hedefi kaldırıldı; kartın tıklanabilir alanı tek odak hedefi olarak bırakıldı.
