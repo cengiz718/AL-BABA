@@ -2,6 +2,8 @@ package com.example
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -10,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.espresso.Espresso.pressBack
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.semantics.SemanticsActions
@@ -43,7 +46,8 @@ class ExampleInstrumentedTest {
 
     @Test
     fun seasonTabsAreFocusableAndDpadCanMoveBetweenThem() {
-        composeRule.onNodeWithTag("card_game_seasons").performScrollTo().performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasTestTag("card_game_seasons"))
+        composeRule.onNodeWithTag("card_game_seasons").performClick()
         val winterTab = composeRule.onNodeWithTag("season_tab_0")
         val summerTab = composeRule.onNodeWithTag("season_tab_1")
         winterTab.assertIsDisplayed()
