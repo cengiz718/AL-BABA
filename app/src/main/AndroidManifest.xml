@@ -10,6 +10,7 @@
         android:required="false" />
 
     <application
+        tools:targetApi="33"
         android:allowBackup="false"
         android:banner="@drawable/tv_banner"
         android:localeConfig="@xml/locales_config"
