@@ -24,10 +24,33 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("14 / 30 dakika"))
         assertTrue(report.contains("Matematik & 1-20"))
         assertTrue(report.contains("klinik"))
-        assertTrue(report.contains("hayvan besleme oyunundaki yiyecek seçimleri"))
+        assertTrue(report.contains("hayvan besleme seçimleri"))
     }
 
-    @Test fun animalFoodAttemptsAppearWithReadableSkillTitle() {\n        val plan = OfflineLearningEngine.analyze(\n            listOf(\n                LearningAttempt("animals_food", true, 8_000L, 1L),\n                LearningAttempt("animals_food", false, 10_000L, 2L)\n            )\n        )\n        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, plan)\n        assertTrue(report.contains("Hayvanları Tanıma ve Beslenme"))\n        assertTrue(report.contains("hayvan besleme oyunundaki yiyecek seçimleri"))\n    }\n\n    @Test fun numberAndMemorySkillsUseReadableTitles() {\n        val attempts = listOf(\n            LearningAttempt("number_counting", true, 15_000L, 1L),\n            LearningAttempt("memory_matching", false, 9_000L, 2L)\n        )\n        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, OfflineLearningEngine.analyze(attempts))\n        assertTrue(report.contains("Sayı Sayma ve Dikkat"))\n        assertTrue(report.contains("Görsel Hafıza ve Eşleştirme"))\n        assertTrue(report.contains("tamamlanan sayı balonu turları ve hafıza kartı eşleştirmelerinden"))\n    }\n\n    @Test fun emptyReportDoesNotInventSkillResults() {
+    @Test fun animalFoodAttemptsAppearWithReadableSkillTitle() {
+        val plan = OfflineLearningEngine.analyze(
+            listOf(
+                LearningAttempt("animals_food", true, 8_000L, 1L),
+                LearningAttempt("animals_food", false, 10_000L, 2L)
+            )
+        )
+        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, plan)
+        assertTrue(report.contains("Hayvanları Tanıma ve Beslenme"))
+        assertTrue(report.contains("hayvan besleme seçimleri"))
+    }
+
+    @Test fun numberAndMemorySkillsUseReadableTitles() {
+        val attempts = listOf(
+            LearningAttempt("number_counting", true, 15_000L, 1L),
+            LearningAttempt("memory_matching", false, 9_000L, 2L)
+        )
+        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, OfflineLearningEngine.analyze(attempts))
+        assertTrue(report.contains("Sayı Sayma ve Dikkat"))
+        assertTrue(report.contains("Görsel Hafıza ve Eşleştirme"))
+        assertTrue(report.contains("tamamlanan sayı balonu turları ve hafıza kartı eşleştirmelerinden"))
+    }
+
+    @Test fun emptyReportDoesNotInventSkillResults() {
         val report = LearningReportFormatter.format(
             childName = " ",
             ageLabel = "3–4 yaş",
