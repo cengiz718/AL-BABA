@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -392,6 +393,7 @@ fun AnimalsGameScreen(
                 foodChoices.forEach { food ->
                     var dragOffset by remember(animalIndex, food.id) { mutableStateOf(Offset.Zero) }
                     val isWrong = wrongFoodId == food.id
+                    var hasFocus by remember(food.id) { mutableStateOf(false) }
                     val isDragging = dragOffset != Offset.Zero
 
                     Box(
@@ -405,11 +407,13 @@ fun AnimalsGameScreen(
                             .scale(if (isDragging) 1.12f else 1f)
                             .height(104.dp)
                             .testTag("food_option_${food.id}")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(24.dp))
                             .background(Color.White)
                             .border(
-                                width = 3.dp,
+                                width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
+                                    hasFocus -> Color(0xFF1677B8)
                                     isFed && food.id == animal.favoriteFoodId -> MeadowGreen
                                     isWrong -> CoralPrimary
                                     else -> food.color.copy(alpha = 0.55f)
