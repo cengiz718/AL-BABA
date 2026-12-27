@@ -201,13 +201,18 @@ fun ParentPanelDialog(
                                 label = { Text("Yeni çocuk adı") },
                                 modifier = Modifier.weight(1f)
                             )
-                            TextButton(onClick = {
-                                val created = onCreateProfile(newProfileName)
-                                profileMessage = if (created) "Profil oluşturuldu." else "Bir ad yazın veya profil sınırını kontrol edin."
-                                if (created) newProfileName = ""
-                            }) {
-                                Text("Ekle", color = TealSecondary)
-                            }
+                            TactileButton(
+                                text = "Ekle",
+                                onClick = {
+                                    val created = onCreateProfile(newProfileName)
+                                    profileMessage = if (created) "Profil oluşturuldu." else "Bir ad yazın veya profil sınırını kontrol edin."
+                                    if (created) newProfileName = ""
+                                },
+                                color = TealSecondary,
+                                shadowColor = TealSecondary.copy(alpha = 0.72f),
+                                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                                testTag = "parent_add_profile_button"
+                            )
                         }
                         profileMessage?.let {
                             Text(it, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
@@ -331,9 +336,14 @@ fun ParentPanelDialog(
                     ProgressBarRow("Dil, Sanat & Diğer", progress.bonusCompleted, 10, SunnyTertiary)
 
                     Text("Çevrimdışı öğrenme analizi", style = MaterialTheme.typography.titleMedium, color = InkPrimary)
-                    TextButton(onClick = onShareReport) {
-                        Text(stringResource(R.string.parent_share_report), color = TealSecondary, fontWeight = FontWeight.Bold)
-                    }
+                    TactileButton(
+                        text = stringResource(R.string.parent_share_report),
+                        onClick = onShareReport,
+                        color = TealSecondary,
+                        shadowColor = TealSecondary.copy(alpha = 0.72f),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 9.dp),
+                        testTag = "parent_share_report_button"
+                    )
                     Text(learningPlan.parentSummary, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
                     learningPlan.insights.take(4).forEach { insight ->
                         val skillTitle = CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
@@ -355,33 +365,53 @@ fun ParentPanelDialog(
                     }
 
                     Spacer(modifier = Modifier.height(2.dp))
-                    TextButton(onClick = onResetProgress) {
-                        Text("Tüm İlerlemeyi Sıfırla", color = CoralPrimary, fontWeight = FontWeight.Bold)
-                    }
+                    TactileButton(
+                        text = "Tüm İlerlemeyi Sıfırla",
+                        onClick = onResetProgress,
+                        color = CoralPrimary,
+                        shadowColor = CoralPrimary.copy(alpha = 0.72f),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 9.dp),
+                        testTag = "parent_reset_progress_button"
+                    )
                 }
             }
         },
         confirmButton = {
             if (!unlocked) {
-                TextButton(onClick = {
-                    if (answerInput.toIntOrNull() == a * b) {
-                        unlocked = true
-                    } else {
-                        wrongGate = true
-                    }
-                }) {
-                    Text("Giriş", style = MaterialTheme.typography.labelLarge, color = TealSecondary)
-                }
+                TactileButton(
+                    text = "Giriş",
+                    onClick = {
+                        if (answerInput.toIntOrNull() == a * b) {
+                            unlocked = true
+                        } else {
+                            wrongGate = true
+                        }
+                    },
+                    color = TealSecondary,
+                    shadowColor = TealSecondary.copy(alpha = 0.72f),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    testTag = "parent_gate_submit_button"
+                )
             } else {
-                TextButton(onClick = onDismiss) {
-                    Text("Tamam", style = MaterialTheme.typography.labelLarge)
-                }
+                TactileButton(
+                    text = "Tamam",
+                    onClick = onDismiss,
+                    color = TealSecondary,
+                    shadowColor = TealSecondary.copy(alpha = 0.72f),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    testTag = "parent_dialog_confirm_button"
+                )
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Kapat")
-            }
+            TactileButton(
+                text = "Kapat",
+                onClick = onDismiss,
+                color = CoralPrimary,
+                shadowColor = CoralPrimary.copy(alpha = 0.72f),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                testTag = "parent_dialog_dismiss_button"
+            )
         }
     )
 }
