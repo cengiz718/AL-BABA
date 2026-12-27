@@ -309,7 +309,21 @@ fun SpaceScienceGameScreen(
                                     .padding(horizontal = 12.dp, vertical = 7.dp),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(choice, color = InkPrimary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = choice,
+                                        color = InkPrimary,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Text(
+                                        text = "🔊",
+                                        modifier = Modifier
+                                            .padding(start = 8.dp)
+                                            .clickable { soundManager.speak(choice) }
+                                    )
+                                }
                             }
                         }
                         if (quizSolved) Text("Harika! Bilgini doğru kullandın.", color = MeadowGreen, fontWeight = FontWeight.Bold)
