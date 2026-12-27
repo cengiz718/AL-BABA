@@ -365,6 +365,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
                     },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
+                    },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
                         soundManager.playTap()
@@ -440,6 +443,9 @@ private fun KucukKasifApp(context: ComponentActivity) {
                     onRoundComplete = { count ->
                         val unlocked = progressStore.recordBalloonRound(count)
                         if (unlocked != null) newlyUnlockedSticker = unlocked
+                    },
+                    onAnswerAttempt = { skillId, isCorrect, durationMs ->
+                        progressStore.recordSkillAttempt(skillId, isCorrect, durationMs)
                     },
                     onToggleSound = { progressStore.setSoundEnabled(!progress.soundEnabled) },
                     onBack = {
