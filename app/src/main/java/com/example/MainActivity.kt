@@ -596,6 +596,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
             confirmButton = {
                 TextButton(
                     modifier = Modifier
+                        .testTag("daily_limit_parent_settings")
                         .onFocusChanged { limitSettingsButtonFocused = it.isFocused }
                         .border(
                             width = if (limitSettingsButtonFocused) 4.dp else 0.dp,
