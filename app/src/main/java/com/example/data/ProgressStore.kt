@@ -172,7 +172,7 @@ class ProgressStore(context: Context) {
         .sortedBy { it.occurredAtEpochMs }
 
     fun recordSkillAttempt(skillId: String, isCorrect: Boolean, durationMs: Long) {
-        if (skillId.isBlank()) return
+        if (skillId.isBlank() || '|' in skillId) return
         val previousAttempts = loadAttempts()
         // SharedPreferences stores attempts in a Set; guarantee unique keys even when
         // two answers are recorded within the same millisecond.
