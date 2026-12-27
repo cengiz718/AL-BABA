@@ -153,7 +153,7 @@ fun LettersGameScreen(
         soundManager.speak(target.spokenPrompt)
     }
 
-    LaunchedEffect(targetIndex) {
+    LaunchedEffect(targetIndex, progress.ageLevel) {
         solved = false
         wrongLetter = null
         questionStartedAt = SystemClock.elapsedRealtime()
