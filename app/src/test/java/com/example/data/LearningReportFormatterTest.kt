@@ -129,7 +129,7 @@ class LearningReportFormatterTest {
             dailyLimitMinutes = 15,
             plan = OfflineLearningEngine.analyze(emptyList())
         )
-        assertTrue(report.contains("Önerilen tekrar soru sayısı: 5"))
+        assertTrue(report.contains("Önerilen soru hedefi: 5"))
     }
 
     @Test fun reportProfileNameCannotInjectAdditionalLines() {
