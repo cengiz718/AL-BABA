@@ -60,7 +60,7 @@ data class PlayerProgress(
 
 val AllStickers = listOf(
     StickerItem("star_explorer", "Yıldız Kâşif", "⭐", 1, 0xFFFFB820),
-    StickerItem("superman_hero", "Süper Kahraman", "🦸‍♂️", 2, 0xFF3A9BFF),
+    StickerItem("superman_hero", "Yıldız Kahraman", "🦸‍♂️", 2, 0xFF3A9BFF),
     StickerItem("happy_cube", "Renkli Küp", "🟥", 4, 0xFFFF595E),
     StickerItem("wise_wolf", "Bilge Kurt", "🐺", 6, 0xFF6C757D),
     StickerItem("cute_cat", "Neşeli Kedi", "🐱", 8, 0xFFFF8C42),
