@@ -42,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -133,6 +135,7 @@ fun LettersGameScreen(
     var targetIndex by remember(progress.ageLevel) { mutableIntStateOf(0) }
     var questionStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     val target = letterSet[targetIndex % letterSet.size]
+    var showcaseFocused by remember(target.letter) { mutableStateOf(false) }
 
     val choices = remember(targetIndex, progress.ageLevel) {
         val distractors = letterSet.filter { it.letter != target.letter }
@@ -223,11 +226,19 @@ fun LettersGameScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 28.dp)
                     .scale(cardScale.value)
+                    .onFocusChanged { showcaseFocused = it.isFocused }
+                    .semantics {
+                        contentDescription = "${target.word}. ${target.questionPrompt}. Dokunarak veya OK tuşuyla yönergeyi dinle."
+                    }
                     .clip(RoundedCornerShape(34.dp))
                     .background(Color.White)
                     .border(
-                        width = 4.dp,
-                        color = if (solved) MeadowGreen else target.color.copy(alpha = 0.55f),
+                        width = if (showcaseFocused) 6.dp else 4.dp,
+                        color = when {
+                            showcaseFocused -> TealDark
+                            solved -> MeadowGreen
+                            else -> target.color.copy(alpha = 0.55f)
+                        },
                         shape = RoundedCornerShape(34.dp)
                     )
                     .clickable { speakPrompt() }
