@@ -2,6 +2,8 @@
 
 Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrulama turunu tanımlar. APK/AAB üretimi bu kontrol listesi tamamlanmadan başlatılmaz.
 
+- [x] `PEDAGOGY_AND_ACCESSIBILITY_GUIDE.md` eklendi: yaş grubu tasarım ilkeleri, sesli erişilebilirlik, kademeli geri bildirim, veri/rapor sınırları ve Android TV odak gereksinimleri kaynaklarıyla belgelendi.
+
 ## 1. Kod ve derleme
 - [ ] Tüm Kotlin/Compose kaynaklarında statik inceleme
 - [ ] Debug derlemesi ve kaynak derleme hatalarının giderilmesi (kullanılmayan Room/KSP bağımlılıkları çıkarıldı; derleme son incelemede doğrulanacak)
