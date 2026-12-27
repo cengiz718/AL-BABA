@@ -61,6 +61,19 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("farklı olanı bul ve örüntü sorularından"))
     }
 
+    @Test fun shapeAndColorSkillsUseReadableTitles() {
+        val attempts = listOf(
+            LearningAttempt("shape_color", true, 7_000L, 1L),
+            LearningAttempt("shape_form", false, 8_000L, 2L),
+            LearningAttempt("shape_combined", true, 9_000L, 3L)
+        )
+        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, OfflineLearningEngine.analyze(attempts))
+        assertTrue(report.contains("Renkleri Tanıma"))
+        assertTrue(report.contains("Şekilleri Tanıma"))
+        assertTrue(report.contains("Şekil ve Renk Eşleştirme"))
+        assertTrue(report.contains("şekil/renk eşleştirme sorularından"))
+    }
+
     @Test fun emptyReportDoesNotInventSkillResults() {
         val report = LearningReportFormatter.format(
             childName = " ",
