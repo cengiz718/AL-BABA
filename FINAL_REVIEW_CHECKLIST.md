@@ -26,7 +26,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Hafıza kartları, sayı balonları, harf, mevsim/giysi, gölge, hayvan besleme, şekil, örüntü, farklı olanı bul ve bilim cevaplarında Android TV D-pad odak sırası, odak görünümü ve OK/Enter testi
 - [ ] Türkçe TTS yüklü/yüklü değil durumlarının kontrolü
 - [ ] Ses kapatma, konuşma kuyruğu ve ekran değişimlerinde sesin kesilmesi; sesli yönerge kapatıldığında aktif konuşma ve bekleyen TTS kuyruğu temizlenir; ses kapatıldığında etkin AudioTrack durdurulur; kısa efektlerin eşzamanlı AudioTrack açmadan sıralı çalması ve kesintide kaynakların bırakılması (kaynak kodunda koruma eklendi, cihazda doğrulanmadı)
-- [ ] Yaş grubuna göre zorluk seviyelerinin kontrolü; çevrimdışı beceri önerisi konu açılışında yaş düzeyinin en fazla bir alt/üst bandındaki soruları seçer, oturum içinde yanlış cevapta soru değiştirmez (politika testi eklendi, henüz çalıştırılmadı)
+- [ ] Yaş grubuna göre zorluk seviyelerinin kontrolü; çevrimdışı beceri önerisi konu açılışında yaş düzeyinin en fazla bir alt/üst bandındaki soruları seçer, oturum içinde yanlış cevapta soru değiştirmez (zorluk sınırı ve gerçek soru seçimi için politika testleri eklendi, henüz çalıştırılmadı)
 
 ## 4. Telefon, tablet ve Android TV
 - [ ] D-pad ile tüm ana menü, kart, seçenek ve düğmeler arasında gezinme (ana sayfa kontrolleri, müfredat kartları, ortak oyun geri/ses kontrolleri, boyama paleti/sayfa/temizle, ritim çubukları ve sepet nesnelerine görünür odak durumları eklendi; cihazda doğrulanmadı)
