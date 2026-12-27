@@ -83,5 +83,6 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Bilim sorusunda yönergeyi sesli dinleme ve dört cevabın tamamını sırayla dinleme ayrı düğmelerdir; cevap kartlarında iç içe tıklanabilir ses simgeleri kaldırılarak her kart tek D-pad hedefi hâline getirildi.
 - [x] Harf, şekil ve farklı olanı bul oyunlarında soru ve seçenekleri sırayla sesli dinleme ayrı düğmelerle sunulur; cevap kartlarından iç içe ses simgeleri kaldırılarak D-pad odak hedefleri sadeleştirildi.
 - [x] Harf oyununa Türk alfabesinin 29 harfi eklendi; 3–4, 5–6 ve 7–10 yaş grupları için farklı harf havuzları tanımlandı. Ğ harfi, kelime içinde/sonunda fark ettirilen özel bir soruyla öğretilir.
+- [x] Yeni 100 müfredat sorusunun 3–4 yaş bandındaki örnekleri somut kelime ve gözleme dayalı olacak şekilde sadeleştirildi; soru kökleri ve cevap seçenekleri yinelenme açısından statik tarandı.
 - [x] Uzay/Bilim ekranında sekmeler, gezegen seçim kartları ve deney kartları için görünür D-pad odak çerçeveleri eklendi; gerçek kumanda ile gezinme/odak geri yükleme son incelemede doğrulanacak.
 - [x] Ana sayfa yaş grubu seçicisi, şekil oyun modu seçicisi ve uzay/bilim sekmeleri `focusGroup` ile gruplanarak D-pad odak dolaşımı düzenlendi; cihaz doğrulaması bekliyor.
