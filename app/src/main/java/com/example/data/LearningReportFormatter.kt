@@ -32,6 +32,8 @@ object LearningReportFormatter {
                     "animals_food" -> "Hayvanları Tanıma ve Beslenme"
                     "number_counting" -> "Sayı Sayma ve Dikkat"
                     "memory_matching" -> "Görsel Hafıza ve Eşleştirme"
+                    "odd_one_out" -> "Görsel Dikkat ve Farkı Bulma"
+                    "pattern_logic" -> "Örüntü ve Mantık"
                     else -> CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
                 }
                 appendLine("- $skillTitle: %${insight.accuracyPercent} genel başarı, %${insight.recentAccuracyPercent} son yanıt başarısı, ${insight.attempts} deneme.")
@@ -41,7 +43,7 @@ object LearningReportFormatter {
         }
         appendLine()
         appendLine("Veri miktarı göstergesi, kayıt sayısına dayalı uygulama içi bir göstergedir; istatistiksel güven aralığı değildir.")
-        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları ve hafıza kartı eşleştirmelerinden hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
+        appendLine("Veri kapsamı: Beceri başarıları şu anda konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları, hafıza kartı eşleştirmeleri, farklı olanı bul ve örüntü sorularından hesaplanır; diğer oyunların tamamı henüz beceri bazlı doğru/yanlış kaydı üretmez.")
         appendLine("Not: Bu rapor uygulama içi etkinlik gözlemleridir; klinik, psikolojik veya tanısal değerlendirme değildir.")
     }.trim()
 }
