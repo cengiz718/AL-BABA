@@ -59,3 +59,5 @@ Bu aşamada CI yalnızca manuel birim test akışı sunar; APK derlemesi otomati
 - [x] Orff ksilofonundaki yedi nota tuşuna görünür odak çerçevesi eklendi.
 - [x] Ortak `TactileButton` bileşeninin odak çerçevesi yüksek kontrastlı mor renge ve 5 dp kalınlığa çıkarıldı.
 - [ ] Gerçek Android TV / Mi Box kumandasıyla D-pad gezinme, OK/Enter etkinleştirme ve odak sırası cihaz üzerinde doğrulanacak.
+
+- [x] Boyama etkinliğinin renk paletindeki her renk Android TV kumandasıyla odaklanabilir; odaklanan renk daha kalın ve koyu çerçeveyle ayırt edilir.
