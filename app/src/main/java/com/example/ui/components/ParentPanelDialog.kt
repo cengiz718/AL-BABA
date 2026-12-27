@@ -101,7 +101,7 @@ fun ParentPanelDialog(
                     OutlinedTextField(
                         value = answerInput,
                         onValueChange = {
-                            answerInput = it.filter { ch -> ch.isDigit() }.take(3)
+                            answerInput = it.filter { ch -> ch.isDigit() }.take(3).take(3)
                             wrongGate = false
                         },
                         singleLine = true,
