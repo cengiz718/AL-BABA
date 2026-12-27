@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -124,6 +125,7 @@ fun AnimalsGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onAnimalFed: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -133,6 +135,7 @@ fun AnimalsGameScreen(
 
     var animalIndex by remember { mutableIntStateOf(0) }
     val animal = AllAnimals[animalIndex]
+    val questionStartedAt = remember(animalIndex) { SystemClock.elapsedRealtime() }
     var isFed by remember { mutableStateOf(false) }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -176,6 +179,7 @@ fun AnimalsGameScreen(
 
     fun feedAnimal(food: FoodItem) {
         if (isFed) return
+        onAnswerAttempt("animals_food", food.id == animal.favoriteFoodId, SystemClock.elapsedRealtime() - questionStartedAt)
         if (food.id == animal.favoriteFoodId) {
             isFed = true
             wrongFoodId = null
