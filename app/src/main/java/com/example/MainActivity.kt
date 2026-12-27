@@ -140,6 +140,8 @@ private fun KucukKasifApp(context: ComponentActivity) {
     var showResetConfirm by remember { mutableStateOf(false) }
     var showDailyLimitDialog by remember { mutableStateOf(false) }
     var limitSettingsButtonFocused by remember { mutableStateOf(false) }
+    var resetConfirmFocused by remember { mutableStateOf(false) }
+    var resetCancelFocused by remember { mutableStateOf(false) }
     var isAppForeground by remember { mutableStateOf(true) }
     val lifecycleOwner = LocalLifecycleOwner.current
 
@@ -622,15 +624,33 @@ private fun KucukKasifApp(context: ComponentActivity) {
             title = { Text(stringResource(R.string.settings_reset)) },
             text = { Text(stringResource(R.string.settings_reset_confirm)) },
             confirmButton = {
-                TextButton(onClick = {
-                    progressStore.resetAll()
-                    showResetConfirm = false
-                }) {
+                TextButton(
+                    modifier = Modifier
+                        .onFocusChanged { resetConfirmFocused = it.isFocused }
+                        .border(
+                            width = if (resetConfirmFocused) 4.dp else 0.dp,
+                            color = BerryPurple,
+                            shape = RoundedCornerShape(12.dp)
+                        ),
+                    onClick = {
+                        progressStore.resetAll()
+                        showResetConfirm = false
+                    }
+                ) {
                     Text(stringResource(R.string.btn_yes), color = CoralPrimary)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showResetConfirm = false }) {
+                TextButton(
+                    modifier = Modifier
+                        .onFocusChanged { resetCancelFocused = it.isFocused }
+                        .border(
+                            width = if (resetCancelFocused) 4.dp else 0.dp,
+                            color = BerryPurple,
+                            shape = RoundedCornerShape(12.dp)
+                        ),
+                    onClick = { showResetConfirm = false }
+                ) {
                     Text(stringResource(R.string.btn_cancel))
                 }
             }
