@@ -280,7 +280,7 @@ private val additionalQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
     ),
     "language_story" to listOf(
         qs("Cümleye başlarken ilk harf genellikle nasıl yazılır?","✍️","Büyük harfle","Sayıyla","Noktayla","Cümle büyük harfle başlar."),
-        qs("Tamamlanmış bir cümlenin sonuna ne konabilir?","📝","Nokta","Virgül yerine hiçbir işaret","Soru işareti her zaman","Düz cümlenin sonuna nokta konur."),
+        qs("Düz bir cümlenin sonuna hangi işaret konur?","📝","Nokta","Virgül yerine hiçbir işaret","Soru işareti her zaman","Düz cümlenin sonuna nokta konur."),
         qs("'Ka-lem' kelimesi kaç hecedir?","✏️","2","1","3","Kalem iki heceden oluşur."),
         qs("'Kelebek' kelimesi kaç hecedir?","🦋","3","2","4","Ke-le-bek üç hecedir.")
     ),
