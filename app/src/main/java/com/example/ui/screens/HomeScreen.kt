@@ -243,7 +243,7 @@ fun HomeScreen(
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Kaşifci rehberleri: Süper Kahraman & Bilge Kurt",
+                        text = "Kaşifci rehberleri: Cesur Kâşif & Bilge Kurt",
                         style = MaterialTheme.typography.titleMedium,
                         color = InkPrimary
                     )
