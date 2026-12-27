@@ -115,8 +115,16 @@ fun ParentPanelDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             row.forEach { key ->
+                                var keyFocused by remember(key) { mutableStateOf(false) }
                                 TextButton(
-                                    modifier = Modifier.weight(1f),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .onFocusChanged { keyFocused = it.isFocused }
+                                        .border(
+                                            width = if (keyFocused) 3.dp else 1.dp,
+                                            color = if (keyFocused) BerryPurple else Color(0xFFE5DED3),
+                                            shape = RoundedCornerShape(12.dp)
+                                        ),
                                     onClick = {
                                         answerInput = when (key) {
                                             "Sil" -> answerInput.dropLast(1)
