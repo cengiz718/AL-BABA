@@ -56,6 +56,7 @@ import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
 import com.example.ui.components.TactileButton
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
 import com.example.ui.theme.MeadowGreen
@@ -311,7 +312,15 @@ fun SeasonsGameScreen(
                 }
             )
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            SpeakChoicesButton(
+                choices = round.choices.map { it.second },
+                soundManager = soundManager,
+                accentColor = MeadowGreen,
+                testTag = "seasons_speak_choices"
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Clothing choices row
             Row(
