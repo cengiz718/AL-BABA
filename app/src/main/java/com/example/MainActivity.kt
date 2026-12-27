@@ -483,6 +483,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
                         TopicActivityScreen(
                             topic = topic,
                             progress = progress,
+                            learningPlan = learningPlan,
                             soundManager = soundManager,
                             onQuestionSolved = {
                                 val unlocked = progressStore.recordBonusSuccess(earnedPoints = 10, earnedStars = 1)
