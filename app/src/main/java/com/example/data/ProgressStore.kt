@@ -45,6 +45,15 @@ internal fun nextUniqueAttemptTimestamp(nowEpochMs: Long, previousAttempts: List
 internal fun normalizeSkillId(storedId: String): String =
     if (storedId == "superman_wolf") "hero_wolf" else storedId
 
+internal fun sanitizeProfileName(name: String): String =
+    name.filterNot { it.isISOControl() }
+        .replace('|', ' ')
+        .trim()
+        .split(Regex("\\s+"))
+        .filter { it.isNotBlank() }
+        .joinToString(" ")
+        .take(24)
+
 data class PlayerProgress(
     val stars: Int = 0,
     val score: Int = 0,
@@ -123,7 +132,7 @@ class ProgressStore(context: Context) {
     }
 
     fun createProfile(name: String): Boolean {
-        val safeName = name.trim().replace("|", " ").take(24)
+        val safeName = sanitizeProfileName(name)
         if (safeName.isBlank() || _profiles.value.size >= MAX_PROFILES) return false
         val created = ChildProfile(UUID.randomUUID().toString().take(8), safeName)
         val updated = _profiles.value + created
