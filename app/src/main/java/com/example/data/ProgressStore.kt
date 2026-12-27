@@ -113,8 +113,9 @@ class ProgressStore(context: Context) {
         val stored = profileMeta.getStringSet(KEY_PROFILES, emptySet()).orEmpty()
         val parsed = stored.mapNotNull { record ->
             val split = record.split('|', limit = 2)
-            if (split.size == 2 && split[0].isNotBlank() && split[1].isNotBlank()) {
-                ChildProfile(split[0], split[1])
+            if (split.size == 2 && split[0].isNotBlank()) {
+                val safeName = sanitizeProfileName(split[1])
+                if (safeName.isNotBlank()) ChildProfile(split[0], safeName) else null
             } else null
         }.toMutableList()
         if (parsed.none { it.id == DEFAULT_PROFILE_ID }) {
@@ -127,7 +128,7 @@ class ProgressStore(context: Context) {
     private fun saveProfiles(items: List<ChildProfile>) {
         profileMeta.edit().putStringSet(
             KEY_PROFILES,
-            items.map { "${it.id}|${it.name.replace("|", " ").trim()}" }.toSet()
+            items.map { "${it.id}|${sanitizeProfileName(it.name)}" }.toSet()
         ).apply()
     }
 
