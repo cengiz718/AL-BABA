@@ -81,7 +81,7 @@ private data class LetterCard(
 private val TurkishLetters = listOf(
     LetterCard("A", "Arı", "🐝", Color(0xFFFFB820)),
     LetterCard("B", "Balık", "🐟", Color(0xFF3AA8FF)),
-    LetterCard("C", "Ceviz", "🥜", Color(0xFF9B7653)),
+    LetterCard("C", "Civciv", "🐥", Color(0xFF9B7653)),
     LetterCard("Ç", "Çiçek", "🌸", Color(0xFFFF66A3)),
     LetterCard("D", "Dondurma", "🍦", Color(0xFFFF8C42)),
     LetterCard("E", "Elma", "🍎", Color(0xFFFF595E)),
@@ -95,7 +95,7 @@ private val TurkishLetters = listOf(
     LetterCard("K", "Kedi", "🐱", Color(0xFFFFA94D)),
     LetterCard("L", "Limon", "🍋", Color(0xFFFFD43B)),
     LetterCard("M", "Muz", "🍌", Color(0xFFFFD43B)),
-    LetterCard("N", "Nar", "🍎", Color(0xFFB83250)),
+    LetterCard("N", "Nane", "🌿", Color(0xFF4E9A51)),
     LetterCard("O", "Okul", "🏫", Color(0xFF4C9F70)),
     LetterCard("Ö", "Ördek", "🦆", Color(0xFF42C767)),
     LetterCard("P", "Panda", "🐼", Color(0xFF14B8A6)),
