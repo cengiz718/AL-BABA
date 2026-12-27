@@ -15,6 +15,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Uygulama yeniden açıldığında doğru profilin yüklenmesi
 - [ ] Günlük sürenin ön plan/arka plan ve gece yarısı geçişlerinde doğrulanması; zamanlayıcı artışının ebeveyn limitini aşmaması için saniye bazında üst sınır eklendi ve politika testi yazıldı (henüz çalıştırılmadı)
 - [ ] Ebeveyn doğrulamasından sonra rapor paylaşımının Android paylaşım menüsünde çalışması ve kişisel veri kapsamının kontrolü
+- [ ] Ebeveyn paneli açılışındaki iki basamaklı çarpma doğrulamasının TV kumandası ve dokunmatik klavyede kullanılabilirliğinin kontrolü; bu kontrol güçlü hesap kimlik doğrulaması yerine çocuk erişimini zorlaştıran bir uygulama içi kapıdır
 - [ ] Çocuk verilerinin cihazda kalması; gereksiz izin/ağ bağımlılığı bulunmaması
 
 ## 3. Öğrenme ve ses
