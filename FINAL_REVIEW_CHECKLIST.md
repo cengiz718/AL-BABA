@@ -19,7 +19,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 
 ## 3. Öğrenme ve ses
 - [ ] 25 başlıktaki özgün soru içeriklerinin yaş uygunluğu ve doğruluğu
-- [ ] Beceri analizi konu etkinlikleri ve hayvan besleme oyununda doğru/yanlış cevap kaydı üretir; diğer oyunların ölçüm kapsamı genişletilir
+- [ ] Beceri analizi konu etkinlikleri, hayvan besleme seçimleri, tamamlanan sayı balonu turları ve hafıza kartı eşleştirmelerinde doğru/yanlış kaydı üretir; diğer oyunların ölçüm kapsamı genişletilir
 - [ ] Veri miktarı göstergesinin istatistiksel güven aralığı olmadığı kullanıcıya açıklanır
 - [ ] Her cevap seçeneğinin tek tek ve sırayla sesli okunması
 - [ ] Türkçe TTS yüklü/yüklü değil durumlarının kontrolü
