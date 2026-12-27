@@ -57,6 +57,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.audio.SoundManager
 import com.example.data.CurriculumTopic
+import com.example.data.DailyUsagePolicy
 import com.example.data.LearningReportFormatter
 import com.example.data.ProgressStore
 import com.example.data.StickerItem
