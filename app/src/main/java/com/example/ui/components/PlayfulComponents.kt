@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.StickerItem
+import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralDark
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
