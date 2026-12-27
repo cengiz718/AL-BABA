@@ -504,7 +504,7 @@ private val extendedQuestionBank: Map<String, List<QuestionSeed>> = mapOf(
         qs("Balina, yunus, köpek, fok: farklı olan hangisi?","🐶","Köpek","Balina","Yunus","Köpek karada yaşayan bir memelidir; diğerleri suyla ilişkilidir.")
     ),
     "letters_abc" to listOf(
-        qs("'Ceviz' kelimesi hangi harfle başlar?","🥜","C","Ç","S","Ceviz kelimesinin ilk harfi C'dir."),
+        qs("'Civciv' kelimesi hangi harfle başlar?","🐥","C","Ç","S","Civciv kelimesinin ilk harfi C'dir."),
         qs("'Üzüm' kelimesi hangi harfle başlar?","🍇","Ü","U","Ö","Üzüm kelimesinin ilk harfi Ü'dür."),
         qs("'Dağ' kelimesinin sonunda hangi harf vardır?","⛰️","Ğ","G","D","Dağ kelimesi ğ harfiyle biter."),
         qs("'Muz' kelimesi kaç hecedir?","🍌","1","2","3","Muz tek hecelidir.")
