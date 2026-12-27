@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -269,17 +270,20 @@ fun PatternGameScreen(
                 round.choices.forEachIndexed { idx, emoji ->
                     val isWrong = wrongChoice == emoji
                     val isCorrect = solved && emoji == round.answer
+                    var hasFocus by remember(emoji) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
                             .height(112.dp)
                             .testTag("pattern_choice_$idx")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(28.dp))
                             .background(Color.White)
                             .border(
-                                width = 3.5.dp,
+                                width = if (hasFocus) 6.dp else 3.5.dp,
                                 color = when {
+                                    hasFocus -> Color(0xFF1677B8)
                                     isCorrect -> MeadowGreen
                                     isWrong -> SunnyTertiary
                                     else -> CoralPrimary.copy(alpha = 0.30f)
