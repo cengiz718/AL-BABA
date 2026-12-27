@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -153,11 +154,13 @@ fun ColoringGameScreen(
             ) {
                 ColoringPages.forEachIndexed { idx, p ->
                     val selected = idx == pageIndex
+                    var pageFocused by remember(idx) { mutableStateOf(false) }
                     Row(
                         modifier = Modifier
+                            .onFocusChanged { pageFocused = it.isFocused }
                             .clip(RoundedCornerShape(50))
                             .background(if (selected) BubblePink else Color.White)
-                            .border(2.dp, BubblePink.copy(alpha = 0.35f), RoundedCornerShape(50))
+                            .border(if (pageFocused) 4.dp else 2.dp, if (pageFocused) InkPrimary else BubblePink.copy(alpha = 0.35f), RoundedCornerShape(50))
                             .clickable {
                                 soundManager.playTap()
                                 pageIndex = idx
@@ -394,12 +397,14 @@ fun ColoringGameScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                var clearFocused by remember { mutableStateOf(false) }
                 Box(
                     modifier = Modifier
                         .size(52.dp)
+                        .onFocusChanged { clearFocused = it.isFocused }
                         .clip(CircleShape)
                         .background(Color.White)
-                        .border(2.dp, BubblePink.copy(alpha = 0.35f), CircleShape)
+                        .border(if (clearFocused) 4.dp else 2.dp, if (clearFocused) InkPrimary else BubblePink.copy(alpha = 0.35f), CircleShape)
                         .clickable {
                             partColors.clear()
                             soundManager.playTap()
