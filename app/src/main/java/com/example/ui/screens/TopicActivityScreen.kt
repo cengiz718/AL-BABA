@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.example.alibaba.R
 import androidx.compose.ui.text.font.FontWeight
@@ -73,6 +74,7 @@ fun TopicActivityScreen(
     onBack: () -> Unit
 ) {
     BackHandler(onBack = onBack)
+    val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
@@ -98,7 +100,7 @@ fun TopicActivityScreen(
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
             soundManager.playSuccessChime()
             soundManager.speak(question.praiseSpeech)
-            confettiMessage = contextString(R.string.praise)
+            confettiMessage = context.getString(R.string.praise)
             confettiKey += 1
             onQuestionSolved()
             scope.launch {
@@ -111,7 +113,7 @@ fun TopicActivityScreen(
             wrongIdx = index
             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             soundManager.playGentleRetry()
-            soundManager.speak(contextString(R.string.try_again))
+            soundManager.speak(context.getString(R.string.try_again))
             scope.launch {
                 listOf(-12f, 12f, -8f, 8f, 0f).forEach { shake.animateTo(it, tween(45)) }
                 delay(300)
