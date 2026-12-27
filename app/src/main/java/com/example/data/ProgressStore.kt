@@ -46,7 +46,7 @@ internal fun normalizeSkillId(storedId: String): String =
     if (storedId == "superman_wolf") "hero_wolf" else storedId
 
 internal fun sanitizeProfileName(name: String): String =
-    name.filterNot { it.isISOControl() }
+    name.filterNot { Character.isISOControl(it) }
         .replace('|', ' ')
         .trim()
         .split(Regex("\\s+"))
