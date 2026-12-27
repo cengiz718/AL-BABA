@@ -88,6 +88,13 @@ class SoundManager(
                 }
             }
         }
+        if (released) {
+            ttsReady = false
+            _voiceAvailable.value = false
+            runCatching { tts?.shutdown() }
+            tts = null
+            return
+        }
         _voiceAvailable.value = ttsReady
         if (ttsReady) {
             flushPendingSpeech()
