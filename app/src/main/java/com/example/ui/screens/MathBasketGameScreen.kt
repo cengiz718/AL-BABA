@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -100,6 +101,7 @@ fun MathBasketGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onRoundComplete: (poppedCount: Int) -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -107,6 +109,7 @@ fun MathBasketGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
+    var roundStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var targetCount by remember(progress.ageLevel) { mutableIntStateOf(getTargetForAge(progress.ageLevel)) }
     val fruitPair = remember(targetCount) { FruitPool.random(Random(System.nanoTime())) }
     val availableItems = remember(targetCount, fruitPair) {
@@ -139,6 +142,7 @@ fun MathBasketGameScreen(
         if (countSoFar == targetCount) {
             confettiMessage = "Harika! $targetCount ${fruitPair.second} toplandı!"
             confettiKey += 1
+            onAnswerAttempt("math_basket_counting", true, SystemClock.elapsedRealtime() - roundStartedAt)
             onRoundComplete(targetCount)
             soundManager.playCelebrationFanfare()
             scope.launch {
@@ -148,6 +152,7 @@ fun MathBasketGameScreen(
                 val nextTarget = if (targetCount < 7) targetCount + 1 else getTargetForAge(progress.ageLevel)
                 collectedIds.clear()
                 targetCount = nextTarget
+                roundStartedAt = SystemClock.elapsedRealtime()
             }
         }
     }
