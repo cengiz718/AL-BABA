@@ -27,7 +27,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -200,7 +199,6 @@ fun TopicActivityScreen(
                         color = if (solved) MeadowGreen else topic.accentColor.copy(alpha = 0.45f),
                         shape = RoundedCornerShape(34.dp)
                     )
-                    .clickable { soundManager.speak(question.speechPrompt) }
                     .padding(horizontal = 20.dp, vertical = 26.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -327,17 +325,7 @@ fun TopicActivityScreen(
                                             color = if (isCorrect) Color.White else InkPrimary,
                                             textAlign = TextAlign.Center
                                         )
-                                        IconButton(
-                                            onClick = { soundManager.speak(label) },
-                                            modifier = Modifier.size(38.dp)
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.VolumeUp,
-                                                contentDescription = "$label seçeneğini sesli oku",
-                                                tint = if (isCorrect) Color.White else topic.accentColor,
-                                                modifier = Modifier.size(23.dp)
-                                            )
-                                        }
+
                                     }
                                 }
                             }
