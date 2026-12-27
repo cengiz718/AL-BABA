@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.focusable
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -332,6 +333,7 @@ fun AnimalsGameScreen(
                         .offset(y = animalJump.value.dp)
                         .scale(breatheScale * animalScale.value)
                         .size(210.dp)
+                        .focusable()
                         .onFocusChanged { animalCardFocused = it.isFocused }
                         .border(
                             width = if (animalCardFocused) 6.dp else 0.dp,
