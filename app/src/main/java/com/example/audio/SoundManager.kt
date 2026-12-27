@@ -25,6 +25,8 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     private val audioPlaybackLock = Any()
     private var tts: TextToSpeech? = null
     @Volatile
+    private var activeAudioTrack: AudioTrack? = null
+    @Volatile
     private var ttsReady = false
     private val pendingSpeech = ArrayDeque<Pair<String, Boolean>>()
     private val _voiceAvailable = MutableStateFlow(false)
@@ -32,6 +34,10 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
 
     @Volatile
     var soundEnabled: Boolean = true
+        set(value) {
+            field = value
+            if (!value) runCatching { activeAudioTrack?.stop() }
+        }
 
     @Volatile
     var voiceEnabled: Boolean = true
@@ -245,6 +251,7 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
                     .setTransferMode(AudioTrack.MODE_STATIC)
                     .build()
                 audioTrack = createdAudioTrack
+                activeAudioTrack = createdAudioTrack
                 createdAudioTrack.write(buffer, 0, buffer.size)
                 createdAudioTrack.play()
                 Thread.sleep(durationMs.toLong() + 30L)
@@ -255,6 +262,7 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
             } finally {
                 runCatching { audioTrack?.stop() }
                 runCatching { audioTrack?.release() }
+                if (activeAudioTrack === audioTrack) activeAudioTrack = null
             }
         }
     }
