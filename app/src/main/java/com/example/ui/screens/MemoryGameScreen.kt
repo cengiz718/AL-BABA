@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -76,6 +77,7 @@ fun MemoryGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onWin: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -90,6 +92,7 @@ fun MemoryGameScreen(
         com.example.data.AgeLevel.AGE_9_10 -> 6
     }
     var deck by remember(progress.ageLevel) { mutableStateOf(buildDeck(pairCount)) }
+    var pairStartedAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
     val flippedIndices = remember(progress.ageLevel) { mutableStateListOf<Int>() }
     val matchedIndices = remember(progress.ageLevel) { mutableStateListOf<Int>() }
     var busy by remember(progress.ageLevel) { mutableStateOf(false) }
@@ -98,6 +101,7 @@ fun MemoryGameScreen(
 
     fun resetGame() {
         deck = buildDeck(pairCount)
+        pairStartedAt = SystemClock.elapsedRealtime()
         flippedIndices.clear()
         matchedIndices.clear()
         busy = false
@@ -111,13 +115,16 @@ fun MemoryGameScreen(
         if (busy || flippedIndices.contains(index) || matchedIndices.contains(index)) return
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         soundManager.playTap()
+        if (flippedIndices.isEmpty()) pairStartedAt = SystemClock.elapsedRealtime()
         flippedIndices.add(index)
 
         if (flippedIndices.size == 2) {
             busy = true
             val a = flippedIndices[0]
             val b = flippedIndices[1]
-            if (deck[a].emoji == deck[b].emoji) {
+            val isMatch = deck[a].emoji == deck[b].emoji
+            onAnswerAttempt("memory_matching", isMatch, SystemClock.elapsedRealtime() - pairStartedAt)
+            if (isMatch) {
                 scope.launch {
                     delay(280)
                     matchedIndices.add(a)
