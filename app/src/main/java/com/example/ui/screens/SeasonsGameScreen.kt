@@ -228,11 +228,18 @@ fun SeasonsGameScreen(
             ) {
                 SeasonRounds.forEachIndexed { idx, s ->
                     val selected = idx == roundIndex
+                    var tabFocused by remember(s.id) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
+                            .onFocusChanged { tabFocused = it.isFocused }
+                            .testTag("season_tab_$idx")
                             .clip(RoundedCornerShape(50))
                             .background(if (selected) MeadowGreen else Color.White)
-                            .border(1.5.dp, MeadowGreen.copy(alpha = 0.35f), RoundedCornerShape(50))
+                            .border(
+                                width = if (tabFocused) 5.dp else 1.5.dp,
+                                color = if (tabFocused) Color(0xFF1677B8) else MeadowGreen.copy(alpha = 0.35f),
+                                shape = RoundedCornerShape(50)
+                            )
                             .clickable {
                                 soundManager.playTap()
                                 roundIndex = idx
