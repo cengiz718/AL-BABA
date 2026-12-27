@@ -115,7 +115,7 @@ fun CurriculumScreen(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Müzik ve Ritim (Orff)",
+                        text = "Müzik ve Ritim",
                         style = MaterialTheme.typography.titleLarge,
                         color = Color.White
                     )
