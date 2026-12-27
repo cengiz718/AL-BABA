@@ -74,24 +74,39 @@ private data class LetterCard(
     val letter: String,
     val word: String,
     val emoji: String,
-    val color: Color
+    val color: Color,
+    val questionPrompt: String = "İlk harfi hangisi?",
+    val spokenPrompt: String = "$letter harfi! $word! $letter harfini bulabilir misin?"
 )
 
 private val TurkishLetters = listOf(
     LetterCard("A", "Arı", "🐝", Color(0xFFFFB820)),
     LetterCard("B", "Balık", "🐟", Color(0xFF3AA8FF)),
+    LetterCard("C", "Ceviz", "🥜", Color(0xFF9B7653)),
     LetterCard("Ç", "Çiçek", "🌸", Color(0xFFFF66A3)),
     LetterCard("D", "Dondurma", "🍦", Color(0xFFFF8C42)),
     LetterCard("E", "Elma", "🍎", Color(0xFFFF595E)),
     LetterCard("F", "Fil", "🐘", Color(0xFF8E63F5)),
     LetterCard("G", "Güneş", "☀️", Color(0xFFFFC933)),
+    LetterCard("Ğ", "Dağ", "⛰️", Color(0xFF78909C), "Dağ kelimesinin içinde hangi harf var?", "Ğ harfi. Dağ kelimesinin sonunda ğ sesini duyuyor musun?"),
+    LetterCard("H", "Havuç", "🥕", Color(0xFFFF8C42)),
+    LetterCard("I", "Ihlamur", "🌳", Color(0xFF5B9A68)),
+    LetterCard("İ", "İnek", "🐄", Color(0xFF6AA6D9)),
+    LetterCard("J", "Jet", "🛩️", Color(0xFF6D83B5)),
     LetterCard("K", "Kedi", "🐱", Color(0xFFFFA94D)),
+    LetterCard("L", "Limon", "🍋", Color(0xFFFFD43B)),
     LetterCard("M", "Muz", "🍌", Color(0xFFFFD43B)),
+    LetterCard("N", "Nar", "🍎", Color(0xFFB83250)),
+    LetterCard("O", "Okul", "🏫", Color(0xFF4C9F70)),
     LetterCard("Ö", "Ördek", "🦆", Color(0xFF42C767)),
     LetterCard("P", "Panda", "🐼", Color(0xFF14B8A6)),
+    LetterCard("R", "Robot", "🤖", Color(0xFF7C78D4)),
+    LetterCard("S", "Su", "💧", Color(0xFF3AA8FF)),
     LetterCard("Ş", "Şemsiye", "☂️", Color(0xFF9B6DFF)),
     LetterCard("T", "Tavşan", "🐰", Color(0xFFFF66A3)),
     LetterCard("U", "Uçak", "✈️", Color(0xFF3AA8FF)),
+    LetterCard("Ü", "Üzüm", "🍇", Color(0xFF8E63F5)),
+    LetterCard("V", "Vazo", "🏺", Color(0xFFB58A61)),
     LetterCard("Y", "Yıldız", "⭐", Color(0xFFFFB820)),
     LetterCard("Z", "Zürafa", "🦒", Color(0xFFFF8C42))
 )
@@ -109,12 +124,19 @@ fun LettersGameScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
-    var targetIndex by remember { mutableIntStateOf(0) }
-    var questionStartedAt by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
-    val target = TurkishLetters[targetIndex]
+    val letterSet = remember(progress.ageLevel) {
+        when (progress.ageLevel) {
+            com.example.data.AgeLevel.AGE_3_4 -> TurkishLetters.filter { it.letter in setOf("A", "E", "I", "İ", "O", "Ö", "U", "Ü") }
+            com.example.data.AgeLevel.AGE_5_6 -> TurkishLetters.filter { it.letter in setOf("A", "B", "C", "Ç", "D", "E", "G", "H", "İ", "K", "M", "O", "S", "T", "U", "Y") }
+            com.example.data.AgeLevel.AGE_7_8, com.example.data.AgeLevel.AGE_9_10 -> TurkishLetters
+        }
+    }
+    var targetIndex by remember(progress.ageLevel) { mutableIntStateOf(0) }
+    var questionStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
+    val target = letterSet[targetIndex % letterSet.size]
 
-    val choices = remember(targetIndex) {
-        val distractors = TurkishLetters.filter { it.letter != target.letter }
+    val choices = remember(targetIndex, progress.ageLevel) {
+        val distractors = letterSet.filter { it.letter != target.letter }
             .shuffled(Random(System.nanoTime()))
             .take(3)
         (listOf(target) + distractors).shuffled(Random(System.nanoTime() + 9))
@@ -128,7 +150,7 @@ fun LettersGameScreen(
     val shake = remember { Animatable(0f) }
 
     fun speakPrompt() {
-        soundManager.speak("${target.letter} harfi! ${target.word}! ${target.letter} harfini bulabilir misin?")
+        soundManager.speak(target.spokenPrompt)
     }
 
     LaunchedEffect(targetIndex) {
@@ -154,7 +176,7 @@ fun LettersGameScreen(
                 cardScale.animateTo(1.16f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                 cardScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
                 delay(1300)
-                targetIndex = (targetIndex + 1) % TurkishLetters.size
+                targetIndex = (targetIndex + 1) % letterSet.size
             }
         } else {
             wrongLetter = card.letter
@@ -230,7 +252,7 @@ fun LettersGameScreen(
                         color = InkPrimary
                     )
                     Text(
-                        text = "İlk harfi hangisi?",
+                        text = target.questionPrompt,
                         style = MaterialTheme.typography.bodyMedium,
                         color = InkSecondary
                     )
