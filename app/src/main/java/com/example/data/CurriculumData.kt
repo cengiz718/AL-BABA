@@ -237,6 +237,15 @@ internal fun adaptiveDifficultyLevels(ageLevel: AgeLevel, recommendedDifficulty:
     return setOf(ageDifficulty, targetDifficulty)
 }
 
+internal fun selectAdaptiveQuestions(
+    topic: CurriculumTopic,
+    ageLevel: AgeLevel,
+    recommendedDifficulty: Int?
+): List<TopicQuestion> {
+    val allowedDifficulties = adaptiveDifficultyLevels(ageLevel, recommendedDifficulty)
+    return topic.questions.filter { it.difficulty in allowedDifficulties }.ifEmpty { topic.questions }
+}
+
 private fun generateQuestionsForTopic(topicId:String):List<TopicQuestion> {
     val seeds=questionBank[topicId].orEmpty()
     return seeds.mapIndexed { index,item ->
