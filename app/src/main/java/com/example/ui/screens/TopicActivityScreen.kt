@@ -55,6 +55,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.audio.SoundManager
 import com.example.data.CurriculumTopic
+import com.example.data.OfflineLearningPlan
+import com.example.data.adaptiveDifficultyLevels
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
@@ -71,6 +73,7 @@ import kotlin.math.roundToInt
 fun TopicActivityScreen(
     topic: CurriculumTopic,
     progress: PlayerProgress,
+    learningPlan: OfflineLearningPlan,
     soundManager: SoundManager,
     onQuestionSolved: () -> Unit,
     onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
@@ -81,9 +84,14 @@ fun TopicActivityScreen(
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
 
+    // Freeze the recommended difficulty for this visit so a wrong answer never
+    // changes the question while the child is still trying to solve it.
     val activeQuestions = remember(topic.id, progress.ageLevel) {
-        val ageStart = progress.ageLevel.id.substringBefore("_").toIntOrNull() ?: 5
-        topic.questions.filter { ageStart in it.minAge..it.maxAge }.ifEmpty { topic.questions }
+        val recommendedDifficulty = learningPlan.insights
+            .firstOrNull { it.skillId == topic.id }
+            ?.suggestedDifficulty
+        val allowedDifficulties = adaptiveDifficultyLevels(progress.ageLevel, recommendedDifficulty)
+        topic.questions.filter { it.difficulty in allowedDifficulties }.ifEmpty { topic.questions }
     }
     var qIndex by remember(topic.id, progress.ageLevel) { mutableIntStateOf(0) }
     val question = activeQuestions[qIndex.coerceIn(0, activeQuestions.lastIndex)]
