@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,6 +56,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.components.TactileButton
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
@@ -238,23 +239,40 @@ fun LettersGameScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            TactileButton(
-                text = "Sesi Dinle",
-                onClick = { speakPrompt() },
-                color = TealSecondary,
-                shadowColor = TealDark,
-                testTag = "letter_listen_button",
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Rounded.VolumeUp,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                TactileButton(
+                    text = "Soruyu Dinle",
+                    onClick = { speakPrompt() },
+                    modifier = Modifier.weight(1f),
+                    color = TealSecondary,
+                    shadowColor = TealDark,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                    testTag = "letter_listen_button",
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Rounded.VolumeUp,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                )
+                SpeakChoicesButton(
+                    choices = choices.map { "${it.letter}. ${it.word}" },
+                    soundManager = soundManager,
+                    accentColor = TealSecondary,
+                    testTag = "letter_speak_choices_button",
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                    modifier = Modifier.weight(1f)
+                )
+            }
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             // 2x2 Big chunky 3D letter choices
             Column(
@@ -307,19 +325,7 @@ fun LettersGameScreen(
                                         color = if (isCorrect) Color.White else card.color,
                                         textAlign = TextAlign.Center
                                     )
-                                    IconButton(
-                                        onClick = {
-                                            soundManager.speak("${card.letter}. ${card.word}")
-                                        },
-                                        modifier = Modifier.size(42.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.VolumeUp,
-                                            contentDescription = "${card.letter} harfini ve ${card.word} kelimesini sesli oku",
-                                            tint = if (isCorrect) Color.White else card.color,
-                                            modifier = Modifier.size(22.dp)
-                                        )
-                                    }
+
                                 }
                             }
                         }
