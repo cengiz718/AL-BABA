@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -243,7 +244,7 @@ fun TopicActivityScreen(
             Spacer(modifier = Modifier.height(10.dp))
 
             TactileButton(
-                text = "Tüm Seçenekleri Sırayla Dinle",
+                text = stringResource(R.string.btn_speak_all_choices),
                 onClick = {
                     question.options.forEachIndexed { index, option ->
                         soundManager.speak(option.second, flush = index == 0)
