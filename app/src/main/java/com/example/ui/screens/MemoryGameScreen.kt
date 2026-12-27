@@ -41,6 +41,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -223,6 +227,14 @@ fun MemoryGameScreen(
                             .scale(scale)
                             .height(108.dp)
                             .testTag("memory_card_$idx")
+                            .semantics {
+                                contentDescription = when {
+                                    isMatched -> "${MemorySpokenLabels[card.emoji] ?: "Resim"}, eşleşti"
+                                    isFaceUp -> MemorySpokenLabels[card.emoji] ?: "Açık resim"
+                                    else -> "Kapalı hafıza kartı, açmak için seç"
+                                }
+                                role = Role.Button
+                            }
                             .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(26.dp))
                             .background(
