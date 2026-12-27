@@ -58,7 +58,7 @@ import com.example.R
 import com.example.audio.SoundManager
 import com.example.data.CurriculumTopic
 import com.example.data.OfflineLearningPlan
-import com.example.data.adaptiveDifficultyLevels
+import com.example.data.selectAdaptiveQuestions
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
@@ -92,8 +92,7 @@ fun TopicActivityScreen(
         val recommendedDifficulty = learningPlan.insights
             .firstOrNull { it.skillId == topic.id }
             ?.suggestedDifficulty
-        val allowedDifficulties = adaptiveDifficultyLevels(progress.ageLevel, recommendedDifficulty)
-        topic.questions.filter { it.difficulty in allowedDifficulties }.ifEmpty { topic.questions }
+        selectAdaptiveQuestions(topic, progress.ageLevel, recommendedDifficulty)
     }
     var qIndex by remember(topic.id, progress.ageLevel) { mutableIntStateOf(0) }
     val question = activeQuestions[qIndex.coerceIn(0, activeQuestions.lastIndex)]
