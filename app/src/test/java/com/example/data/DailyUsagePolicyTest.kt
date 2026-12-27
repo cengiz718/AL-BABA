@@ -24,6 +24,14 @@ class DailyUsagePolicyTest {
         assertEquals(895, DailyUsagePolicy.addSeconds(880, 15, 895))
     }
 
+    @Test fun usageTimerShortensFinalTickToStopAtExactLimit() {
+        assertEquals(15, DailyUsagePolicy.nextUsageTickSeconds(0, 15))
+        assertEquals(15, DailyUsagePolicy.nextUsageTickSeconds(885, 15))
+        assertEquals(1, DailyUsagePolicy.nextUsageTickSeconds(899, 15))
+        assertEquals(0, DailyUsagePolicy.nextUsageTickSeconds(900, 15))
+        assertEquals(0, DailyUsagePolicy.nextUsageTickSeconds(1_900, 30))
+    }
+
     @Test fun dailyLimitDialogReturnsAfterParentSettingsClose() {
         assertFalse(DailyUsagePolicy.shouldShowLimitDialog(15, 15, true, false))
         assertTrue(DailyUsagePolicy.shouldShowLimitDialog(15, 15, false, false))
