@@ -111,6 +111,14 @@ class LearningReportFormatterTest {
         assertTrue(report.contains("dört bilim deneyi sonrasındaki bilgi sorularından"))
     }
 
+    @Test fun originalHeroSkillTitleAppearsInParentReport() {
+        val plan = OfflineLearningEngine.analyze(
+            listOf(LearningAttempt("hero_wolf", true, 8_000L, 1L))
+        )
+        val report = LearningReportFormatter.format("Ada", "5–6 yaş", 1, 15, 1, 30, plan)
+        assertTrue(report.contains("Yıldız Kahraman ve Bilge Kurt"))
+    }
+
     @Test fun emptyReportDoesNotInventSkillResults() {
         val report = LearningReportFormatter.format(
             childName = " ",
