@@ -290,13 +290,15 @@ fun ShapesGameScreen(
             ) {
                 MatchMode.entries.forEach { m ->
                     val selected = mode == m
+                    var modeFocused by remember(m) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
+                            .onFocusChanged { modeFocused = it.isFocused }
                             .clip(RoundedCornerShape(50))
                             .background(if (selected) TealSecondary else Color.White)
                             .border(
-                                width = 2.dp,
-                                color = if (selected) TealSecondary else TealSecondary.copy(alpha = 0.25f),
+                                width = if (modeFocused) 4.dp else 2.dp,
+                                color = if (modeFocused) Color(0xFF1677B8) else if (selected) TealSecondary else TealSecondary.copy(alpha = 0.25f),
                                 shape = RoundedCornerShape(50)
                             )
                             .clickable {
