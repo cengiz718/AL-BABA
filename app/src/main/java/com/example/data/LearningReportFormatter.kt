@@ -45,6 +45,7 @@ object LearningReportFormatter {
                     "science_magnet" -> "Bilim: Mıknatıslar"
                     "science_plant" -> "Bilim: Bitki Çimlenmesi"
                     "science_float" -> "Bilim: Yüzen ve Batan"
+                    "hero_wolf" -> "Yıldız Kahraman ve Bilge Kurt"
                     else -> CurriculumTopics.firstOrNull { it.id == insight.skillId }?.title ?: insight.skillId
                 }
                 appendLine("- $skillTitle: %${insight.accuracyPercent} genel başarı, %${insight.recentAccuracyPercent} son yanıt başarısı, ${insight.attempts} deneme.")
