@@ -23,4 +23,10 @@ object DailyUsagePolicy {
         resetConfirmationOpen: Boolean
     ): Boolean = usedMinutes >= limitMinutes.coerceAtLeast(1) &&
         !parentSettingsOpen && !resetConfirmationOpen
+
+    fun secondsUntilLimit(usedSeconds: Int, limitMinutes: Int): Int =
+        (limitMinutes.coerceAtLeast(1) * 60 - usedSeconds.coerceAtLeast(0)).coerceAtLeast(0)
+
+    fun nextUsageTickSeconds(usedSeconds: Int, limitMinutes: Int): Int =
+        secondsUntilLimit(usedSeconds, limitMinutes).coerceAtMost(15)
 }
