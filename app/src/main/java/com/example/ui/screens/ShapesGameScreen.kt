@@ -217,7 +217,11 @@ fun ShapesGameScreen(
             MatchMode.SHAPE -> option.shape == challenge.target.shape
             MatchMode.BOTH -> option.shape == challenge.target.shape && option.color == challenge.target.color
         }
-        val skillId = when (mode) {\n            MatchMode.COLOR -> "shape_color"\n            MatchMode.SHAPE -> "shape_form"\n            MatchMode.BOTH -> "shape_combined"\n        }
+        val skillId = when (mode) {
+            MatchMode.COLOR -> "shape_color"
+            MatchMode.SHAPE -> "shape_form"
+            MatchMode.BOTH -> "shape_combined"
+        }
         onAnswerAttempt(skillId, matched, SystemClock.elapsedRealtime() - challengeStartedAt)
         if (matched) {
             isSolved = true
