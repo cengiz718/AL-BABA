@@ -42,6 +42,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.example.alibaba.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -96,7 +98,7 @@ fun TopicActivityScreen(
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
             soundManager.playSuccessChime()
             soundManager.speak(question.praiseSpeech)
-            confettiMessage = "Aferin Kâşif!"
+            confettiMessage = contextString(R.string.praise)
             confettiKey += 1
             onQuestionSolved()
             scope.launch {
@@ -109,7 +111,7 @@ fun TopicActivityScreen(
             wrongIdx = index
             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             soundManager.playGentleRetry()
-            soundManager.speak("Tekrar dene bakalım!")
+            soundManager.speak(contextString(R.string.try_again))
             scope.launch {
                 listOf(-12f, 12f, -8f, 8f, 0f).forEach { shake.animateTo(it, tween(45)) }
                 delay(300)
@@ -203,7 +205,7 @@ fun TopicActivityScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             TactileButton(
-                text = "Soruyu Dinle",
+                text = contextString(R.string.listen_question),
                 onClick = { soundManager.speak(question.speechPrompt) },
                 color = topic.accentColor,
                 shadowColor = topic.accentColor.copy(alpha = 0.72f),
