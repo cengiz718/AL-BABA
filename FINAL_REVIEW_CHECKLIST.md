@@ -38,7 +38,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 
 ## 5. Telif ve yayın
 - [ ] Görsel, font, karakter adı, marka ve hikâye uyarlaması açısından telif/marka denetimi yapılır (eski çizgi roman kahramanı adı özgün genel kahraman adıyla değiştirildi; eski beceri kayıtları yeni konu kimliğine taşınır)
-- [ ] Mevcut JPG/PNG ve TTF dosyalarının kaynağı/lisansı doğrulanır
+- [ ] Mevcut JPG/PNG ve launcher PNG görsellerinin kaynağı/lisansı doğrulanır; Fredoka/Nunito için SIL OFL 1.1 lisans metinleri eklendi, mevcut TTF ikililerinin upstream sürüm hash'i eşleştirilir
 - [ ] Kaynağı doğrulanamayan görseller/fontlar özgün veya sistem varlıklarıyla değiştirilir
 - [ ] Harici ses, müzik, video, font veya veri seti lisansları kaydedilir
 - [ ] Dokuz dilde tüm ekran, soru, açıklama ve sesli yönergelerin çevirileri tamamlanır (seçenekleri sesli oku ve tüm seçenekleri sırayla dinle düğmelerinin etiketleri dokuz dilde eklendi; uygulamanın geri kalan sabit Türkçe içerikleri henüz tam çevrilmedi)
@@ -48,7 +48,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 ## Şu an açık kalan yayın kapıları
 - Dokuz dil için oyun/soru içeriklerinin tamamı henüz çevrilmiş değildir.
 - Bilim deneyi bilgi soruları şu an Türkçe sabit içeriktir; diğer dillerde yerelleştirilmelidir.
-- Depodaki mevcut bazı görsel ve font dosyalarının lisans/kaynakları henüz doğrulanmamıştır.
+- Depodaki mevcut JPG/PNG ve launcher görsellerinin lisans/kaynakları henüz doğrulanmamıştır. Fredoka/Nunito aileleri için SIL OFL 1.1 metinleri eklendi; mevcut TTF ikililerinin upstream hash/sürüm eşleşmesi ayrıca doğrulanmalıdır.
 - Android TV tüm ekranlarında D-pad uçtan uca test edilmemiştir.
 - Gerçek cihaz performans ve çökme testleri henüz yapılmamıştır.
 - Release imza dosyasının varlığı doğrulanmamıştır.
