@@ -13,6 +13,18 @@ class CurriculumContentTest {
         assertEquals(setOf(3, 4), adaptiveDifficultyLevels(AgeLevel.AGE_9_10, 1))
     }
 
+    @Test fun adaptiveSelectorReturnsOnlyAgeAndAdjacentDifficultyQuestions() {
+        val topic = CurriculumTopics.first()
+        val easierAndAgeLevel = selectAdaptiveQuestions(topic, AgeLevel.AGE_5_6, 1)
+        assertEquals(setOf(1, 2), easierAndAgeLevel.map { it.difficulty }.toSet())
+
+        val ageAndHarder = selectAdaptiveQuestions(topic, AgeLevel.AGE_5_6, 4)
+        assertEquals(setOf(2, 3), ageAndHarder.map { it.difficulty }.toSet())
+
+        val youngestBand = selectAdaptiveQuestions(topic, AgeLevel.AGE_3_4, 4)
+        assertEquals(setOf(1, 2), youngestBand.map { it.difficulty }.toSet())
+    }
+
     @Test fun everyTopicHasUniqueQuestionsAndValidAnswers() {
         assertEquals(25, CurriculumTopics.size)
         CurriculumTopics.forEach { topic ->
