@@ -284,7 +284,7 @@ fun LettersGameScreen(
                                     .border(
                                         width = if (hasFocus) 6.dp else 3.5.dp,
                                         color = when {
-                                            hasFocus -> SkyBlueDark
+                                            hasFocus -> Color(0xFF1677B8)
                                             isCorrect -> MeadowGreen
                                             isWrong -> CoralPrimary
                                             else -> card.color.copy(alpha = 0.5f)
