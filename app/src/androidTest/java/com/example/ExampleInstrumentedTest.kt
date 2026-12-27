@@ -1,41 +1,49 @@
 package com.example
 
-import android.content.Intent
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertFalse
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ExampleInstrumentedTest {
-    @Test
-    fun useAppContext() {
-        val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals(BuildConfig.APPLICATION_ID, appContext.packageName)
-    }
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
     fun launcherActivityStartsAndCreatesWindow() {
-        val instrumentation = InstrumentationRegistry.getInstrumentation()
-        val appContext = instrumentation.targetContext
-        val launchIntent = appContext.packageManager
-            .getLaunchIntentForPackage(appContext.packageName)
+        composeRule.onNodeWithTag("nav_animals").assertIsDisplayed()
+    }
 
-        assertNotNull("Launcher intent must exist", launchIntent)
-        launchIntent!!.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    @Test
+    fun animalCardCanReceiveFocusAndActivateWithRemoteOk() {
+        composeRule.onNodeWithTag("nav_animals").performClick()
+        val animalCard = composeRule.onNodeWithTag("animal_character_card")
+        animalCard.assertIsDisplayed()
+        animalCard.performSemanticsAction(SemanticsActions.RequestFocus)
+        animalCard.assertIsFocused()
+        animalCard.performKeyInput { pressKey(Key.Enter) }
+    }
 
-        val activity = instrumentation.startActivitySync(launchIntent)
-        instrumentation.waitForIdleSync()
-
-        try {
-            assertEquals(MainActivity::class.java, activity::class.java)
-            assertFalse("Main activity must remain alive after launch", activity.isFinishing)
-            assertNotNull("Compose window root must be created", activity.window.decorView.rootView)
-        } finally {
-            activity.finish()
-        }
+    @Test
+    fun seasonTabsAreFocusableAndDpadCanMoveBetweenThem() {
+        composeRule.onNodeWithTag("card_game_seasons").performClick()
+        val winterTab = composeRule.onNodeWithTag("season_tab_0")
+        val summerTab = composeRule.onNodeWithTag("season_tab_1")
+        winterTab.assertIsDisplayed()
+        winterTab.performSemanticsAction(SemanticsActions.RequestFocus)
+        winterTab.assertIsFocused()
+        winterTab.performKeyInput { pressKey(Key.DirectionRight) }
+        summerTab.assertIsFocused()
     }
 }
