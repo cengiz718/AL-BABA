@@ -35,18 +35,20 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            val trLocale = Locale.Builder().setLanguage("tr").setRegion("TR").build()
-            val result = tts?.setLanguage(trLocale)
-            if (result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED) {
-                tts?.setPitch(1.12f)
-                tts?.setSpeechRate(0.92f)
-                ttsReady = true
+            val preferredLocale = SpeechLocaleResolver.resolve(Locale.getDefault())
+            val preferredResult = tts?.setLanguage(preferredLocale)
+            val languageResult = if (
+                preferredResult == TextToSpeech.LANG_MISSING_DATA ||
+                preferredResult == TextToSpeech.LANG_NOT_SUPPORTED
+            ) {
+                tts?.setLanguage(Locale.forLanguageTag("en-US"))
             } else {
-                // Fallback so TTS still initializes gracefully on devices lacking Turkish voice pack
-                tts?.setPitch(1.08f)
-                tts?.setSpeechRate(0.92f)
-                ttsReady = true
+                preferredResult
             }
+            tts?.setPitch(1.12f)
+            tts?.setSpeechRate(0.92f)
+            ttsReady = languageResult != TextToSpeech.LANG_MISSING_DATA &&
+                languageResult != TextToSpeech.LANG_NOT_SUPPORTED
         }
     }
 
