@@ -17,9 +17,11 @@ class CurriculumContentTest {
         val topic = CurriculumTopics.first()
         val easierAndAgeLevel = selectAdaptiveQuestions(topic, AgeLevel.AGE_5_6, 1)
         assertEquals(setOf(1, 2), easierAndAgeLevel.map { it.difficulty }.toSet())
+        assertEquals(4, easierAndAgeLevel.size)
 
         val ageAndHarder = selectAdaptiveQuestions(topic, AgeLevel.AGE_5_6, 4)
         assertEquals(setOf(2, 3), ageAndHarder.map { it.difficulty }.toSet())
+        assertEquals(4, ageAndHarder.size)
 
         val youngestBand = selectAdaptiveQuestions(topic, AgeLevel.AGE_3_4, 4)
         assertEquals(setOf(1, 2), youngestBand.map { it.difficulty }.toSet())
@@ -27,8 +29,9 @@ class CurriculumContentTest {
 
     @Test fun everyTopicHasUniqueQuestionsAndValidAnswers() {
         assertEquals(25, CurriculumTopics.size)
+        assertEquals(200, CurriculumTopics.sumOf { it.questions.size })
         CurriculumTopics.forEach { topic ->
-            assertEquals("Unexpected question count for ${topic.id}", 4, topic.questions.size)
+            assertEquals("Unexpected question count for ${topic.id}", 8, topic.questions.size)
             assertEquals("Repeated prompts in ${topic.id}", topic.questions.size, topic.questions.map { it.prompt }.toSet().size)
             topic.questions.forEach { question ->
                 assertTrue(question.correctIndex in question.options.indices)
@@ -40,6 +43,7 @@ class CurriculumContentTest {
             }
             assertEquals(setOf(3, 5, 7, 9), topic.questions.map { it.minAge }.toSet())
             assertEquals(setOf(1, 2, 3, 4), topic.questions.map { it.difficulty }.toSet())
+            assertEquals(listOf(2, 2, 2, 2), (1..4).map { level -> topic.questions.count { it.difficulty == level } })
         }
     }
 }
