@@ -27,6 +27,7 @@ class CurriculumContentTest {
                 assertEquals((question.minAge - 3) / 2 + 1, question.difficulty)
             }
             assertEquals(setOf(3, 5, 7, 9), topic.questions.map { it.minAge }.toSet())
+            assertEquals(setOf(1, 2, 3, 4), topic.questions.map { it.difficulty }.toSet())
         }
     }
 }
