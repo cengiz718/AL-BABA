@@ -4,8 +4,14 @@ package com.example.data
 object DailyUsagePolicy {
     fun usedMinutes(totalSeconds: Int): Int = totalSeconds.coerceAtLeast(0) / 60
 
-    fun addSeconds(currentSeconds: Int, additionalSeconds: Int): Int =
-        currentSeconds.coerceAtLeast(0) + additionalSeconds.coerceIn(1, 60)
+    fun addSeconds(
+        currentSeconds: Int,
+        additionalSeconds: Int,
+        maximumSeconds: Int = Int.MAX_VALUE
+    ): Int {
+        val total = currentSeconds.coerceAtLeast(0).toLong() + additionalSeconds.coerceIn(1, 60).toLong()
+        return total.coerceAtMost(maximumSeconds.coerceAtLeast(0).toLong()).toInt()
+    }
 
     fun isLimitReached(totalSeconds: Int, limitMinutes: Int): Boolean =
         usedMinutes(totalSeconds) >= limitMinutes.coerceAtLeast(1)
