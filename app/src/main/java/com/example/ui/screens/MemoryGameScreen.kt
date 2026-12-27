@@ -60,6 +60,12 @@ import kotlin.random.Random
 
 private val MemoryEmojis = listOf("🐱", "🐶", "🐰", "🍎", "⭐", "🎈", "🌸", "🚗", "🦋", "🍉", "🚀", "🐢")
 
+private val MemorySpokenLabels = mapOf(
+    "🐱" to "Kedi", "🐶" to "Köpek", "🐰" to "Tavşan", "🍎" to "Elma",
+    "⭐" to "Yıldız", "🎈" to "Balon", "🌸" to "Çiçek", "🚗" to "Araba",
+    "🦋" to "Kelebek", "🍉" to "Karpuz", "🚀" to "Roket", "🐢" to "Kaplumbağa"
+)
+
 private data class MemoryCard(
     val uid: Int,
     val emoji: String
@@ -117,6 +123,7 @@ fun MemoryGameScreen(
         soundManager.playTap()
         if (flippedIndices.isEmpty()) pairStartedAt = SystemClock.elapsedRealtime()
         flippedIndices.add(index)
+        soundManager.speak(MemorySpokenLabels[deck[index].emoji] ?: "Resim")
 
         if (flippedIndices.size == 2) {
             busy = true
