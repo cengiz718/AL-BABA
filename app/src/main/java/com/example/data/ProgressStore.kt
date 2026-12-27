@@ -42,6 +42,9 @@ internal fun nextUniqueAttemptTimestamp(nowEpochMs: Long, previousAttempts: List
     return nowEpochMs.coerceAtLeast(lastTimestamp + 1L)
 }
 
+internal fun normalizeSkillId(storedId: String): String =
+    if (storedId == "superman_wolf") "hero_wolf" else storedId
+
 data class PlayerProgress(
     val stars: Int = 0,
     val score: Int = 0,
@@ -154,8 +157,7 @@ class ProgressStore(context: Context) {
             if (parts.size != 4) return@mapNotNull null
             val duration = parts[2].toLongOrNull() ?: return@mapNotNull null
             val timestamp = parts[3].toLongOrNull() ?: return@mapNotNull null
-            val skillId = if (parts[0] == "superman_wolf") "hero_wolf" else parts[0]
-            LearningAttempt(skillId, parts[1] == "1", duration, timestamp)
+            LearningAttempt(normalizeSkillId(parts[0]), parts[1] == "1", duration, timestamp)
         }
         .sortedBy { it.occurredAtEpochMs }
 
