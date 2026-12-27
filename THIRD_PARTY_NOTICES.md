@@ -18,7 +18,6 @@ Bu lisanslar fontların uygulama içinde dağıtımına izin verir; font dosyala
 
 Aşağıdaki görseller geliştirme dalında önceden bulunuyordu. Kaynak dosyalarının lisans kanıtı ve ticari dağıtım izni bu çalışma sırasında doğrulanmadı:
 
-- `app/src/main/res/drawable/app_icon_kucuk_kasif.jpg`
 - `app/src/main/res/drawable/img_game_animals.jpg`
 - `app/src/main/res/drawable/img_game_numbers.jpg`
 - `app/src/main/res/drawable/img_game_shapes.jpg`
