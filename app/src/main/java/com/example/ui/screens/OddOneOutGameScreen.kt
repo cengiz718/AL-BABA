@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -212,16 +213,19 @@ fun OddOneOutGameScreen(
                 itemsIndexed(round.items) { idx, emoji ->
                     val isWrong = wrongIdx == idx
                     val isCorrect = solved && idx == round.oddIndex
+                    var hasFocus by remember(idx) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .offset { IntOffset(if (isWrong) shake.value.roundToInt() else 0, 0) }
                             .height(132.dp)
                             .testTag("odd_option_$idx")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(30.dp))
                             .background(Color.White)
                             .border(
-                                width = 3.5.dp,
+                                width = if (hasFocus) 6.dp else 3.5.dp,
                                 color = when {
+                                    hasFocus -> Color(0xFF1677B8)
                                     isCorrect -> MeadowGreen
                                     isWrong -> CoralPrimary
                                     else -> ToyOrange.copy(alpha = 0.30f)
