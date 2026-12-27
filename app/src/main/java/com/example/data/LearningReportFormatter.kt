@@ -15,7 +15,7 @@ object LearningReportFormatter {
         plan: OfflineLearningPlan
     ): String = buildString {
         appendLine("KAŞİFCİ — EBEVEYN GELİŞİM RAPORU")
-        appendLine("Profil: ${childName.trim().ifBlank { "Çocuk" }}")
+        appendLine("Profil: ${sanitizeProfileName(childName).ifBlank { "Çocuk" }}")
         appendLine("Yaş grubu: $ageLabel")
         appendLine("Yıldız: $stars | Puan: $score")
         appendLine("Bugünkü süre: $usedMinutes / $dailyLimitMinutes dakika")
