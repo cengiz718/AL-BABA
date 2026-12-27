@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -273,15 +274,17 @@ fun MathBasketGameScreen(
             ) {
                 itemsIndexed(availableItems, key = { _, item -> item.id }) { _, item ->
                     val collected = collectedIds.contains(item.id)
+                    var itemFocused by remember(item.id) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .height(96.dp)
                             .testTag("basket_item_${item.id}")
+                            .onFocusChanged { itemFocused = it.isFocused }
                             .clip(RoundedCornerShape(24.dp))
                             .background(if (collected) Color(0xFFE8E4DC) else Color.White)
                             .border(
-                                width = 2.5f.dp,
-                                color = if (collected) Color(0xFFC8BFA8) else MeadowGreen.copy(alpha = 0.5f),
+                                width = if (itemFocused) 6.dp else 2.5f.dp,
+                                color = if (itemFocused) Color(0xFF25203A) else if (collected) Color(0xFFC8BFA8) else MeadowGreen.copy(alpha = 0.5f),
                                 shape = RoundedCornerShape(24.dp)
                             )
                             .clickable(enabled = !collected) { collectItem(item) },
