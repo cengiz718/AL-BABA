@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -322,17 +323,20 @@ fun SeasonsGameScreen(
                 round.choices.forEachIndexed { idx, item ->
                     val isWrong = wrongHint == item.second
                     val isCorrect = dressed && item.second == round.correctClothing.second
+                    var hasFocus by remember(item.second) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .offset { IntOffset(if (isWrong) gentleWiggle.value.roundToInt() else 0, 0) }
                             .height(124.dp)
                             .testTag("season_choice_$idx")
+                            .onFocusChanged { hasFocus = it.isFocused }
                             .clip(RoundedCornerShape(28.dp))
                             .background(if (isCorrect) MeadowGreen else Color.White)
                             .border(
-                                width = 3.dp,
+                                width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
+                                    hasFocus -> SkyBlueDark
                                     isCorrect -> MeadowGreen
                                     isWrong -> SunnyTertiary
                                     else -> SkyBlue.copy(alpha = 0.35f)
