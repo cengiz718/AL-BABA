@@ -237,7 +237,7 @@ fun ShadowGameScreen(
                             .border(
                                 width = if (hasFocus) 6.dp else 3.dp,
                                 color = when {
-                                    hasFocus -> SkyBlueDark
+                                    hasFocus -> Color(0xFF1677B8)
                                     solved && item.shape == target.shape -> MeadowGreen
                                     isWrong -> Color(0xFFFF595E)
                                     else -> BerryPurple.copy(alpha = 0.28f)
