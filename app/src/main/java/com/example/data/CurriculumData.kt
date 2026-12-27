@@ -142,7 +142,7 @@ qs("Ağır olmayan nesne nasıldır?","🪶","Hafif","Derin","Geniş","Ağırın
 qs("Gece kelimesinin karşıtı nedir?","🌞","Gündüz","Akşam","Sabah","Gece ve gündüz günün farklı zamanlarıdır."),
 qs("Mavi ile sarı boya karışınca hangi renk olur?","🎨","Yeşil","Mor","Turuncu","Mavi ve sarı karışınca yeşil oluşur.")),
 "language_story" to listOf(
-qs("Kedi sütünü içti ve sonra ___. Cümleyi tamamla.","🐈","Uyudu","Uçtu","Yüzdü","Cümlede anlam bütünlüğü aranır."),
+qs("Kedi yumuşak minderine uzandı ve ___. Cümleyi tamamla.","🐈","Dinlendi","Uçtu","Yüzdü","Cümlede anlam bütünlüğü aranır."),
 qs("'Kitap' kelimesi hangi sesle başlar?","📚","K","M","S","Kitap kelimesinin ilk sesi K'dir."),
 qs("Hikâyede olayların yaşandığı yere ne denir?","🏡","Mekân","Başlık","Nokta","Mekân olayların geçtiği yerdir."),
 qs("Hangisi nezaket sözüdür?","💬","Lütfen","Çekil","Sus","Lütfen ve teşekkür ederim nazik ifadelerdir.")),
