@@ -35,6 +35,13 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
 
     @Volatile
     var voiceEnabled: Boolean = true
+        set(value) {
+            field = value
+            if (!value) {
+                synchronized(pendingSpeech) { pendingSpeech.clear() }
+                runCatching { tts?.stop() }
+            }
+        }
 
     init {
         runCatching {
@@ -86,7 +93,11 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
 
     private fun flushPendingSpeech() {
         synchronized(pendingSpeech) {
-            while (pendingSpeech.isNotEmpty()) {
+            if (!voiceEnabled) {
+                pendingSpeech.clear()
+                return
+            }
+            while (pendingSpeech.isNotEmpty() && voiceEnabled) {
                 val (text, flush) = pendingSpeech.removeFirst()
                 speakNow(text, flush)
             }
@@ -94,6 +105,7 @@ class SoundManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     private fun speakNow(text: String, flush: Boolean) {
+        if (!voiceEnabled || text.isBlank()) return
         runCatching {
             val mode = if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
             tts?.speak(text, mode, null, "kk_${System.nanoTime()}")
