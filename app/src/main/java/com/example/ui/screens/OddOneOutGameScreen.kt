@@ -20,10 +20,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,6 +47,7 @@ import com.example.audio.SoundManager
 import com.example.data.PlayerProgress
 import com.example.ui.components.CelebrationConfettiOverlay
 import com.example.ui.components.GameTopBar
+import com.example.ui.components.SpeakChoicesButton
 import com.example.ui.theme.CoralPrimary
 import com.example.ui.theme.InkPrimary
 import com.example.ui.theme.InkSecondary
@@ -199,7 +196,15 @@ fun OddOneOutGameScreen(
                 color = InkSecondary
             )
 
-            Spacer(modifier = Modifier.height(26.dp))
+            Spacer(modifier = Modifier.height(10.dp))
+            SpeakChoicesButton(
+                choices = round.labels,
+                soundManager = soundManager,
+                accentColor = ToyOrange,
+                testTag = "odd_one_speak_choices_button"
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
 
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 120.dp),
@@ -237,17 +242,7 @@ fun OddOneOutGameScreen(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(text = emoji, fontSize = 54.sp)
-                            IconButton(
-                                onClick = { soundManager.speak(round.labels[idx]) },
-                                modifier = Modifier.size(36.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.VolumeUp,
-                                    contentDescription = "${round.labels[idx]} seçeneğini sesli oku",
-                                    tint = ToyOrange,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
+
                         }
                     }
                 }
