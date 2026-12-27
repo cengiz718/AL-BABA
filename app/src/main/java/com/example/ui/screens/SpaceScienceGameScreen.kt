@@ -42,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -362,6 +363,7 @@ fun SpaceScienceGameScreen(
                         }
                         Spacer(modifier = Modifier.height(6.dp))
                         activeExp.choices.forEachIndexed { index, choice ->
+                            var hasFocus by remember(activeExp.id, index) { mutableStateOf(false) }
                             val isSelected = selectedQuizAnswer == index
                             val isCorrectChoice = index == activeExp.correctChoice
                             val optionColor = when {
@@ -373,9 +375,14 @@ fun SpaceScienceGameScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(vertical = 3.dp)
+                                    .onFocusChanged { hasFocus = it.isFocused }
                                     .clip(RoundedCornerShape(14.dp))
                                     .background(optionColor)
-                                    .border(1.5.dp, optionColor.copy(alpha = 0.9f), RoundedCornerShape(14.dp))
+                                    .border(
+                                        width = if (hasFocus) 4.dp else 1.5.dp,
+                                        color = if (hasFocus) Color(0xFF1677B8) else optionColor.copy(alpha = 0.9f),
+                                        shape = RoundedCornerShape(14.dp)
+                                    )
                                     .clickable(enabled = !quizSolved) {
                                         val correct = index == activeExp.correctChoice
                                         selectedQuizAnswer = index
