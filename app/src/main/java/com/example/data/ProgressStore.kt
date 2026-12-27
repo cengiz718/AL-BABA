@@ -217,7 +217,8 @@ class ProgressStore(context: Context) {
         val current = if (prefs.getString(KEY_USAGE_DAY, null) == today) {
             prefs.getInt(KEY_USAGE_SECONDS, 0).coerceAtLeast(0)
         } else 0
-        val updated = DailyUsagePolicy.addSeconds(current, seconds)
+        val maximumSeconds = _progress.value.dailyLimitMinutes.coerceAtLeast(1) * 60
+        val updated = DailyUsagePolicy.addSeconds(current, seconds, maximumSeconds)
         prefs.edit()
             .putString(KEY_USAGE_DAY, today)
             .putInt(KEY_USAGE_SECONDS, updated)
