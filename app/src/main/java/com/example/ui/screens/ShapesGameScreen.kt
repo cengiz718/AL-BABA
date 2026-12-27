@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -157,6 +158,7 @@ fun ShapesGameScreen(
     progress: PlayerProgress,
     soundManager: SoundManager,
     onMatchSuccess: () -> Unit,
+    onAnswerAttempt: (skillId: String, isCorrect: Boolean, durationMs: Long) -> Unit,
     onToggleSound: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -167,6 +169,7 @@ fun ShapesGameScreen(
     var mode by remember { mutableStateOf(MatchMode.BOTH) }
     var round by remember(progress.ageLevel) { mutableIntStateOf(0) }
     var challenge by remember(progress.ageLevel) { mutableStateOf(generateChallenge(MatchMode.BOTH, 0, progress.ageLevel)) }
+    var challengeStartedAt by remember(progress.ageLevel) { mutableStateOf(SystemClock.elapsedRealtime()) }
     var isSolved by remember { mutableStateOf(false) }
     var confettiKey by remember { mutableIntStateOf(0) }
     var confettiMessage by remember { mutableStateOf<String?>(null) }
@@ -204,6 +207,7 @@ fun ShapesGameScreen(
         wrongOptionId = null
         round += 1
         challenge = generateChallenge(newMode, round, progress.ageLevel)
+        challengeStartedAt = SystemClock.elapsedRealtime()
     }
 
     fun checkAnswer(option: ShapeOption) {
@@ -213,6 +217,8 @@ fun ShapesGameScreen(
             MatchMode.SHAPE -> option.shape == challenge.target.shape
             MatchMode.BOTH -> option.shape == challenge.target.shape && option.color == challenge.target.color
         }
+        val skillId = when (mode) {\n            MatchMode.COLOR -> "shape_color"\n            MatchMode.SHAPE -> "shape_form"\n            MatchMode.BOTH -> "shape_combined"\n        }
+        onAnswerAttempt(skillId, matched, SystemClock.elapsedRealtime() - challengeStartedAt)
         if (matched) {
             isSolved = true
             wrongOptionId = null
