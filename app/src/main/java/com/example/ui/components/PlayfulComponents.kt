@@ -131,8 +131,8 @@ fun TactileButton(
             .minimumInteractiveComponentSize()
             .onFocusChanged { isFocused = it.isFocused }
             .border(
-                width = if (isFocused) 3.dp else 0.dp,
-                color = Color.White,
+                width = if (isFocused) 5.dp else 0.dp,
+                color = if (isFocused) BerryPurple else Color.Transparent,
                 shape = shape
             )
             .clickable(
