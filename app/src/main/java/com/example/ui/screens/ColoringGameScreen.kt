@@ -94,6 +94,44 @@ private val CrayonPalette = listOf(
     "Kahve" to Color(0xFF8D5524)
 )
 
+private data class ColoringRegion(val id: String, val label: String, val emoji: String)
+
+private fun coloringRegions(pageId: String): List<ColoringRegion> = when (pageId) {
+    "house" -> listOf(
+        ColoringRegion("grass", "Çimen", "🌱"),
+        ColoringRegion("sun", "Güneş", "☀️"),
+        ColoringRegion("wall", "Duvar", "🏠"),
+        ColoringRegion("roof", "Çatı", "🔺"),
+        ColoringRegion("door", "Kapı", "🚪"),
+        ColoringRegion("win_l", "Sol pencere", "🪟"),
+        ColoringRegion("win_r", "Sağ pencere", "🪟")
+    )
+    "flower" -> listOf(
+        ColoringRegion("stem", "Gövde", "🌿"),
+        ColoringRegion("leaf_l", "Sol yaprak", "🍃"),
+        ColoringRegion("leaf_r", "Sağ yaprak", "🍃"),
+        ColoringRegion("center", "Orta", "🌼"),
+        ColoringRegion("petal_tl", "Sol üst taç", "🌸"),
+        ColoringRegion("petal_tr", "Sağ üst taç", "🌸"),
+        ColoringRegion("petal_bl", "Sol alt taç", "🌸"),
+        ColoringRegion("petal_br", "Sağ alt taç", "🌸")
+    )
+    "butterfly" -> listOf(
+        ColoringRegion("body", "Gövde", "🦋"),
+        ColoringRegion("wing_tl", "Sol üst kanat", "🪽"),
+        ColoringRegion("wing_tr", "Sağ üst kanat", "🪽"),
+        ColoringRegion("wing_bl", "Sol alt kanat", "🪽"),
+        ColoringRegion("wing_br", "Sağ alt kanat", "🪽")
+    )
+    else -> listOf(
+        ColoringRegion("head", "Baş", "🐟"),
+        ColoringRegion("body", "Gövde", "🐠"),
+        ColoringRegion("tail", "Kuyruk", "🐟"),
+        ColoringRegion("fin_top", "Üst yüzgeç", "🫧"),
+        ColoringRegion("fin_bottom", "Alt yüzgeç", "🫧")
+    )
+}
+
 @Composable
 fun ColoringGameScreen(
     progress: PlayerProgress,
@@ -182,7 +220,7 @@ fun ColoringGameScreen(
 
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "Önce renk seç, sonra resmin bir yerine dokun!",
+                text = "Renk seç; kumandayla aşağıdaki bölge adlarını seç veya ekrana dokun!",
                 style = MaterialTheme.typography.bodyMedium,
                 color = InkSecondary
             )
@@ -344,6 +382,26 @@ fun ColoringGameScreen(
                             drawCircle(outline, 8f, Offset(w * 0.21f, h * 0.44f))
                         }
                     }
+                }
+            }
+
+            LazyRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                itemsIndexed(coloringRegions(page.id), key = { _, region -> region.id }) { _, region ->
+                    val regionPainted = partColors.containsKey(region.id)
+                    TactileButton(
+                        text = "${region.emoji} ${region.label}",
+                        onClick = { paintPart(region.id) },
+                        color = if (regionPainted) activeColor else Color.White,
+                        contentColor = if (regionPainted) Color.White else InkPrimary,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        cornerRadius = 16.dp,
+                        testTag = "coloring_region_${region.id}"
+                    )
                 }
             }
 
