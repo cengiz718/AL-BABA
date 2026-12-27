@@ -19,6 +19,11 @@ class ProgressStorePolicyTest {
         assertEquals(12_000L, nextUniqueAttemptTimestamp(12_000L, history))
     }
 
+    @Test fun legacyHeroSkillIdMigratesToOriginalTopicId() {
+        assertEquals("hero_wolf", normalizeSkillId("superman_wolf"))
+        assertEquals("math_plus", normalizeSkillId("math_plus"))
+    }
+
     @Test fun emptyHistoryUsesCurrentClock() {
         assertEquals(5_000L, nextUniqueAttemptTimestamp(5_000L, emptyList()))
     }
