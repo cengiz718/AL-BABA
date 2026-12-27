@@ -351,7 +351,7 @@ fun ParentPanelDialog(
                     )
                     Text(learningPlan.parentSummary, style = MaterialTheme.typography.bodySmall, color = InkSecondary)
                     Text(
-                        "Önerilen tekrar sayısı: ${learningPlan.suggestedQuestionCount} soru",
+                        "Önerilen soru hedefi: ${learningPlan.suggestedQuestionCount} soru",
                         style = MaterialTheme.typography.bodySmall,
                         color = TealSecondary,
                         fontWeight = FontWeight.Bold
