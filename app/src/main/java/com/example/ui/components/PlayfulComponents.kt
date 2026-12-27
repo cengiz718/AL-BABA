@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.audio.SoundManager
 import com.example.data.StickerItem
 import com.example.ui.theme.BerryPurple
 import com.example.ui.theme.CoralDark
@@ -178,6 +179,34 @@ fun TactileButton(
         // Subtle inner height spacer so layout respects lip
         Spacer(modifier = Modifier.height(lipHeight))
     }
+}
+
+@Composable
+fun SpeakChoicesButton(
+    choices: List<String>,
+    soundManager: SoundManager,
+    accentColor: Color = CoralPrimary,
+    testTag: String = "speak_choices_button"
+) {
+    if (choices.isEmpty()) return
+    TactileButton(
+        text = "Seçenekleri Dinle",
+        onClick = {
+            choices.forEachIndexed { index, choice ->
+                soundManager.speak(choice, flush = index == 0)
+            }
+        },
+        color = accentColor,
+        shadowColor = accentColor.copy(alpha = 0.62f),
+        testTag = testTag,
+        leadingIcon = {
+            Icon(
+                imageVector = Icons.Rounded.VolumeUp,
+                contentDescription = null,
+                tint = Color.White
+            )
+        }
+    )
 }
 
 @Composable
