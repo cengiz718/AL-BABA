@@ -5,7 +5,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 ## 1. Kod ve derleme
 - [ ] Tüm Kotlin/Compose kaynaklarında statik inceleme
 - [ ] Debug derlemesi ve kaynak derleme hatalarının giderilmesi (kullanılmayan Room/KSP bağımlılıkları çıkarıldı; derleme son incelemede doğrulanacak)
-- [ ] Birim testleri: öğrenme motoru, müfredat, günlük süre politikası ve aynı milisaniyede yinelenen öğrenme kayıtlarının korunması (yeni politika testi eklendi; henüz çalıştırılmadı)
+- [ ] Birim testleri: öğrenme motoru, müfredat, günlük süre politikası, ebeveyn ayarları kapatılınca süre sınırının yeniden uygulanması ve aynı milisaniyede yinelenen öğrenme kayıtlarının korunması (politika testleri eklendi; henüz çalıştırılmadı)
 - [ ] UI/regresyon testleri ve çökme kontrolü
 - [ ] Paket adı, sürüm numarası ve uygulama etiketi kontrolü
 
