@@ -626,6 +626,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
             confirmButton = {
                 TextButton(
                     modifier = Modifier
+                        .testTag("reset_confirm_yes")
                         .onFocusChanged { resetConfirmFocused = it.isFocused }
                         .border(
                             width = if (resetConfirmFocused) 4.dp else 0.dp,
@@ -643,6 +644,7 @@ private fun KucukKasifApp(context: ComponentActivity) {
             dismissButton = {
                 TextButton(
                     modifier = Modifier
+                        .testTag("reset_confirm_cancel")
                         .onFocusChanged { resetCancelFocused = it.isFocused }
                         .border(
                             width = if (resetCancelFocused) 4.dp else 0.dp,
