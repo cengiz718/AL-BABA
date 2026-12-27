@@ -105,7 +105,14 @@ private data class BottomNavDest(
 @Composable
 private fun KucukKasifApp(context: ComponentActivity) {
     val progressStore = remember { ProgressStore(context) }
-    val soundManager = remember { SoundManager(context) }
+    val soundManager = remember {
+        val initialProgress = progressStore.progress.value
+        SoundManager(
+            context = context,
+            initialSoundEnabled = initialProgress.soundEnabled,
+            initialVoiceEnabled = initialProgress.voiceEnabled
+        )
+    }
     val voiceAvailable by soundManager.voiceAvailable.collectAsState()
     val progress by progressStore.progress.collectAsState()
     val learningPlan by progressStore.learningPlan.collectAsState()
