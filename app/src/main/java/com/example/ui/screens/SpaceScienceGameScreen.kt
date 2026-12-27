@@ -198,14 +198,16 @@ fun SpaceScienceGameScreen(
             ) {
                 listOf("space" to "🚀 Uzay Keşfi", "science" to "🧪 Bilim Deneyleri").forEach { (id, label) ->
                     val selected = selectedTab == id
+                    var tabFocused by remember(id) { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
                             .weight(1f)
+                            .onFocusChanged { tabFocused = it.isFocused }
                             .clip(RoundedCornerShape(50))
                             .background(if (selected) SkyBlue else Color.White.copy(alpha = 0.15f))
                             .border(
-                                width = 2.dp,
-                                color = if (selected) SkyBlue else Color.White.copy(alpha = 0.3f),
+                                width = if (tabFocused) 4.dp else 2.dp,
+                                color = if (tabFocused) Color(0xFF1677B8) else if (selected) SkyBlue else Color.White.copy(alpha = 0.3f),
                                 shape = RoundedCornerShape(50)
                             )
                             .clickable {
@@ -284,15 +286,17 @@ fun SpaceScienceGameScreen(
                     ) {
                         items(SpaceList, key = { it.id }) { item ->
                             val selected = activeSpaceItem.id == item.id
+                            var itemFocused by remember(item.id) { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier
                                     .height(90.dp)
                                     .testTag("space_item_${item.id}")
+                                    .onFocusChanged { itemFocused = it.isFocused }
                                     .clip(RoundedCornerShape(22.dp))
                                     .background(if (selected) SkyBlue else Color.White.copy(alpha = 0.9f))
                                     .border(
-                                        width = 2.5f.dp,
-                                        color = if (selected) Color.White else SkyBlue.copy(alpha = 0.4f),
+                                        width = if (itemFocused) 4.dp else 2.5f.dp,
+                                        color = if (itemFocused) Color(0xFF1677B8) else if (selected) Color.White else SkyBlue.copy(alpha = 0.4f),
                                         shape = RoundedCornerShape(22.dp)
                                     )
                                     .clickable { exploreSpace(item) },
@@ -433,15 +437,17 @@ fun SpaceScienceGameScreen(
                     ) {
                         items(ExperimentList, key = { it.id }) { exp ->
                             val selected = activeExp.id == exp.id
+                            var experimentFocused by remember(exp.id) { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier
                                     .height(104.dp)
                                     .testTag("science_exp_${exp.id}")
+                                    .onFocusChanged { experimentFocused = it.isFocused }
                                     .clip(RoundedCornerShape(26.dp))
                                     .background(if (selected) MeadowGreen.copy(alpha = 0.15f) else Color.White.copy(alpha = 0.9f))
                                     .border(
-                                        width = 2.5f.dp,
-                                        color = if (selected) MeadowGreen else MeadowGreen.copy(alpha = 0.4f),
+                                        width = if (experimentFocused) 4.dp else 2.5f.dp,
+                                        color = if (experimentFocused) Color(0xFF1677B8) else if (selected) MeadowGreen else MeadowGreen.copy(alpha = 0.4f),
                                         shape = RoundedCornerShape(26.dp)
                                     )
                                     .clickable { runExperiment(exp) },
