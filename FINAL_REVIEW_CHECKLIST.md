@@ -32,7 +32,7 @@ Bu dosya, kodlama aşaması tamamlandıktan sonra yapılacak tek planlı doğrul
 - [ ] Yaş grubuna göre zorluk seviyelerinin kontrolü; çevrimdışı beceri önerisi konu açılışında yaş düzeyinin en fazla bir alt/üst bandındaki soruları seçer, oturum içinde yanlış cevapta soru değiştirmez (zorluk sınırı ve gerçek soru seçimi için politika testleri eklendi, henüz çalıştırılmadı)
 
 ## 4. Telefon, tablet ve Android TV
-- [ ] D-pad ile tüm ana menü, alt gezinme, kart, seçenek ve düğmeler arasında gezinme (ana sayfa kontrolleri, alt gezinme menüsü, müfredat kartları, ortak oyun geri/ses kontrolleri, boyama paleti/sayfa/temizle, ritim çubukları ve sepet nesnelerine görünür odak durumları eklendi; cihazda doğrulanmadı)
+- [ ] D-pad ile günlük süre uyarısındaki ebeveyn ayarları eylemi dâhil tüm ana menü, alt gezinme, kart, seçenek ve düğmeler arasında gezinme (ana sayfa kontrolleri, alt gezinme menüsü, müfredat kartları, ortak oyun geri/ses kontrolleri, boyama paleti/sayfa/temizle, ritim çubukları ve sepet nesnelerine görünür odak durumları eklendi; cihazda doğrulanmadı)
 - [ ] OK/Enter, Geri ve dokunmatik girişlerin birlikte çalışması
 - [ ] Görünür odak halkaları ve erişilebilir içerik açıklamaları (konu etkinliği cevap kartları, hafıza kartları, sayı balonları, harf, mevsim/giysi, gölge, hayvan besleme, şekil eşleştirme, örüntü, farklı olanı bul, bilim, ana sayfa/müfredat, ortak oyun üst çubuğu, boyama bölge seçimi, ritim ve sepet kontrolleri kapsama alındı; tüm ekranlar hâlâ test edilmeli)
 - [ ] Küçük ekranlarda kaydırma, metin taşması ve kesilme kontrolü (konu cevap kartları uzun seçenek metinlerinde sabit yükseklik yerine en az yükseklik kullanacak şekilde düzeltildi; cihazda doğrulanmalı)
